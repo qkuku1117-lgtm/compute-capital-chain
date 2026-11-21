@@ -7,12 +7,37 @@
     { "date": "2026-11-10", "venue": "休斯敦讲话", "text": "支持至少再加息两次、每次 25bp，对 Waller 提到的更大幅度加息持开放态度。", "src": "bbg-logan" }
   ] },
   { "id": "cook", "name": "Lisa Cook", "zh": "库克", "role": "理事", "voter2026": true, "statements": [
-    { "date": "2026-10-28", "venue": "FOMC 投票", "text": "投异议票，主张立即加息 25bp。", "src": "cnbc-fomc" }
+    { "date": "2026-10-28", "venue": "FOMC 投票", "text": "投异议票，主张立即加息 25bp。", "src": "cnbc-fomc" },
+    { "date": "2026-11-20", "venue": "", "text": "称美国通胀持续处于“不可接受的高水平”，在目前经济环境下 FOMC 没有保持耐性的余地，怀疑 9 月单次加息 25 个基点是否足以改变通胀路径", "src": "g-1005223807" }
   ] },
   { "id": "hammack", "name": "Beth Hammack", "zh": "哈马克", "role": "克利夫兰联储主席", "voter2026": true, "statements": [
-    { "date": "2026-10-28", "venue": "FOMC 投票", "text": "投异议票，主张立即加息 25bp。", "src": "cnbc-fomc" }
+    { "date": "2026-10-28", "venue": "FOMC 投票", "text": "投异议票，主张立即加息 25bp。", "src": "cnbc-fomc" },
+    { "date": "2026-11-12", "venue": "俄亥俄州立大学演讲", "text": "倾向较小且更稳定的幅度；政策若落后于形势，可能需要更大幅度", "src": "g-1004331665" },
+    { "date": "2026-11-16", "venue": "", "text": "表示以开放的心态参加每一次联邦公开市场委员会（FOMC）会议", "src": "g-1004649743" }
   ] },
   { "id": "warsh", "name": "Kevin Warsh", "zh": "沃什", "role": "主席", "voter2026": true, "statements": [
     { "date": "2026-10-28", "venue": "FOMC 记者会", "text": "宣布维持利率不变。称 2027 年将有一次会议专门讨论整体政策框架，届时不投票也不发声明。", "src": "cnbc-fomc" }
+  ] },
+  { "id": "goolsbee", "name": "Austan Goolsbee", "zh": "古尔斯比", "role": "芝加哥联储主席", "voter2026": false, "statements": [
+    { "date": "2026-11-13", "venue": "", "text": "若数据显示通胀恶化，美联储将采取更激进的措施", "src": "g-1004471477" },
+    { "date": "2026-11-19", "venue": "", "text": "称下月议息会议上所有政策选项均在考量之中，未排除单次加息幅度超出常规；过去数月通胀读数持续偏高，预期应改善的领域几乎未见进展", "src": "g-1005091210" }
+  ] },
+  { "id": "collins", "name": "Susan Collins", "zh": "柯林斯", "role": "波士顿联储主席", "voter2026": false, "statements": [
+    { "date": "2026-11-15", "venue": "波士顿住房议题会议", "text": "支持以稳健渐进步伐加息，称未来一年政策利率路径可能高于此前预期", "src": "g-1004572936" }
+  ] },
+  { "id": "schmid", "name": "Jeff Schmid", "zh": "施密德", "role": "堪萨斯城联储主席", "voter2026": false, "statements": [
+    { "date": "2026-11-15", "venue": "夏威夷信贷联盟会议（书面讲话）", "text": "未明确呼吁进一步加息，称 9 月偏爱物价指标同比升至 3.6%，反驳 AI 基建通胀对加息免疫", "src": "g-1004572936-2" }
+  ] },
+  { "id": "williams", "name": "John Williams", "zh": "威廉姆斯", "role": "纽约联储主席", "voter2026": false, "statements": [
+    { "date": "2026-11-17", "venue": "", "text": "称经济持续走强、通胀顽固且走向错误方向；不需要采取极端激进政策，倾向渐进式调整", "src": "g-1004837158" }
+  ] },
+  { "id": "barr", "name": "Michael Barr", "zh": "巴尔", "role": "理事", "voter2026": false, "statements": [
+    { "date": "2026-11-18", "venue": "纽约联储一场会议", "text": "称如果美国经济走势和他当前的预期一致，有必要进一步加息", "src": "g-1004961976" }
+  ] },
+  { "id": "kashkari", "name": "Neel Kashkari", "zh": "卡什卡利", "role": "明尼阿波利斯联储主席", "voter2026": false, "statements": [
+    { "date": "2026-11-18", "venue": "2026 FinRegLab AI 研讨会", "text": "称美联储目前显然未能在稳定通胀的政策目标方面达标，必须稳住通胀预期；称利率工具对 AI 基础设施投资依然有效", "src": "g-1004961976-2" }
+  ] },
+  { "id": "jefferson", "name": "Philip Jefferson", "zh": "杰斐逊", "role": "副主席", "voter2026": false, "statements": [
+    { "date": "2026-11-19", "venue": "向巴西央行一场会议提交的演讲稿", "text": "称 AI 基础设施建设目前正对需求和通胀施加上行压力；生产率提升对物价的下行压力要到“未来”才出现，未给时间表", "src": "g-1005064297" }
   ] }
 ]
