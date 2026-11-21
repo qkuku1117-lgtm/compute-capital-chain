@@ -1,8 +1,8 @@
 // 把数字的变化画出来。全部用中性墨色：最新（或当前这条）的一根最深，方向靠位置和符号表示，不用红绿。
 // 柱子一律从零线起画；折线只用在连续的行情上。
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { Ipo, Metric, MetricPoint, Reaction } from '../shared/types.ts';
-import { arrow, asOfLabel, LEVEL_LABEL, mainText, pct, shortDate, signed, stepOf, todayIso, withUnit } from './lib.ts';
+import { arrow, asOfLabel, daysBetween, ipoAt, LEVEL_LABEL, mainText, pct, shortDate, signed, stepOf, withUnit } from './lib.ts';
 
 type NumPoint = MetricPoint & { value: number };
 export const numericPoints = (m: Metric) => m.history.filter((p): p is NumPoint => typeof p.value === 'number');
@@ -43,7 +43,7 @@ export function MiniBars({ values, flat = false }: { values: number[]; flat?: bo
   const W = v.length * BW + (v.length - 1) * GAP;
   const zero = (hi / span) * H;
   return (
-    <svg className="minibars" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${flat ? '几个口径' : `近 ${v.length} 次读数`}：${v.join('、')}`}>
+    <svg className="minibars" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${flat ? '多个口径' : `近 ${v.length} 次数据`}：${v.join('、')}`}>
       {v.map((x, i) => {
         const h = Math.max(1.5, (Math.abs(x) / span) * H);
         return <rect key={i} className={!flat && i === v.length - 1 ? 'on' : undefined} x={i * (BW + GAP)} y={x >= 0 ? zero - h : zero} width={BW} height={h} rx="1" />;
@@ -67,7 +67,7 @@ export function HistoryBars({ m, mark, foot }: { m: Metric; mark?: number; foot?
   const prev = pts[sel - 1];
   return (
     <div className="hbars" style={{ '--zero': `${zero}%` } as React.CSSProperties}>
-      <ol aria-label={`${m.name}的${estimates ? '几个口径' : '历次读数'}`}>
+      <ol aria-label={`${m.name}的${estimates ? '多个口径' : '历次数据'}`}>
         {pts.map((pt, i) => {
           const h = (Math.abs(pt.value) / span) * 100;
           const short = mainText(pt.text);
@@ -99,7 +99,7 @@ export function HistoryBars({ m, mark, foot }: { m: Metric; mark?: number; foot?
 /** 市场反应在尺子上的位置：中线是 0，灰带是 ±1 倍日常波动，两端是 ±3 倍。圆点在右是向上，在左是向下。 */
 export function SigmaTrack({ r }: { r: Pick<Reaction, 'z' | 'level'> }) {
   const z = r.level === 'pending' || r.z === null ? null : Math.max(-3, Math.min(3, r.z));
-  const label = z === null || r.z === null ? LEVEL_LABEL.pending : `${r.z > 0 ? '向上' : r.z < 0 ? '向下' : ''}，相当于日常波动的 ${Math.abs(r.z).toFixed(1)} 倍`;
+  const label = z === null || r.z === null ? LEVEL_LABEL.pending : `${r.z > 0 ? '上涨' : r.z < 0 ? '下跌' : '持平'}，相当于日常波动的 ${Math.abs(r.z).toFixed(1)} 倍`;
   return (
     <span className="sigma" role="img" aria-label={label}>
       <span className="sigma-band" />
@@ -160,17 +160,29 @@ export function SplitBar({ parts, format }: { parts: { key: string; name: string
   );
 }
 
-/** IPO 走到哪一步：已经过去的日子是实心点，当前这一步加粗，后面是空心点。 */
-export function IpoSteps({ ipo }: { ipo: Ipo }) {
-  const today = todayIso();
-  const now = ipo.steps.filter((s) => s.date <= today).length - 1;
+/**
+ * IPO 走到哪一步：走过的是实心点，当前这一步加粗；当前这一段线按日子画到“今天”，
+ * 下一步底下倒数还有几天。预计的日子过了还没确认，就写“待确认”，不替它往前走。
+ */
+export function IpoSteps({ ipo, today }: { ipo: Ipo; today: string }) {
+  const now = ipoAt(ipo, today);
+  const cur = ipo.steps[now];
+  const next = ipo.steps[now + 1];
+  const fill = cur && next ? Math.min(1, Math.max(0, daysBetween(cur.date, today) / Math.max(1, daysBetween(cur.date, next.date)))) : undefined;
+  const left = next ? daysBetween(today, next.date) : 0;
   return (
     <ol className="steps" aria-label={`${ipo.ticker} 的 IPO 进度`}>
       {ipo.steps.map((s, i) => (
         <li key={s.label} className={i < now ? 'done' : i === now ? 'now' : undefined} aria-current={i === now ? 'step' : undefined}>
           <i aria-hidden="true" />
+          {i === now && fill !== undefined && (
+            <b className="steps-today" style={{ '--fill': fill } as CSSProperties} role="img" aria-label={`今天 ${shortDate(today)}`} />
+          )}
           <span className="steps-label">{s.label}</span>
-          <span className="steps-date num">{s.expected && i > now ? '预计 ' : ''}{shortDate(s.date)}</span>
+          <span className="steps-date num">
+            {s.expected && i > now ? '预计 ' : ''}{shortDate(s.date)}{i === now && next && s.date < today ? ' 起' : ''}
+          </span>
+          {i === now + 1 && <span className="steps-left">{left > 1 ? `${left} 天后` : left === 1 ? '明天' : left === 0 ? '今天' : '待确认'}</span>}
         </li>
       ))}
     </ol>

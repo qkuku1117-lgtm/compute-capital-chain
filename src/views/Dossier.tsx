@@ -2,14 +2,14 @@
 import type { EntityView, Snapshot } from '../../shared/types.ts';
 import { LineChart, type Marker } from '../charts.tsx';
 import { Delta, Entry, FlowRow, MetricRow, Section, SourceChip, VerifyItem } from '../components.tsx';
-import { hrefFor, intToIso, LAYER_LABEL, PHASE_LABEL, price, shortDate, useSeries, useSeriesMany, type ViewId } from '../lib.ts';
+import { boardToday, hrefFor, intToIso, ipoStage, LAYER_LABEL, PHASE_LABEL, price, shortDate, useSeries, useSeriesMany, type ViewId } from '../lib.ts';
 import { IpoSteps, PeriodBars } from '../viz.tsx';
 
 const COLORS = ['var(--c-blue)', 'var(--c-orange)', 'var(--c-aqua)'];
 
 function PriceChart({ e, snap }: { e: EntityView; snap: Snapshot }) {
   const bars = useSeries(e.ticker);
-  if (!bars) return <div className="chart-wait">载入中</div>;
+  if (!bars) return <div className="chart-wait">加载中…</div>;
   const index = new Map(bars.map(([d], i) => [d, i]));
   // 坐标轴和标注用同一个小数位数
   const top = Math.max(...bars.map(([, c]) => c));
@@ -21,7 +21,7 @@ function PriceChart({ e, snap }: { e: EntityView; snap: Snapshot }) {
       return i === undefined ? [] : [{ index: i, label: c.title }];
     });
   return (
-    <LineChart ariaLabel={`${e.zh} 近 ${bars.length} 个交易日收盘价，菱形是涉及它的变动`} format={(v) => v.toFixed(digits)}
+    <LineChart ariaLabel={`${e.zh} 近 ${bars.length} 个交易日收盘价，菱形标出与它相关的动态`} format={(v) => v.toFixed(digits)}
       labels={bars.map(([d]) => shortDate(intToIso(d)))} markers={markers}
       lines={[{ key: e.ticker!, name: e.ticker!, color: 'var(--c-blue)', values: bars.map(([, c]) => c) }]} />
   );
@@ -29,7 +29,7 @@ function PriceChart({ e, snap }: { e: EntityView; snap: Snapshot }) {
 
 function ProxyChart({ e, snap }: { e: EntityView; snap: Snapshot }) {
   const data = useSeriesMany(e.proxies ?? []);
-  if (!data) return <div className="chart-wait">载入中</div>;
+  if (!data) return <div className="chart-wait">加载中…</div>;
   const tail = Math.min(120, data.dates.length);
   const dates = data.dates.slice(-tail);
   const name = (sym: string) => snap.entities.find((x) => x.ticker === sym)?.zh ?? sym;
@@ -57,7 +57,7 @@ function RatesChart({ snap }: { snap: Snapshot }) {
 
 export function Dossier({ snap, id, view }: { snap: Snapshot; id: string; view: ViewId }) {
   const e = snap.entities.find((x) => x.id === id);
-  if (!e) return <p className="empty">没有这个主体</p>;
+  if (!e) return <p className="empty">未找到相关内容</p>;
   const q = e.ticker ? snap.quotes[e.ticker] : undefined;
   // IPO 进行中：代码已定，还没有自己的股价
   const ipo = e.ticker ? undefined : e.ipo;
@@ -65,21 +65,21 @@ export function Dossier({ snap, id, view }: { snap: Snapshot; id: string; view: 
   const metrics = snap.metrics.filter((m) => m.entity === id);
   const out = snap.relations.filter((r) => r.from === id);
   const inn = snap.relations.filter((r) => r.to === id);
-  const changes = snap.changes.filter((c) => c.entity === id || c.related?.includes(id));
+  const changes = snap.changes.filter((c) => c.entity === id || c.related?.includes(id)).sort((a, b) => b.date.localeCompare(a.date));
   const pending = snap.calendar.filter((c) => c.entity === id).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
-  const loops = snap.loops.filter((l) => l.a === id || l.b === id).map((l) => snap.entities.find((x) => x.id === (l.a === id ? l.b : l.a)));
+  const loops = [...new Set(snap.loops.filter((l) => l.nodes.includes(id)).flatMap((l) => l.nodes))].filter((x) => x !== id).map((x) => snap.entities.find((e) => e.id === x));
   const unlisted = !e.ticker && Boolean(e.proxies?.length);
   const flowMax = Math.max(0, ...[...out, ...inn].map((r) => r.amountBn ?? 0));
 
   return (
     <article className="dossier">
       <header className="dossier-head">
-        <p className="label">{LAYER_LABEL[e.layer]}{e.ticker ? ` · ${e.ticker}` : ipo ? ` · ${ipo.ticker} · IPO` : unlisted ? ' · 未上市' : ''}</p>
+        <p className="label">{LAYER_LABEL[e.layer]}{e.ticker ? ` · ${e.ticker}` : ipo ? ` · ${ipo.ticker} · ${ipoStage(ipo, boardToday(snap))}` : unlisted ? ' · 未上市' : ''}</p>
         <h2 id="dossier-title" className="title-xl">{e.zh}{e.zh !== e.name && <span className="dossier-en">{e.name}</span>}</h2>
         <p className="dossier-role">{e.role}</p>
         {loops.length > 0 && (
           <p className="meta">
-            <span className="tag tag-solid">回路</span>
+            <span className="tag tag-solid">循环交易</span>
             {loops.map((x) => x && <a key={x.id} className="pill" href={hrefFor(view, x.id)}>{x.zh} ›</a>)}
           </p>
         )}
@@ -89,12 +89,12 @@ export function Dossier({ snap, id, view }: { snap: Snapshot; id: string; view: 
         <section className="card quote" aria-label="IPO 进度">
           <div className="quote-head">
             <div>
-              <p className="label">发行区间</p>
+              <p className="label">{ipo.range.includes('–') ? '发行区间' : '发行价'}</p>
               <p className="title-xl num">{ipo.range}</p>
             </div>
             <p className="label">{ipo.exchange} · {ipo.ticker}</p>
           </div>
-          <IpoSteps ipo={ipo} />
+          <IpoSteps ipo={ipo} today={boardToday(snap)} />
           <p className="meta">{ipoSources.map((id) => <SourceChip key={id} source={snap.sources[id]} />)}</p>
         </section>
       )}
@@ -127,28 +127,28 @@ export function Dossier({ snap, id, view }: { snap: Snapshot; id: string; view: 
       )}
 
       {changes.length > 0 && (
-        <Section title="变动" count={changes.length}>
+        <Section title="动态" count={changes.length}>
           <div className="rows">{changes.map((c) => <Entry key={c.id} change={c} snap={snap} view={view} by="date" />)}</div>
         </Section>
       )}
 
       {metrics.length > 0 && (
-        <Section title="数字" count={metrics.length}>
+        <Section title="关键指标" count={metrics.length}>
           <div className="rows">{metrics.map((m) => <MetricRow key={m.id} m={m} snap={snap} />)}</div>
         </Section>
       )}
 
       {(out.length > 0 || inn.length > 0) && (
-        <Section title="资金" count={out.length + inn.length}>
+        <Section title="资金往来" count={out.length + inn.length}>
           {out.length > 0 && (
             <>
-              <p className="sub-label">流出 {out.length}</p>
+              <p className="sub-label">资金流出 {out.length}</p>
               <div className="rows">{out.map((r) => <FlowRow key={r.id} r={r} dir="out" snap={snap} view={view} max={flowMax} />)}</div>
             </>
           )}
           {inn.length > 0 && (
             <>
-              <p className="sub-label">流入 {inn.length}</p>
+              <p className="sub-label">资金流入 {inn.length}</p>
               <div className="rows">{inn.map((r) => <FlowRow key={r.id} r={r} dir="in" snap={snap} view={view} max={flowMax} />)}</div>
             </>
           )}
@@ -156,7 +156,7 @@ export function Dossier({ snap, id, view }: { snap: Snapshot; id: string; view: 
       )}
 
       {pending.length > 0 && (
-        <Section title="待验证" count={pending.length}>
+        <Section title="相关日程" count={pending.length}>
           <div className="rows">{pending.map((c) => <VerifyItem key={c.id} c={c} snap={snap} view={view} />)}</div>
         </Section>
       )}

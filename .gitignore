@@ -10,3 +10,9 @@ dist-cloud
 .env.*.local
 *.log
 .DS_Store
+# 本机操作文档与本地环境配置（保留在本机，不进公开仓库）
+.claude/
+portfolio/
+交接文档.md
+运行手册.md
+启动看板.command

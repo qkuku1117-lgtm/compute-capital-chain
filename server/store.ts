@@ -22,8 +22,9 @@ export interface Ledger {
   sources: Record<string, Source>;
 }
 
-export function loadLedger(): Ledger {
-  const dir = path.join(DATA, 'ledger');
+export const LEDGER_DIR = path.join(DATA, 'ledger');
+
+export function loadLedger(dir = LEDGER_DIR): Ledger {
   return {
     entities: readJson(path.join(dir, 'entities.json')),
     relations: readJson(path.join(dir, 'relations.json')),
@@ -56,6 +57,19 @@ export function loadIntraday(): Map<string, [number, number][]> {
     out.set(s.symbol, s.bars);
   }
   return out;
+}
+
+/** 合并写入一条 5 分钟线（收盘价），只留最近 keep 根。 */
+export function mergeIntraday(symbol: string, name: string, zh: string, bars: [number, number][], keep: number) {
+  const file = path.join(DATA, 'intraday', `${symbol}.json`);
+  let prev: [number, number][] = [];
+  try { prev = readJson<{ bars: [number, number][] }>(file).bars; } catch { /* 第一次 */ }
+  const merged = new Map<number, [number, number]>(prev.map((b) => [b[0], b]));
+  for (const b of bars) merged.set(b[0], b);
+  const all = [...merged.values()].sort((a, b) => a[0] - b[0]).slice(-keep);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ symbol, name, zh, kind: 'yield', columns: ['timeMs', 'close'], bars: all }));
+  return all.length;
 }
 
 /** 合并写入一条日线序列（实时刷新用）。 */

@@ -1,18 +1,17 @@
-// 验证：每条变动都指向一个"到时候看什么"。按时间分组，过期没核对的排在最前；点开一行看细节。
+// 日历：只看接下来的事。今天在最上面，往下是未来，日期待定的放最后；已经过去的不在这里列，动态和侧页里照样能看到。
 import type { CalendarItem, Snapshot } from '../../shared/types.ts';
 import { VerifyItem } from '../components.tsx';
-import { daysBetween, todayIso } from '../lib.ts';
+import { boardToday, daysBetween, shortDate } from '../lib.ts';
 
 export function VerifyView({ snap }: { snap: Snapshot }) {
-  const today = todayIso();
-  const dated = snap.calendar.filter((c) => c.date).sort((a, b) => a.date.localeCompare(b.date));
+  const today = boardToday(snap);
+  const dated = snap.calendar.filter((c) => c.date && c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const groups: { id: string; title: string; items: CalendarItem[] }[] = [
-    { id: 'due', title: '已到期', items: dated.filter((c) => c.date < today) },
-    { id: 'today', title: '今天', items: dated.filter((c) => c.date === today) },
-    { id: 'week', title: '七天内', items: dated.filter((c) => c.date > today && daysBetween(today, c.date) <= 7) },
-    { id: 'later', title: '更晚', items: dated.filter((c) => daysBetween(today, c.date) > 7) },
-    { id: 'tbd', title: '日期未定', items: snap.calendar.filter((c) => !c.date) },
-  ].filter((g) => g.items.length > 0);
+    { id: 'today', title: `今天 · ${shortDate(today)}`, items: dated.filter((c) => c.date === today) },
+    { id: 'week', title: '未来 7 天', items: dated.filter((c) => c.date > today && daysBetween(today, c.date) <= 7) },
+    { id: 'later', title: '7 天之后', items: dated.filter((c) => daysBetween(today, c.date) > 7) },
+    { id: 'tbd', title: '日期待定', items: snap.calendar.filter((c) => !c.date) },
+  ].filter((g) => g.id === 'today' || g.items.length > 0);
 
   return (
     <>
@@ -23,7 +22,9 @@ export function VerifyView({ snap }: { snap: Snapshot }) {
             <span className="count">{g.items.length}</span>
           </div>
           <div className="card list rows">
-            {g.items.map((c) => <VerifyItem key={c.id} c={c} snap={snap} view="verify" />)}
+            {g.items.length
+              ? g.items.map((c) => <VerifyItem key={c.id} c={c} snap={snap} view="verify" />)
+              : <p className="rows-empty">没有安排</p>}
           </div>
         </section>
       ))}

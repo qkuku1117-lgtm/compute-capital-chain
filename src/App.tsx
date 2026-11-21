@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Snapshot } from '../shared/types.ts';
 import { Meter } from './components.tsx';
+import { EnginePicker, KeyBanner, RefreshButton, useCurate } from './curate.tsx';
 import { clock, closeTopLayer, hrefFor, intToIso, parseHash, PHASE_LABEL, shortDate, STATIC, toggleScheme, useLive, useRoute, useSchemeSync, useSnapshot, type LiveState, type ViewId } from './lib.ts';
 import { SigmaTrack } from './viz.tsx';
 import { Dossier } from './views/Dossier.tsx';
@@ -10,10 +11,10 @@ import { RatesView } from './views/RatesView.tsx';
 import { VerifyView } from './views/VerifyView.tsx';
 
 const VIEWS: { id: ViewId; label: string }[] = [
-  { id: 'map', label: '全景' },
-  { id: 'ledger', label: '变动' },
+  { id: 'map', label: '总览' },
+  { id: 'ledger', label: '动态' },
   { id: 'rates', label: '利率' },
-  { id: 'verify', label: '验证' },
+  { id: 'verify', label: '日历' },
 ];
 
 function LiveBadge({ snap, live }: { snap: Snapshot; live: LiveState }) {
@@ -31,14 +32,14 @@ function LiveBadge({ snap, live }: { snap: Snapshot; live: LiveState }) {
       <span className="num live-time">{shortDate(intToIso(snap.meta.asOfDate))} 收盘</span>
       {!STATIC && (
         <button type="button" className="btn btn-small" onClick={live.connect} disabled={live.busy}>
-          {live.busy ? '连接中' : <><span className="wide-only">接通</span>实时</>}
+          {live.busy ? '连接中…' : <><span className="wide-only">开启</span>实时</>}
         </button>
       )}
     </span>
   );
 }
 
-/** 第三层：主体档案，从右边滑进来。Esc、点外面、关闭按钮、浏览器后退都走同一条带动画的关闭路径。 */
+/** 第三层：详情页，从右边滑进来。Esc、点外面、关闭按钮、浏览器后退都走同一条带动画的关闭路径。 */
 function DossierSheet({ snap, id, view }: { snap: Snapshot; id: string | null; view: ViewId }) {
   const ref = useRef<HTMLDialogElement>(null);
   const viewRef = useRef(view);
@@ -94,7 +95,7 @@ function DossierSheet({ snap, id, view }: { snap: Snapshot; id: string | null; v
   return (
     <dialog ref={ref} className="sheet" aria-labelledby="dossier-title" {...({ closedby: 'any' } as object)}>
       <div className="sheet-close">
-        <button type="button" className="icon-btn" aria-label="关闭档案" onClick={() => void dismiss()}>
+        <button type="button" className="icon-btn" aria-label="关闭" onClick={() => void dismiss()}>
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
         </button>
       </div>
@@ -107,6 +108,7 @@ export function App() {
   const route = useRoute();
   const { data: snap, error, reload } = useSnapshot();
   const live = useLive(reload);
+  const curate = useCurate(snap?.meta.generatedAt);
   useSchemeSync();
   const current = VIEWS.find((v) => v.id === route.view)!;
 
@@ -146,6 +148,8 @@ export function App() {
           </nav>
           <div className="bar-end">
             {snap && <LiveBadge snap={snap} live={live} />}
+            <RefreshButton curate={curate} />
+            <EnginePicker curate={curate} />
             <button type="button" className="icon-btn theme-toggle" onClick={toggleScheme}>
               <span className="to-dark">
                 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 9.7A6 6 0 0 1 6.3 2.4a6 6 0 1 0 7.3 7.3z" fill="currentColor" /></svg>
@@ -166,18 +170,20 @@ export function App() {
       <div className="page">
         {live.authUrl && !live.connected && (
           <p className="banner" role="status">
-            需要你本人授权一次
-            <a className="btn btn-small" href={live.authUrl} target="_blank" rel="noreferrer noopener">打开 moomoo 授权页 ↗</a>
+            开启实时行情前，需要在 moomoo 完成一次授权
+            <a className="btn btn-small" href={live.authUrl} target="_blank" rel="noreferrer noopener">前往授权 ↗</a>
           </p>
         )}
-        {live.error && <p className="banner" role="alert">实时没连上：{live.error}</p>}
+        {live.error && <p className="banner" role="alert">实时行情连接失败：{live.error}</p>}
+        <KeyBanner curate={curate} />
+        {curate.error && <p className="banner" role="alert">{curate.error}</p>}
 
         <main>
           <h1 id="view-heading" className="sr-only" tabIndex={-1}>{current.label}</h1>
-          {!snap && !error && <p className="empty">载入中</p>}
+          {!snap && !error && <p className="empty">加载中…</p>}
           {!snap && error && (STATIC
-            ? <p className="empty">数据没有载入（{error}），稍后会自动重试。</p>
-            : <p className="empty">数据服务没有响应（{error}）。运行 <code>npm run dev</code> 后会自动重连。</p>)}
+            ? <p className="empty">数据加载失败（{error}），稍后将自动重试。</p>
+            : <p className="empty">暂时无法连接本机服务（{error}）。服务启动后页面会自动恢复。</p>)}
           {snap && route.view === 'map' && <MapView snap={snap} />}
           {snap && route.view === 'ledger' && <LedgerView snap={snap} />}
           {snap && route.view === 'rates' && <RatesView snap={snap} />}
@@ -186,7 +192,7 @@ export function App() {
 
         <footer className="foot">
           <details>
-            <summary>读法</summary>
+            <summary>图例说明</summary>
             <div className="foot-body">
               <p className="foot-row">
                 <Meter level="strong" />日常波动的 2 倍以上
@@ -195,16 +201,17 @@ export function App() {
                 <Meter level="pending" />待收盘
               </p>
               <p className="foot-row">
-                <SigmaTrack r={{ z: 1.6, level: 'mild' }} />圆点是当天的位置：中线为 0，灰带是 ±1 倍日常波动，两端是 ±3 倍；在右是向上，在左是向下
+                <SigmaTrack r={{ z: 1.6, level: 'mild' }} />圆点表示当日涨跌所处的位置：中线为 0，灰色区间为 ±1 倍日常波动，两端为 ±3 倍；偏右为上涨，偏左为下跌
               </p>
-              <p>反应 = 事件当天的涨跌（盘后的事件取下一个交易日）扣掉 beta × 纳指 100，再除以此前 60 个交易日的日常波动；利率用基点。† 表示当天同一标的还有别的记录，或大盘大幅波动，这段涨跌不能单独归因。</p>
-              <p>柱子是一个数字的历次读数，都从零线起画，最深的一根是当前这一条；并列的几个口径不分深浅，也不算涨跌幅。</p>
-              <p>全景图上箭头是钱的方向，线越粗金额越大；主体右上角的数字是近 7 天的变动条数；虚线框是 IPO 进行中。信源只标谁发的、哪一类。</p>
+              <p>市场反应 = 事件当日的涨跌幅（盘后事件取下一个交易日）扣除 beta × 纳指 100 的涨跌幅，再除以此前 60 个交易日的日常波动；利率以基点计。† 表示当日同一标的另有其他动态，或大盘波动较大，涨跌不能单独归因于这一条。</p>
+              <p>柱状图是同一指标的历次数据，均从零轴起画，颜色最深的一根对应当前这条动态；并列的多个口径不分深浅，也不计算变化幅度。</p>
+              <p>总览图中，箭头表示资金流向，线条越粗金额越大；公司右上角的数字是近 7 天的动态条数；虚线框表示 IPO 进行中。来源只标注发布方及其类别，不作评价。</p>
             </div>
           </details>
           <p className="foot-line">
-            <span>{STATIC ? '行情是收盘数据，来自 moomoo；内容整理自公开报道，不构成投资建议。' : '行情来自 moomoo，仅供个人使用，不构成投资建议。'}</span>
-            {live.connected && <button type="button" className="link" onClick={live.disconnect}>断开实时</button>}
+            <span>{STATIC ? '行情为收盘数据，来自 moomoo；内容由 AI 整理自公开报道，不构成投资建议。' : '行情来自 moomoo，仅供个人使用；内容由 AI 整理自公开报道，不构成投资建议。'}</span>
+            {live.connected && <button type="button" className="link" onClick={live.disconnect}>关闭实时行情</button>}
+            {curate.state?.engine === 'gemini' && curate.state.gemini.hasKey && <button type="button" className="link" onClick={curate.clearKey} disabled={curate.busy === 'key'}>移除 Gemini 密钥</button>}
           </p>
         </footer>
       </div>

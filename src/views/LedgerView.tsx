@@ -1,8 +1,8 @@
-// 变动：按日期倒序，一天一张卡，一条一行；点开一行才看到历次读数、前后对照和四个字段。
+// 动态：按日期倒序，一天一张卡，一条一行；点开一行才看到历次数据、前后对照和四个字段。
 import { useMemo, useState } from 'react';
 import type { ChangeView, Layer, Snapshot } from '../../shared/types.ts';
 import { Entry } from '../components.tsx';
-import { clock, LAYER_LABEL, longDate } from '../lib.ts';
+import { LAYER_LABEL, longDate } from '../lib.ts';
 
 const LAYERS: Layer[] = ['capital', 'model', 'cloud', 'neocloud', 'hardware'];
 const SESSION_ORDER = { pre: 0, intra: 1, post: 2 } as const;
@@ -14,7 +14,8 @@ export function LedgerView({ snap }: { snap: Snapshot }) {
   const [strongOnly, setStrongOnly] = useState(false);
   const layerOf = useMemo(() => new Map(snap.entities.map((e) => [e.id, e.layer])), [snap.entities]);
 
-  const shown = snap.changes.filter((c) => {
+  const booked = snap.changes;
+  const shown = booked.filter((c) => {
     if (layer !== 'all' && layerOf.get(c.entity) !== layer && !(c.related ?? []).some((r) => layerOf.get(r) === layer)) return false;
     if (newOnly && c.novelty !== 'new') return false;
     if (strongOnly && !c.reactions.some((r) => r.level === 'strong')) return false;
@@ -23,7 +24,6 @@ export function LedgerView({ snap }: { snap: Snapshot }) {
   const groups = new Map<string, ChangeView[]>();
   for (const c of shown) groups.set(c.date, [...(groups.get(c.date) ?? []), c]);
   const dates = [...groups.keys()].sort((a, b) => b.localeCompare(a));
-  const entityName = (id: string) => snap.entities.find((e) => e.id === id)?.zh ?? id;
 
   return (
     <>
@@ -31,28 +31,12 @@ export function LedgerView({ snap }: { snap: Snapshot }) {
         <button type="button" className="chip" aria-pressed={layer === 'all'} onClick={() => setLayer('all')}>全部</button>
         {LAYERS.map((l) => <button key={l} type="button" className="chip" aria-pressed={layer === l} onClick={() => setLayer(l)}>{LAYER_LABEL[l]}</button>)}
         <span className="sep" aria-hidden="true" />
-        <button type="button" className="chip" aria-pressed={newOnly} onClick={() => setNewOnly((v) => !v)}>新增</button>
-        <button type="button" className="chip" aria-pressed={strongOnly} onClick={() => setStrongOnly((v) => !v)}>显著</button>
-        <span className="count" aria-live="polite">{shown.length} / {snap.changes.length}</span>
+        <button type="button" className="chip" aria-pressed={newOnly} onClick={() => setNewOnly((v) => !v)}>新信息</button>
+        <button type="button" className="chip" aria-pressed={strongOnly} onClick={() => setStrongOnly((v) => !v)}>显著反应</button>
+        <span className="count" aria-live="polite">{shown.length} / {booked.length}</span>
       </div>
 
-      {snap.inbox.length > 0 && (
-        <details className="card list inbox">
-          <summary><span className="title">待整理</span><span className="count">{snap.inbox.length}</span></summary>
-          <ul>
-            {snap.inbox.map((n) => (
-              <li key={n.id}>
-                <span className="num muted">{clock(n.time)}</span>
-                <b>{entityName(n.entity)}</b>
-                {n.url ? <a href={n.url} target="_blank" rel="noreferrer noopener">{n.title}</a> : <span>{n.title}</span>}
-                <span className="muted">{n.pub}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      {dates.length === 0 && <p className="empty">没有符合的变动</p>}
+      {dates.length === 0 && <p className="empty">没有符合条件的动态</p>}
       {dates.map((d) => {
         const list = groups.get(d)!.sort((a, b) => SESSION_ORDER[a.session] - SESSION_ORDER[b.session] || weight(b) - weight(a));
         return (

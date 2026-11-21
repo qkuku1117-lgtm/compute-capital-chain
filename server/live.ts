@@ -2,6 +2,7 @@
 // 本地服务自己作为一个 MCP 客户端连 moomoo：第一次需要你在浏览器里点授权，
 // 之后令牌存在本机 .local/moomoo-auth.json（已 gitignore），不进仓库，也不发给任何第三方。
 // 连上之后：每隔几秒取一次全部标的的快照 → 更新叠加层 → 通过 SSE 通知页面重取账面。
+// 日 K 和 5 分钟线在连上时、收盘时、每一轮内容更新时重取；资讯由 curate.ts 按关键词来取。
 // 这里只调用只读的行情和资讯工具，不碰账户和交易。
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -11,17 +12,20 @@ import { streamSSE } from 'hono/streaming';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { UnauthorizedError, type OAuthClientProvider } from '@modelcontextprotocol/sdk/client/auth.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import type { InboxItem, LiveQuote, MarketPhase } from '../shared/types.ts';
+import type { MarketPhase } from '../shared/types.ts';
 import type { LiveOverlay } from './compute.ts';
-import { loadLedger, loadSeries, mergeSeries, ROOT, type Bar } from './store.ts';
+import { loadLedger, loadSeries, mergeIntraday, mergeSeries, ROOT, type Bar } from './store.ts';
+import { eastern } from './time.ts';
 
 const MCP_URL = new URL(process.env.MOOMOO_MCP_URL ?? 'https://mcp.moomoo.com/mcp');
 const API_ORIGIN = `http://127.0.0.1:${process.env.API_PORT ?? 8790}`;
-const WEB_ORIGIN = process.env.WEB_ORIGIN ?? 'http://localhost:5173';
+// 授权完成后跳回页面：开发时页面在 5173，自用模式下页面和数据同在 8790。
+const WEB_ORIGIN = process.env.WEB_ORIGIN ?? (process.env.NODE_ENV === 'production' ? `http://localhost:${process.env.API_PORT ?? 8790}` : 'http://localhost:5173');
 const AUTH_FILE = path.join(ROOT, '.local', 'moomoo-auth.json');
 const QUOTE_MS = Number(process.env.LIVE_QUOTE_MS ?? 10_000); // 交易时段的行情间隔
 const IDLE_MS = 60_000; // 休市时的间隔
-const NEWS_MS = Number(process.env.LIVE_NEWS_MS ?? 30_000); // 每隔这么久查一个主体的资讯
+const DAILY_EVERY = 60 * 60_000; // 定时那一路：日 K 距上一次重取满一小时才再取
+const INTRADAY_KEEP = 390; // 5 分钟线留最近 5 个交易日
 // 只申请"读行情"。moomoo 默认会给包含交易在内的全部权限，这个看板用不到，也不应该拿。
 const SCOPE = process.env.MOOMOO_SCOPE ?? 'quote:read';
 // 这个服务只允许调用下面三个只读工具；即使将来改代码时写错了名字，也不会碰到账户或下单。
@@ -46,10 +50,9 @@ let lastError: string | null = null;
 let lastPersist: { at: string; symbols: number; asOf: number } | null = null;
 let tick = 0;
 let loopTimer: NodeJS.Timeout | null = null;
-let newsTimer: NodeJS.Timeout | null = null;
 let lastPhase: MarketPhase = 'closed';
 
-const overlay: LiveOverlay = { connected: false, phase: 'closed', at: null, quotes: new Map(), bars: new Map(), inbox: [] };
+const overlay: LiveOverlay = { connected: false, phase: 'closed', at: null, quotes: new Map(), bars: new Map() };
 export const liveOverlay = () => overlay;
 
 const provider: OAuthClientProvider = {
@@ -82,17 +85,7 @@ const provider: OAuthClientProvider = {
   codeVerifier: () => readStore().verifier ?? '',
 };
 
-// ---- 美东时间与交易时段 ----
-function eastern(ms = Date.now()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York', hourCycle: 'h23', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
-  }).formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
-  return {
-    dateInt: Number(`${parts.year}${parts.month}${parts.day}`),
-    minutes: Number(parts.hour) * 60 + Number(parts.minute),
-    weekend: parts.weekday === 'Sat' || parts.weekday === 'Sun',
-  };
-}
+// ---- 交易时段（美东时间见 time.ts） ----
 function marketPhase(): MarketPhase {
   const { minutes, weekend } = eastern();
   if (weekend) return 'closed';
@@ -123,10 +116,17 @@ function trackedSymbols() {
 
 interface Snap {
   code: string; last_price: number; prev_close_price: number; open_price: number; high_price: number; low_price: number; volume: number; update_time: number;
-  pre_price?: number; pre_change_rate?: number; after_price?: number; after_change_rate?: number; overnight_price?: number; overnight_change_rate?: number;
+  pre_price?: number; pre_change_rate?: number; after_price?: number; after_change_rate?: number; overnight_price?: number; overnight_change_rate?: number; overnight_change_val?: number; pre_change_val?: number; after_change_val?: number;
 }
 
 const round = (x: number, digits: number) => Number(x.toFixed(digits));
+
+/**
+ * 盘前、盘后、夜盘的数据是不是这一段的：moomoo 在新的一段开始前，这些字段还停在上一段（相对于更早的收盘算的涨跌）。
+ * 只有涨跌额对得上“这一段的价 − 最新收盘价”，才算这一段的。周末没有夜盘，一律不用。
+ */
+const fresh = (price: number | undefined, val: number | undefined, q: Snap): price is number =>
+  Boolean(price && q.last_price && val !== undefined && Math.abs(price - q.last_price - val) <= Math.max(0.01, q.last_price * 0.0005));
 
 function applySnapshot(list: Snap[], phase: MarketPhase) {
   const series = loadSeries();
@@ -141,13 +141,13 @@ function applySnapshot(list: Snap[], phase: MarketPhase) {
       // 上市第一天没有"昨收"
       const regular = { price: q.last_price, chg: q.prev_close_price ? (q.last_price / q.prev_close_price - 1) * 100 : 0 };
       const ext =
-        phase === 'pre' && q.pre_price ? { price: q.pre_price, chg: q.pre_change_rate ?? 0 }
-        : phase === 'post' && q.after_price ? { price: q.after_price, chg: q.after_change_rate ?? 0 }
-        : (phase === 'overnight' || phase === 'closed') && q.overnight_price ? { price: q.overnight_price, chg: q.overnight_change_rate ?? 0 }
-        : regular;
+        phase === 'pre' && fresh(q.pre_price, q.pre_change_val, q) ? { price: q.pre_price, chg: q.pre_change_rate ?? 0 }
+        : phase === 'post' && fresh(q.after_price, q.after_change_val, q) ? { price: q.after_price, chg: q.after_change_rate ?? 0 }
+        : phase === 'overnight' && fresh(q.overnight_price, q.overnight_change_val, q) ? { price: q.overnight_price, chg: q.overnight_change_rate ?? 0 }
+        : regular; // 周末和夜盘还没开始时：常规时段收盘价
       overlay.quotes.set(sym, { price: ext.price, chg: round(ext.chg, 3), unit: '%', phase, at: q.update_time });
     }
-    // 暂计日线：常规时段已经开始、而且快照里的"昨收"对得上账本里最后一根收盘，才接上去。
+    // 盘中的临时日线：常规时段已经开始、而且快照里的"昨收"对得上账本里最后一根收盘，才接上去。
     const bars = series.get(sym)?.bars;
     const lastBar = bars?.[bars.length - 1];
     const k = isYield(sym) ? 0.1 : 1;
@@ -175,8 +175,9 @@ async function pollQuotes() {
     overlay.at = Date.now();
     lastError = null;
     tick++;
-    // 收盘那一刻把正式日线落盘，暂计数字随之被替换。
-    if (lastPhase === 'regular' && phase === 'post') void persistDaily();
+    // 常规时段一结束就把正式日线落盘，盘中的临时数字随之被替换。
+    // 不只认“常规 → 盘后”：电脑睡过了收盘那一刻，醒来时已经是别的时段，也要补上。
+    if (lastPhase === 'regular' && phase !== 'regular') void persistDaily();
     lastPhase = phase;
   } catch (err) {
     lastError = String(err);
@@ -184,38 +185,20 @@ async function pollQuotes() {
   }
 }
 
-// ---- 未入账标题：轮流按主体名搜最新资讯，只取标题 / 发布方 / 时间 / 链接 ----
-let newsCursor = 0;
+// ---- 资讯：按关键词搜，从返回里找出那一列条目 ----
 function pickList(node: unknown): Record<string, unknown>[] {
   if (Array.isArray(node)) return node.length && typeof node[0] === 'object' && node[0] && 'title' in (node[0] as object) ? (node as Record<string, unknown>[]) : [];
   if (node && typeof node === 'object') for (const v of Object.values(node)) { const found = pickList(v); if (found.length) return found; }
   return [];
 }
-const firstOf = (o: Record<string, unknown>, keys: string[]) => { for (const k of keys) if (o[k]) return o[k]; return undefined; };
-
-async function pollNews() {
-  if (!client) return;
-  const entities = loadLedger().entities.filter((e) => e.layer !== 'chain' && e.id !== 'ust' && e.id !== 'credit');
-  const e = entities[newsCursor++ % entities.length];
-  try {
-    const res = await callJson('news_search', { keyword: e.id === 'fed' ? 'Federal Reserve' : e.name, page_size: 5, sort_type: 'TIME', lang: 'en' });
-    for (const it of pickList(res)) {
-      const title = String(it.title ?? '').trim();
-      if (!title || overlay.inbox.some((x) => x.title === title)) continue;
-      const rawTime = Number(firstOf(it, ['publish_time', 'time', 'create_time', 'timestamp']) ?? 0);
-      overlay.inbox.push({
-        id: `${e.id}-${rawTime || title.length}-${overlay.inbox.length}`,
-        title,
-        pub: String(firstOf(it, ['source', 'source_name', 'media', 'author']) ?? 'moomoo 资讯'),
-        time: rawTime < 1e12 ? rawTime * 1000 : rawTime,
-        url: firstOf(it, ['url', 'detail_url', 'share_url', 'link']) as string | undefined,
-        entity: e.id,
-      });
-    }
-    overlay.inbox.sort((a, b) => b.time - a.time);
-    overlay.inbox.length = Math.min(overlay.inbox.length, 60);
-    tick++;
-  } catch { /* 资讯是尽力而为，不影响行情 */ }
+// ---- 给内容更新（curate.ts）用的出口 ----
+export const liveConnected = () => client !== null;
+/** 账本文件被改动之后调用：让页面重取一次。 */
+export const bumpTick = () => { tick++; };
+/** 按关键词取最新资讯的原始条目：标题、摘要、正文、发布方、时间、链接。 */
+export async function searchNews(keyword: string, pageSize: number): Promise<Record<string, unknown>[]> {
+  if (!client) throw new Error('实时行情未连接，无法获取资讯');
+  return pickList(await callJson('news_search', { keyword, page_size: pageSize, sort_type: 'TIME', lang: 'en' }));
 }
 
 function startLoops() {
@@ -225,14 +208,10 @@ function startLoops() {
     if (client) loopTimer = setTimeout(loop, overlay.phase === 'closed' || overlay.phase === 'overnight' ? IDLE_MS : QUOTE_MS);
   };
   void loop();
-  newsTimer = setInterval(() => void pollNews(), NEWS_MS);
-  void pollNews();
 }
 function stopLoops() {
   if (loopTimer) clearTimeout(loopTimer);
-  if (newsTimer) clearInterval(newsTimer);
   loopTimer = null;
-  newsTimer = null;
 }
 
 async function connect(): Promise<'connected' | 'needs-auth'> {
@@ -244,7 +223,7 @@ async function connect(): Promise<'connected' | 'needs-auth'> {
     overlay.connected = true;
     lastError = null;
     startLoops();
-    void persistDaily(); // 补上离线期间缺的日线
+    void refreshBars(true); // 补上离线期间缺的日线和 5 分钟线
     return 'connected';
   } catch (err) {
     client = null;
@@ -256,17 +235,27 @@ async function connect(): Promise<'connected' | 'needs-auth'> {
 }
 
 /** 拉最近 40 根正式日线合并进 data/series；本地还没有或很短的新标的，第一次拉满一年。逐个标的拉，中间停一下，不并发。 */
-async function persistDaily() {
+let persisting: ReturnType<typeof pullDaily> | null = null;
+function persistDaily() {
+  persisting ??= pullDaily().finally(() => { persisting = null; });
+  return persisting;
+}
+async function pullDaily() {
   if (!client) return null;
   const end = new Date().toISOString().slice(0, 10);
   const failed: string[] = [];
   let asOf = 0;
   const symbols = trackedSymbols();
   const local = loadSeries();
+  // 还没收盘时，接口返回的"今天"这一根是没走完的，不能当正式日线落盘；盘中的数字由临时日线那一路负责。
+  const phase = marketPhase();
+  const today = eastern().dateInt;
+  const unfinished = (date: number) => (phase === 'pre' || phase === 'regular') && date >= today;
   for (const sym of symbols) {
     try {
       const j = await callJson('quote_history_kline', { symbol: moomooCode(sym), end, num: (local.get(sym)?.bars.length ?? 0) < 60 ? 370 : 40 });
-      const list = (j.data?.kline_list ?? []) as { date: number; open: number; high: number; low: number; close: number; volume: number; name: string; sc_name: string }[];
+      const all = (j.data?.kline_list ?? []) as { date: number; open: number; high: number; low: number; close: number; volume: number; name: string; sc_name: string }[];
+      const list = all.filter((b) => !unfinished(b.date));
       const k = isYield(sym) ? 0.1 : 1;
       const r = (x: number) => Math.round(x * k * 10000) / 10000;
       if (list.length) {
@@ -281,6 +270,41 @@ async function persistDaily() {
   lastPersist = { at: new Date().toISOString(), symbols: symbols.length - failed.length, asOf };
   tick++;
   return { ...lastPersist, failed };
+}
+
+/** 重取三条美债收益率的 5 分钟线，合并进 data/intraday。返回没取到的那几条。 */
+async function persistIntraday() {
+  const failed: string[] = [];
+  if (!client) return failed;
+  const end = new Date().toISOString().slice(0, 10);
+  for (const sym of Object.keys(YIELD_CODES)) {
+    try {
+      const j = await callJson('quote_history_kline', { symbol: moomooCode(sym), end, ktype: 6, num: 370 });
+      const list = (j.data?.kline_list ?? []) as { time_key: number | string; close: number; name: string; sc_name: string }[];
+      const rows = list.flatMap((b): [number, number][] => {
+        const t = Number(b.time_key);
+        return Number.isFinite(t) && t > 0 && b.close ? [[t < 1e12 ? t * 1000 : t, Math.round(b.close * 0.1 * 10000) / 10000]] : [];
+      });
+      if (rows.length) mergeIntraday(sym, list[0].name, list[0].sc_name, rows, INTRADAY_KEEP);
+      else failed.push(`${sym} 5 分钟线：没有数据`);
+    } catch (err) {
+      failed.push(`${sym} 5 分钟线：${String(err).slice(0, 80)}`);
+    }
+    await new Promise((res) => setTimeout(res, 400));
+  }
+  tick++;
+  return failed;
+}
+
+/** 立刻重取一次全部报价，不等下一个间隔。 */
+export const refreshQuotes = () => pollQuotes();
+/** 重取 K 线。all：日 K 和 5 分钟线都取；否则 5 分钟线照取，日 K 距上一次满一小时才取。 */
+export async function refreshBars(all: boolean) {
+  const failed: string[] = [];
+  if (!client) return { failed };
+  if (all || !lastPersist || Date.now() - Date.parse(lastPersist.at) > DAILY_EVERY) failed.push(...((await persistDaily())?.failed ?? []));
+  failed.push(...(await persistIntraday()));
+  return { failed };
 }
 
 export const liveStatus = () => ({
@@ -309,9 +333,9 @@ liveRoutes.post('/connect', async (c) => {
 // moomoo 授权完成后，浏览器会带着 code 回到这里。
 liveRoutes.get('/callback', async (c) => {
   const code = c.req.query('code');
-  if (!code) return c.text(`授权没有完成：${c.req.query('error_description') ?? c.req.query('error') ?? '缺少授权码'}`, 400);
+  if (!code) return c.text(`授权未完成：${c.req.query('error_description') ?? c.req.query('error') ?? '缺少授权码'}`, 400);
   const expected = readStore().state;
-  if (!expected || c.req.query('state') !== expected) return c.text('授权回调和本次发起的请求对不上，请回到看板重新点"接通实时"。', 400);
+  if (!expected || c.req.query('state') !== expected) return c.text('授权回调与本次请求不匹配，请回到看板重新点击“开启实时”。', 400);
   try {
     if (!transport) transport = new StreamableHTTPClientTransport(MCP_URL, { authProvider: provider });
     await transport.finishAuth(code);
@@ -320,7 +344,7 @@ liveRoutes.get('/callback', async (c) => {
     return c.redirect(`${WEB_ORIGIN}/#/map`);
   } catch (err) {
     lastError = String(err);
-    return c.text(`授权没有完成：${String(err)}`, 502);
+    return c.text(`授权未完成：${String(err)}`, 502);
   }
 });
 
@@ -342,7 +366,7 @@ liveRoutes.get('/stream', (c) => streamSSE(c, async (stream) => {
 
 liveRoutes.post('/persist', async (c) => {
   if (!client) return c.json({ error: 'not-connected' }, 409);
-  return c.json(await persistDaily());
+  return c.json({ ...(await persistDaily()), intraday: await persistIntraday() });
 });
 
 liveRoutes.post('/disconnect', async (c) => {

@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import type { Layer, MarketPhase, Novelty, ReactionLevel, RelationKind, Session, Snapshot, SourceType } from '../shared/types.ts';
+import type { Ipo, Layer, MarketPhase, Novelty, ReactionLevel, RelationKind, Session, Snapshot, SourceType } from '../shared/types.ts';
 
 export const PHASE_LABEL: Record<MarketPhase, string> = { pre: '盘前', regular: '盘中', post: '盘后', overnight: '夜盘', closed: '休市' };
-export const KIND_CAL_LABEL = { data: '数据', earnings: '财报', fed: '联储', deal: '交易', other: '其他' } as const;
+export const KIND_CAL_LABEL = { data: '数据', earnings: '财报', fed: '美联储', deal: '交易', other: '其他' } as const;
 export const clock = (ms: number) => new Date(ms).toLocaleTimeString('zh-CN', { hour12: false });
 
 // ---- 文案 ----
 export const LAYER_LABEL: Record<Layer, string> = {
-  capital: '资金成本', model: 'AI Lab', cloud: '云与超大厂', neocloud: 'Neocloud', hardware: '硬件', chain: '全链条',
+  capital: '资金成本', model: 'AI Lab', cloud: '云巨头', neocloud: 'Neocloud', hardware: '硬件', chain: '全产业链',
 };
 export const SOURCE_LABEL: Record<SourceType, string> = {
-  filing: '一手披露', media: '媒体报道', anon: '匿名消息', research: '机构研究', data: '行情数据', aggregate: '二手汇总', personal: '个人账号',
+  filing: '官方披露', media: '媒体报道', anon: '知情人士', research: '机构研报', data: '行情数据', aggregate: '综合报道', personal: '社交媒体',
 };
-export const NOVELTY_LABEL: Record<Novelty, string> = { new: '新增', expected: '符合预期', repeat: '重复' };
+export const NOVELTY_LABEL: Record<Novelty, string> = { new: '新信息', expected: '符合预期', repeat: '重复信息' };
 export const SESSION_LABEL: Record<Session, string> = { pre: '盘前', intra: '盘中', post: '盘后' };
 export const LEVEL_LABEL: Record<ReactionLevel, string> = { strong: '显著', mild: '轻微', none: '无明显反应', pending: '待收盘' };
 export const KIND_LABEL: Record<RelationKind, string> = { order: '订单', equity: '股权', credit: '信贷', rate: '利率' };
@@ -57,7 +57,7 @@ export function stepOf(prev: number, cur: number, unit?: string): { dir: number;
   }
   return { dir: diff, text: withUnit(a, unit) };
 }
-/** 读数原文里括号前面的那一段 */
+/** 数据原文里括号前面的那一段 */
 export const mainText = (t: string) => t.split('（')[0];
 /** 记录的时点：今年的不带年份 */
 export const asOfLabel = (asOf: string) => {
@@ -71,9 +71,18 @@ export const asOfLabel = (asOf: string) => {
   return asOf;
 };
 export const todayIso = () => new Date().toLocaleDateString('sv');
+/** 页面上的“今天”：本机版是当天；在线快照停在数据截止日，进度不会走到快照里没有的事。 */
+export const boardToday = (snap: Snapshot) => (STATIC ? snap.meta.asOf : todayIso());
+/** IPO 走到第几步：日子已到、而且不再是“预计”的才算走过。 */
+export const ipoAt = (ipo: Ipo, today: string) => ipo.steps.reduce((n, s, i) => (s.date <= today && !s.expected ? i : n), -1);
+const IPO_STAGE: Record<string, string> = { 招股书: 'IPO 申请中', 路演: 'IPO 路演中', 定价: 'IPO 已定价', 交易: '已上市' };
+export const ipoStage = (ipo: Ipo, today: string) => {
+  const s = ipo.steps[ipoAt(ipo, today)];
+  return s ? (IPO_STAGE[s.label] ?? `IPO ${s.label}`) : 'IPO';
+};
 export const countdown = (iso: string) => {
   const d = daysBetween(todayIso(), iso);
-  return d === 0 ? '今天' : d === 1 ? '明天' : d > 0 ? `${d} 天后` : `已过 ${-d} 天`;
+  return d === 0 ? '今天' : d === 1 ? '明天' : d > 0 ? `${d} 天后` : `${-d} 天前`;
 };
 
 // ---- 路由：#/视图?e=主体 ----
@@ -128,7 +137,7 @@ export function useSnapshot() {
   const reload = useCallback(async () => {
     try {
       const res = await fetch(snapshotUrl);
-      if (!res.ok) throw new Error(`数据服务返回 ${res.status}`);
+      if (!res.ok) throw new Error(`服务返回 ${res.status}`);
       setData(await res.json());
       setError(null);
     } catch (err) {
@@ -243,7 +252,7 @@ export function useLive(reload: () => void): LiveState {
     fetch('/api/live/connect', { method: 'POST' }).then((r) => r.json()).then((j) => {
       if (j.connected) { setConnected(true); setAuthUrl(null); reloadRef.current(); }
       else if (j.authUrl) setAuthUrl(j.authUrl);
-      else setError(j.error ?? '没有连上');
+      else setError(j.error ?? '连接失败');
     }).catch((err) => setError(String(err))).finally(() => setBusy(false));
   }, []);
 

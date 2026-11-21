@@ -49,6 +49,7 @@ for (const [id, s] of Object.entries(L.sources)) {
 for (const r of L.relations) {
   need(entityIds.has(r.from) && entityIds.has(r.to), `关系 ${r.id}：主体不存在`);
   need(srcIds.has(r.src), `关系 ${r.id}：信源 ${r.src} 不存在`);
+  for (const x of r.refs ?? []) need(srcIds.has(x), `关系 ${r.id}：信源 ${x} 不存在`);
 }
 for (const m of L.metrics) {
   need(entityIds.has(m.entity), `指标 ${m.id}：主体不存在`);
@@ -78,7 +79,7 @@ for (const c of L.calendar) {
   if (c.src) need(srcIds.has(c.src), `验证点 ${c.id}：信源 ${c.src} 不存在`);
 }
 const used = new Set<string>([
-  ...L.relations.map((r) => r.src), ...L.changes.map((c) => c.src), ...L.calendar.map((c) => c.src ?? ''),
+  ...L.relations.flatMap((r) => [r.src, ...(r.refs ?? [])]), ...L.changes.map((c) => c.src), ...L.calendar.map((c) => c.src ?? ''),
   ...L.metrics.flatMap((m) => m.history.map((h) => h.src)), ...L.officials.flatMap((o) => o.statements.map((s) => s.src)),
   ...L.entities.flatMap((e) => (e.ipo ? [e.ipo.src, ...e.ipo.steps.map((s) => s.src ?? '')] : [])),
 ]);

@@ -57,14 +57,14 @@ function OfficialCard({ o, snap }: { o: Official; snap: Snapshot }) {
         <p className="meta"><span className="muted">{now.venue}</span><SourceChip source={snap.sources[now.src]} /></p>
         {before && (
           <div className="official-then">
-            <p className="label">上一次 · <span className="num">{shortDate(before.date)}</span> · {before.venue}</p>
+            <p className="label">上次表态 · <span className="num">{shortDate(before.date)}</span> · {before.venue}</p>
             <p>{before.text}</p>
             {before.quote && <blockquote lang="en">“{before.quote}”</blockquote>}
           </div>
         )}
         {change && (
           <div>
-            <p className="label">当日收益率</p>
+            <p className="label">当日收益率变动</p>
             <Reactions change={change} />
           </div>
         )}
@@ -107,7 +107,7 @@ export function RatesView({ snap }: { snap: Snapshot }) {
           const chg = q?.chg ?? (last && prev ? (last[s.key] - prev[s.key]) * 100 : 0);
           const line = daily.slice(-60).map((r) => r[s.key]);
           return v === undefined ? null : (
-            <Stat key={s.key} label={`${s.name}美债`} value={`${v.toFixed(3)}%`} sub={`${signed(chg, 1)}bp · ${when(q?.at)}`}
+            <Stat key={s.key} label={`${s.name}期美债`} value={`${v.toFixed(3)}%`} sub={`${signed(chg, 1)}bp · ${when(q?.at)}`}
               viz={<Spark values={q ? [...line, q.price] : line} width={56} height={28} label={`${s.name}期美债收益率，近 60 个交易日`} />} />
           );
         })}
@@ -125,7 +125,7 @@ export function RatesView({ snap }: { snap: Snapshot }) {
             </div>
           </div>
           {range === 'daily' ? (
-            <LineChart ariaLabel="5 年、10 年、30 年期美债收益率日线，菱形是记了联储变动的日子" height={280} format={(v) => `${v.toFixed(2)}%`}
+            <LineChart ariaLabel="5 年、10 年、30 年期美债收益率日线，菱形标出有美联储动态的日子" height={280} format={(v) => `${v.toFixed(2)}%`}
               labels={daily.map((r) => shortDate(intToIso(r.date)))} markers={markers}
               lines={SERIES.map((s) => ({ key: s.key, name: s.name, color: s.color, values: daily.map((r) => r[s.key]) }))} />
           ) : (
@@ -138,7 +138,7 @@ export function RatesView({ snap }: { snap: Snapshot }) {
 
       <section className="group" aria-labelledby="officials-title">
         <div className="group-head">
-          <h2 id="officials-title" className="title">联储官员</h2>
+          <h2 id="officials-title" className="title">美联储官员</h2>
           <span className="count">{snap.officials.length}</span>
         </div>
         <div className="officials">
@@ -148,7 +148,7 @@ export function RatesView({ snap }: { snap: Snapshot }) {
 
       <section className="group" aria-labelledby="credit-title">
         <div className="group-head">
-          <h2 id="credit-title" className="title">信用端</h2>
+          <h2 id="credit-title" className="title">信用市场</h2>
         </div>
         <div className="card list rows">
           {CREDIT.map((id) => {

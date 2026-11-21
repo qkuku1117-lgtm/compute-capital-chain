@@ -1,9 +1,9 @@
 // 账本里所有"算出来"的东西都在这里：区间涨跌、beta、市场反应、回路。
 // 原则：这里只做算术，不做判断。反应的强弱只按"相当于几倍日常波动"分档。
 import type {
-  Change, ChangeView, Entity, EntityView, InboxItem, LiveQuote, MarketPhase, Reaction, ReactionLevel, Relation, Snapshot, Stats,
+  Change, ChangeView, Entity, EntityView, LiveQuote, MarketPhase, Reaction, ReactionLevel, Relation, Snapshot, Stats,
 } from '../shared/types.ts';
-import { loadIntraday, loadLedger, loadSeries, type Bar } from './store.ts';
+import { loadIntraday, loadLedger, loadSeries, type Bar, type Ledger } from './store.ts';
 
 const BENCH = 'QQQ';
 const RATE_NAMES: Record<string, string> = { US5Y: '5 年期', US10Y: '10 年期', US30Y: '30 年期' };
@@ -64,18 +64,18 @@ function statsOf(bars: Bar[], bench: Bar[] | undefined, symbol: string): Stats {
 
 const levelOf = (z: number | null): ReactionLevel => (z === null ? 'pending' : Math.abs(z) >= 2 ? 'strong' : Math.abs(z) >= 1 ? 'mild' : 'none');
 
-/** 实时通道给的叠加层：盘中的暂计日线、各时段报价、未入账标题。 */
+/** 实时通道给的叠加层：盘中的临时日线和各时段报价。 */
 export interface LiveOverlay {
   connected: boolean;
   phase: MarketPhase;
   at: number | null;
   quotes: Map<string, LiveQuote>;
   bars: Map<string, Bar>;
-  inbox: InboxItem[];
 }
 
-export function buildSnapshot(live?: LiveOverlay): Snapshot {
-  const L = loadLedger();
+/** ledger：不传就读盘上的账本；测试时可以传一份内存里的账本进来，用同一套算法算反应。 */
+export function buildSnapshot(live?: LiveOverlay, ledger?: Ledger): Snapshot {
+  const L = ledger ?? loadLedger();
   const S = loadSeries();
   // 盘中：把实时价当作"今天这根还没收的日线"接在序列后面，后面的计算不用区分。
   const provisional = new Set<string>();
@@ -175,13 +175,13 @@ export function buildSnapshot(live?: LiveOverlay): Snapshot {
       const others = views.filter((o) => o.id !== v.id && o.reactions.some((x) => x.asset === r.asset && x.day === r.day));
       if (others.length && !seen.has('same')) {
         seen.add('same');
-        v.attribution.push(`同一交易日、同一标的另有 ${others.length} 条记录，这段波动不能单独归到本条。`);
+        v.attribution.push(`同一交易日该标的另有 ${others.length} 条动态，这段波动不能单独归因于本条。`);
       }
       if (r.kind === 'equity' && !seen.has('mkt')) {
         const bz = benchZ(r.day);
         if (bz && Math.abs(bz.z) >= 2) {
           seen.add('mkt');
-          v.attribution.push(`当日纳指 100 ${bz.move > 0 ? '+' : '−'}${Math.abs(bz.move).toFixed(1)}%，约为其日常波动的 ${Math.abs(bz.z).toFixed(1)} 倍，属于全市场行情。`);
+          v.attribution.push(`当日纳斯达克 100 指数 ${bz.move > 0 ? '+' : '−'}${Math.abs(bz.move).toFixed(1)}%，约为日常波动的 ${Math.abs(bz.z).toFixed(1)} 倍，属于全市场行情。`);
         }
       }
     }
@@ -198,18 +198,49 @@ export function buildSnapshot(live?: LiveOverlay): Snapshot {
     };
   });
 
-  // 回路：A 给 B 钱（订单 / 股权 / 担保），B 也以另一种方式给 A 钱。
+  // 循环交易：钱从一方出发，经一方或两方，又以另一笔关系回到出发的一方。
+  // 两方的：A 付给 B，B 也付给 A。三方的：A → B → C → A；同样三方正反两个方向都成圈时，只留金额大的那一圈。
   const real = L.relations.filter((r: Relation) => r.kind !== 'rate');
+  const pay = new Map<string, Relation[]>();
+  for (const r of real) pay.set(`${r.from}>${r.to}`, [...(pay.get(`${r.from}>${r.to}`) ?? []), r]);
+  const legOf = (a: string, b: string) => pay.get(`${a}>${b}`) ?? [];
+  const rank = new Map(L.entities.map((e, i) => [e.id, i]));
+  const funding = (leg: Relation[]) => leg.some((r) => r.kind !== 'order');
   const loops: Snapshot['loops'] = [];
-  const pairSeen = new Set<string>();
-  for (const r of real) {
-    const key = [r.from, r.to].sort().join('|');
-    if (pairSeen.has(key)) continue;
-    const back = real.filter((x) => x.from === r.to && x.to === r.from);
-    if (!back.length) continue;
-    pairSeen.add(key);
-    const fwd = real.filter((x) => x.from === r.from && x.to === r.to);
-    loops.push({ a: r.from, b: r.to, relations: [...fwd, ...back].map((x) => x.id) });
+  const add = (nodes: string[]) => {
+    // 从出资（股权、信贷）的一方写起；都出资或都不出资时，按主体在表里的先后
+    const turns = nodes.map((_, i) => [...nodes.slice(i), ...nodes.slice(0, i)]);
+    const score = (t: string[]) => (funding(legOf(t[0], t[1])) ? 0 : 1) * 1000 + (rank.get(t[0]) ?? 0);
+    const order = turns.sort((x, y) => score(x) - score(y))[0];
+    const legs = order.map((n, i) => legOf(n, order[(i + 1) % order.length]));
+    loops.push({ id: order.join('-'), nodes: order, legs: legs.map((l) => l.map((r) => r.id)), relations: legs.flat().map((r) => r.id) });
+  };
+  const ids = [...new Set(real.flatMap((r) => [r.from, r.to]))].sort((x, y) => (rank.get(x) ?? 0) - (rank.get(y) ?? 0));
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      if (legOf(ids[i], ids[j]).length && legOf(ids[j], ids[i]).length) add([ids[i], ids[j]]);
+    }
+  }
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      for (let k = i + 1; k < ids.length; k++) {
+        if (k === j) continue;
+        const [a, b, c] = [ids[i], ids[j], ids[k]];
+        if (!legOf(a, b).length || !legOf(b, c).length || !legOf(c, a).length) continue;
+        // 至少要有一笔是出资，才算"钱绕了一圈"；三笔都是订单的只是供应链
+        if (![legOf(a, b), legOf(b, c), legOf(c, a)].some(funding)) continue;
+        add([a, b, c]);
+      }
+    }
+  }
+  // 两方的在前；同类里金额大的在前
+  const size = (l: Snapshot['loops'][number]) => l.relations.reduce((a, id) => a + (real.find((r) => r.id === id)?.amountBn ?? 0), 0);
+  loops.sort((x, y) => x.nodes.length - y.nodes.length || size(y) - size(x));
+  const triples = new Set<string>();
+  for (let i = 0; i < loops.length; i++) {
+    if (loops[i].nodes.length < 3) continue;
+    const key = [...loops[i].nodes].sort().join('|');
+    if (triples.has(key)) loops.splice(i--, 1); else triples.add(key);
   }
 
   // 收益率：三条曲线按日期对齐，只取最近一段连续的日线。
@@ -231,7 +262,6 @@ export function buildSnapshot(live?: LiveOverlay): Snapshot {
       live: Boolean(live?.connected), liveAt: live?.at ?? null, phase: live?.phase ?? 'closed', provisional: provisional.size > 0,
     },
     quotes: Object.fromEntries(live?.quotes ?? []),
-    inbox: live?.inbox ?? [],
     entities, relations: L.relations, loops, metrics: L.metrics, changes: views,
     officials: L.officials, calendar: L.calendar, sources: L.sources,
     rates: { daily, intraday },

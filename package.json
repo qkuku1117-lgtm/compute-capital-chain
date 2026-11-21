@@ -11,8 +11,11 @@
     "preview:cloud": "wrangler dev --port 8791",
     "deploy": "npm run check && npm run build:cloud && wrangler deploy",
     "start": "NODE_ENV=production tsx server/index.ts",
+    "board": "node scripts/board.mjs",
+    "service": "node scripts/service.mjs",
     "import": "node scripts/import-klines.mjs",
     "check": "tsx scripts/check.ts",
+    "cases": "tsx scripts/curate-cases.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

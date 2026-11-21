@@ -62,6 +62,17 @@ export interface Relation {
   asOf: string;
   src: string;
   note?: string;
+  /** 说明里用到的其他信源 */
+  refs?: string[];
+}
+
+/** 一圈循环交易：钱从 nodes[0] 出发，依次经过各方，再回到 nodes[0]。 */
+export interface Loop {
+  id: string;
+  nodes: string[];
+  /** legs[i]：nodes[i] 付给下一方的各笔关系 */
+  legs: string[][];
+  relations: string[];
 }
 
 export interface MetricPoint {
@@ -182,6 +193,8 @@ export interface ChangeView extends Change {
   reactions: Reaction[];
   /** 归因提示：同日同标的有其他事件，或全市场异常波动 */
   attribution: string[];
+  /** 自动收录的条目：还在可以移除的期限里 */
+  auto?: boolean;
 }
 
 export interface EntityView extends Entity {
@@ -196,16 +209,65 @@ export type MarketPhase = 'pre' | 'regular' | 'post' | 'overnight' | 'closed';
 /** 实时报价。股票的 chg 是相对上一收盘的 %，收益率的 chg 是 bp。 */
 export interface LiveQuote { price: number; chg: number; unit: '%' | 'bp'; phase: MarketPhase; at: number }
 
-/** 实时抓到、还没整理进账本的标题。只带信源，不带任何判断。 */
-export interface InboxItem { id: string; title: string; pub: string; time: number; url?: string; entity: string }
+// ---- 内容更新：模型读资讯、筛选、撰写，通过本地校验的条目直接收录 ----
+
+/** 由谁来筛选和撰写：本机的 Claude 订阅，或 Gemini API。 */
+export type DraftEngine = 'claude' | 'gemini';
+
+/**
+ * 一篇报道的去向。前七种由模型填，本地逐篇核对；open 是本地判的：
+ * 模型没有表态，或表态核对不上（说留却没写出草稿、说记过却指不出是哪一条）。open 的报道下一轮重读。
+ */
+export type Verdict = 'keep' | 'same' | 'logged' | 'recap' | 'opinion' | 'routine' | 'offlist' | 'open';
+
+/** 读过的一篇报道和它的去向。只留标题和链接，不留正文。 */
+export interface ReadItem { id: string; at: number; entity: string; title: string; pub: string; url?: string; date: string; verdict: Verdict }
+
+/** 断档：这几天报道不少，却超过一周没有新条目的主体。 */
+export interface StaleEntity { entity: string; last: string | null; days: number | null; reports: number }
+
+export interface CurateRun {
+  at: number;
+  /** 实际作答的通道 */
+  engine: DraftEngine;
+  model: string | null;
+  /** 送去筛选的报道篇数 */
+  candidates: number;
+  drafted: number;
+  /** 模型写了、但被本地规则拦下的条数 */
+  rejected: number;
+  /** 没有得到可核对去向的篇数：下一轮重读 */
+  open?: number;
+  /** 定时自动跑的 */
+  auto?: boolean;
+  /** 选中的通道没答完，由另一个通道完成 */
+  fallback?: boolean;
+  /** 这一轮收录的条数 */
+  entered?: number;
+  /** 没能写进账本、已丢弃的条数（本机留有记录） */
+  dropped?: number;
+  /** 这一轮没取到 K 线的标的数 */
+  barsFailed?: number;
+  error?: string;
+}
+
+export interface CurateState {
+  engine: DraftEngine;
+  claude: { available: boolean; reason?: string };
+  gemini: { hasKey: boolean; model: string };
+  /** 实时行情是否已连接：资讯和 K 线都从这里取 */
+  connected: boolean;
+  /** 一轮更新正在进行 */
+  running: boolean;
+  lastRun: CurateRun | null;
+}
 
 export interface Snapshot {
   meta: { asOf: string; asOfDate: number; generatedAt: string; live: boolean; liveAt: number | null; phase: MarketPhase; provisional: boolean };
   quotes: Record<string, LiveQuote>;
-  inbox: InboxItem[];
   entities: EntityView[];
   relations: Relation[];
-  loops: { a: string; b: string; relations: string[] }[];
+  loops: Loop[];
   metrics: Metric[];
   changes: ChangeView[];
   officials: Official[];

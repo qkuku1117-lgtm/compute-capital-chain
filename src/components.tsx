@@ -1,11 +1,12 @@
 // 反复出现的小部件。原则：折叠时只给名字、数字和一个强弱标记；说明性的东西都在点开之后。
+import { useState } from 'react';
 import type { CalendarItem, ChangeView, EntityView, Metric, Reaction, ReactionLevel, Relation, Snapshot, Source } from '../shared/types.ts';
-import { bn, countdown, hrefFor, KIND_CAL_LABEL, KIND_LABEL, LEVEL_LABEL, longDate, mainText, NOVELTY_LABEL, SESSION_LABEL, shortDate, signed, SOURCE_LABEL, withUnit, type ViewId } from './lib.ts';
+import { bn, countdown, hrefFor, KIND_CAL_LABEL, KIND_LABEL, LEVEL_LABEL, longDate, mainText, NOVELTY_LABEL, SESSION_LABEL, shortDate, signed, SOURCE_LABEL, STATIC, withUnit, type ViewId } from './lib.ts';
 import { chartable, HistoryBars, MiniBars, numericPoints, SigmaTrack, StepChip } from './viz.tsx';
 
 export { Delta } from './viz.tsx';
 
-/** 信源：哪一类 + 谁发的。只标注，不评价。 */
+/** 来源：哪一类 + 谁发的。只标注，不评价。 */
 export function SourceChip({ source }: { source: Source | undefined }) {
   if (!source) return null;
   return (
@@ -14,7 +15,7 @@ export function SourceChip({ source }: { source: Source | undefined }) {
       {source.url
         ? <a href={source.url} target="_blank" rel="noreferrer noopener">{source.pub}</a>
         : <span>{source.pub}</span>}
-      {source.via && <span className="muted">经 {source.via}</span>}
+      {source.via && <span className="muted">转引自 {source.via}</span>}
     </span>
   );
 }
@@ -48,16 +49,16 @@ function ReactionRow({ r }: { r: Reaction }) {
       <span className="rx-asset">{name}</span>
       <SigmaTrack r={r} />
       <span className="num rx-move">{moveText(r)}</span>
-      <span className="num muted rx-z" title={r.kind === 'rate' ? '当日变动 ÷ 此前 60 日的日波动' : `扣除 beta×纳指 100 后的超额 ${signed(r.excess ?? 0)}%，再除以此前 60 日的残差波动`}>
+      <span className="num muted rx-z" title={r.kind === 'rate' ? '当日变动 ÷ 此前 60 个交易日的日常波动' : `扣除 beta × 纳指 100 后的超额涨跌 ${signed(r.excess ?? 0)}%，再除以此前 60 个交易日的日常波动`}>
         {Math.abs(r.z ?? 0).toFixed(1)}σ
       </span>
-      {r.provisional && <span className="tag">暂计</span>}
+      {r.provisional && <span className="tag" title="按盘中价格计算，收盘后更新">盘中</span>}
     </div>
   );
 }
 
 export function Reactions({ change }: { change: ChangeView }) {
-  if (change.noReaction) return <p className="muted">不计算 · {change.noReaction}</p>;
+  if (change.noReaction) return <p className="muted">未计算 · {change.noReaction}</p>;
   if (!change.reactions.length) return <p className="muted">无关联标的</p>;
   return (
     <div className="rx-list">
@@ -77,9 +78,25 @@ export function RxBadge({ change }: { change: ChangeView }) {
       <Meter level={r.level} />
       <span className="rxb-asset">{r.kind === 'rate' ? r.assetName : r.asset}</span>
       <span className="num">{moveText(r)}</span>
-      {r.provisional && <span className="rxb-asset">暂计</span>}
+      {r.provisional && <span className="rxb-asset">盘中</span>}
       {change.attribution.length > 0 && <span className="dagger" title={change.attribution.join(' ')}>†</span>}
     </span>
+  );
+}
+
+/** 自动收录的条目可以移除。点两下：第一下变成“确认移除”，第二下才从账本里删掉；删掉后服务端通知页面重取数据。 */
+function Undo({ id }: { id: string }) {
+  const [step, setStep] = useState<'idle' | 'armed' | 'busy' | 'failed'>('idle');
+  const go = async () => {
+    if (step !== 'armed') { setStep('armed'); return; }
+    setStep('busy');
+    const res = await fetch(`/api/curate/entries/${encodeURIComponent(id)}/undo`, { method: 'POST' }).catch(() => null);
+    if (!res?.ok) setStep('failed');
+  };
+  return (
+    <button type="button" className="link" onClick={() => void go()} onBlur={() => { if (step === 'armed') setStep('idle'); }} disabled={step === 'busy'}>
+      {step === 'armed' ? '确认移除' : step === 'failed' ? '移除失败，请重试' : '移除'}
+    </button>
   );
 }
 
@@ -116,21 +133,22 @@ export function Entry({ change, snap, view, open = false, by = 'entity' }: { cha
         <p className="entry-detail">{change.detail}</p>
         {change.caveat && <p className="callout">{change.caveat}</p>}
         <dl className="facts">
-          <div><dt>信源</dt><dd><SourceChip source={snap.sources[change.src]} /></dd></div>
+          <div><dt>来源</dt><dd><SourceChip source={snap.sources[change.src]} /></dd></div>
           <div>
-            <dt>新增量</dt>
+            <dt>信息增量</dt>
             <dd><span className={`tag${change.novelty === 'new' ? ' tag-solid' : ''}`}>{NOVELTY_LABEL[change.novelty]}</span>{change.noveltyNote && <p className="fact-note">{change.noveltyNote}</p>}</dd>
           </div>
-          <div><dt>反应</dt><dd><Reactions change={change} /></dd></div>
+          <div><dt>市场反应</dt><dd><Reactions change={change} /></dd></div>
           <div>
-            <dt>验证</dt>
+            <dt>后续看点</dt>
             <dd>{verify
-              ? <a href={hrefFor('verify')}><span className="num">{verify.date ? shortDate(verify.date) : verify.dateNote ?? '未定'}</span> {verify.title}</a>
+              ? <a href={hrefFor('verify')}><span className="num">{verify.date ? shortDate(verify.date) : verify.dateNote ?? '待定'}</span> {verify.title}</a>
               : <span className="muted">—</span>}</dd>
           </div>
         </dl>
         <p className="meta">
-          <span className="muted">{longDate(change.date)} · {SESSION_LABEL[change.session]}</span>
+          <span className="muted">{longDate(change.date)} · {SESSION_LABEL[change.session]}{change.auto ? ' · 自动收录' : ''}</span>
+          {change.auto && !STATIC && <Undo id={change.id} />}
           <EntityLink entity={ent} view={view} />
           {change.related?.map((id) => <EntityLink key={id} entity={snap.entities.find((e) => e.id === id)} view={view} />)}
         </p>
@@ -198,7 +216,7 @@ export function FlowRow({ r, dir, snap, view, max }: { r: Relation; dir: 'out' |
       <div className="row-body">
         <p>{r.label}</p>
         {r.note && <p>{r.note}</p>}
-        <p className="meta"><span className="num muted">{r.asOf}</span><SourceChip source={snap.sources[r.src]} /><EntityLink entity={other} view={view} /></p>
+        <p className="meta"><span className="num muted">{r.asOf}</span><SourceChip source={snap.sources[r.src]} />{r.refs?.map((x) => <SourceChip key={x} source={snap.sources[x]} />)}<EntityLink entity={other} view={view} /></p>
       </div>
     </details>
   );
@@ -210,7 +228,7 @@ export function VerifyItem({ c, snap, view }: { c: CalendarItem; snap: Snapshot;
   return (
     <details className="row">
       <summary>
-        <span className="row-date num">{c.date ? shortDate(c.date) : '未定'}</span>
+        <span className="row-date num">{c.date ? shortDate(c.date) : '待定'}</span>
         <span className="row-name">{c.title}</span>
         <span className="row-end">{c.date ? countdown(c.date) : c.dateNote}</span>
       </summary>
