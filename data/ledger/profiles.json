@@ -1,0 +1,1437 @@
+{
+  "fed": {
+    "what": "Federal Reserve 是美国中央银行，由 FOMC 设定联邦基金利率目标区间，并通过资产负债表操作影响银行体系准备金和期限溢价。2026 年 12 月 9 日，FOMC 以 12 比 0 的表决结果将目标区间上调 25 个基点至 4.00%–4.25%。",
+    "money": "Federal Reserve 不依赖财政拨款，收入主要来自所持 Treasuries 和 MBS 的利息，支出主要为准备金和逆回购的利息。截至 2026 年 12 月 16 日，总资产为 6.75 万亿美元，其中 Treasuries 4.60 万亿美元、MBS 1.87 万亿美元，Treasuries 持有量较上年同期增加约 4,080 亿美元。",
+    "chain": "政策利率决定 SOFR 等短端基准，浮动利率的 GPU 抵押贷款、延迟提款贷款和杠杆贷款据此定价；利率路径预期与资产负债表政策同时影响长端收益率，进而影响云厂商投资级债券的票息。其政策空间受通胀约束：2026 年 11 月 CPI 同比上涨 3.7%，核心 CPI 同比上涨 2.9%。",
+    "watch": [
+      "FOMC 会议决议，以及季度 SEP 对 2027 年末利率中位数的调整（12 月为 4.6%，9 月为 4.1%）",
+      "核心 CPI 与就业数据的月度变化对加息预期的影响",
+      "H.4.1 报表中 Treasuries 与短期国库券持有量的月度变化"
+    ],
+    "facts": [
+      {
+        "k": "Target range",
+        "v": "4.00%–4.25%（上调 25 bp，表决 12 比 0）",
+        "asOf": "2026-12-09",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+        "k": "Total assets",
+        "v": "$6.75T",
+        "asOf": "2026-12-16",
+        "url": "https://www.federalreserve.gov/releases/h41/20261217/"
+      },
+      {
+        "k": "Treasuries held",
+        "v": "$4.60T",
+        "asOf": "2026-12-16",
+        "url": "https://www.federalreserve.gov/releases/h41/20261217/"
+      },
+      {
+        "k": "SEP median, end-2027",
+        "v": "4.6%",
+        "asOf": "2026-12-09",
+        "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20261209.pdf"
+      },
+      {
+        "k": "SEP median, longer run",
+        "v": "3.4%",
+        "asOf": "2026-12-09",
+        "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20261209.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "ust": {
+    "what": "U.S. Treasuries 是美国财政部发行的联邦政府债务，期限覆盖 4 周至 30 年，其收益率是美元资产定价的无风险基准。截至 2026 年 11 月 30 日，可流通国债余额为 32.50 万亿美元。",
+    "money": "偿付来源为联邦税收和再融资。财政部预计 2026 年 10 月至 12 月向私人部门净发行可流通债务 6,180 亿美元，较 8 月的预估低 100 亿美元；11 月季度再融资规模为 1,250 亿美元，附息国债单次拍卖规模预计在未来数个季度保持不变。",
+    "chain": "投资级公司债、数据中心项目债和设备融资的固定利率均以同期限 Treasuries 收益率加信用利差定价，长端收益率上行会直接提高算力资产的融资成本和折现率。联邦政府的净发行与云厂商的大规模发债同时吸收久期需求，两者在长端存在供给竞争。",
+    "watch": [
+      "季度再融资声明中附息国债拍卖规模指引的变化，下一次公布在 2027 年 2 月",
+      "10 年期与 30 年期收益率的月度收盘水平，以及 2 年期与 10 年期利差",
+      "长端拍卖的投标倍数和间接投标占比"
+    ],
+    "facts": [
+      {
+        "k": "10Y yield",
+        "v": "5.02%",
+        "asOf": "2026-12-21",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+        "k": "30Y yield",
+        "v": "5.41%",
+        "asOf": "2026-12-21",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+        "k": "Net borrowing, Oct–Dec",
+        "v": "$618B（财政部预估，私人部门持有）",
+        "asOf": "2026-11",
+        "url": "https://home.treasury.gov/news/press-releases/sb0675/"
+      },
+      {
+        "k": "Quarterly refunding",
+        "v": "$125B",
+        "asOf": "2026-11",
+        "url": "https://home.treasury.gov/news/press-releases/sb0678"
+      },
+      {
+        "k": "Marketable debt",
+        "v": "$32.50T",
+        "asOf": "2026-11-30",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1?sort=-record_date&page%5Bsize%5D=20"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "credit": {
+    "what": "Credit market 指公开发行的投资级债券、高收益债券和银团杠杆贷款市场，是美国企业长期债务融资的主要渠道。按 Federal Reserve 金融稳定报告口径，2026 年第二季度投资级公司债余额为 8.62 万亿美元，高收益及无评级公司债为 1.70 万亿美元，杠杆贷款为 1.57 万亿美元。",
+    "money": "资金来自保险公司、养老金、共同基金、ETF 和海外机构，收益为基准利率加信用利差。2026 年的增量供给主要来自 AI 相关发行：Federal Reserve 统计，截至 10 月，与先进计算相关的债务发行超过 6,800 亿美元，结构由公司债扩展至私募债、结构化信用和项目融资。",
+    "chain": "云厂商的资本开支超出经营现金流的部分主要在此融资，芯片抵押债务和数据中心项目债则为新型云厂商与模型公司提供资金。高盛统计，截至 2026 年 11 月 6 日云厂商年内发债 2,960 亿美元，并预计 2027 年为 4,400 亿美元。J.P. Morgan Asset Management 对 2026 年与 2027 年的估计分别为 2,790 亿美元与 2,200 亿至 3,000 亿美元，统计范围不同，不可直接比较。约束来自投资者的单一发行人和行业集中度限额、评级机构对租赁及担保义务的处理，以及 GPU 残值的不确定性。",
+    "watch": [
+      "CDX IG 与 CDX HY 利差的月度变化，以及 Oracle、CoreWeave 等单一发行人的 5 年期 CDS",
+      "超大规模云厂商投资级债券的月度发行规模、期限结构和新发溢价",
+      "芯片抵押债务的规模、评级依据和残值假设"
+    ],
+    "facts": [
+      {
+        "k": "AI-related issuance",
+        "v": "> $680B（先进计算相关，1–10 月）",
+        "asOf": "2026-10",
+        "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf"
+      },
+      {
+        "k": "IG corporate bonds outstanding",
+        "v": "$8.62T",
+        "asOf": "2026 Q2",
+        "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf"
+      },
+      {
+        "k": "Leveraged loans outstanding",
+        "v": "$1.57T",
+        "asOf": "2026 Q2",
+        "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf"
+      },
+      {
+        "k": "Hyperscaler issuance 2026E",
+        "v": "$279B（J.P. Morgan AM 估计）",
+        "asOf": "2026",
+        "url": "https://am.jpmorgan.com/wr/en/asset-management/institutional/insights/market-insights/market-updates/on-the-minds-of-investors/can-credit-markets-absorb-the-ai-buildout"
+      },
+      {
+        "k": "Chip-backed debt",
+        "v": "$232B（Financial Times 统计）",
+        "asOf": "2026-12",
+        "url": "https://dealroom.co/news/181639-ai-chip-backed-debt-hits-232b-nearly-all-raised-in-2026/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "pcredit": {
+    "what": "Private credit 指由非银行机构直接发放并持有的贷款，主要管理人包括 Apollo、Blackstone、Blue Owl、Ares 和 Oaktree，投资标的涵盖中型企业直接贷款、资产支持融资和数据中心租赁。Federal Reserve 估计，2026 年第二季度美国私募信贷余额为 1.50 万亿美元，同比增长 13.8%。",
+    "money": "资金来自保险公司、养老金等机构，以及面向个人投资者的半流动性基金；管理人收取管理费和业绩报酬，投资者获得浮动利息收入。Blackstone 的 BCRED 规模为 745 亿美元，2026 年第四季度赎回申请约占 9%，低于上一季度的约 10%，该基金每季度回购上限为 5%。",
+    "chain": "Private credit 为评级较低或资产负债表规模不足的主体提供算力融资，常见形式为设备租赁、延迟提款贷款和售后回租。2026 年 12 月 1 日，SpaceX 与 Apollo 关联方签订最高 513 亿美元的 AI 硬件租赁，其中偿还设备融资本金的部分约 436 亿美元，加权平均利率约 8.28%。约束来自半流动性基金的赎回压力、软件行业贷款的估值下调，以及银行对基金的授信意愿。",
+    "watch": [
+      "大型半流动性基金的季度赎回申请比例及回购上限的执行情况",
+      "非应计贷款比例与 PIK 利息占比，尤其是软件行业敞口",
+      "单笔规模超过 100 亿美元的 GPU 租赁和数据中心融资的定价与担保条款"
+    ],
+    "facts": [
+      {
+        "k": "Private credit outstanding",
+        "v": "$1.50T（同比 +13.8%）",
+        "asOf": "2026 Q2",
+        "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf"
+      },
+      {
+        "k": "BCRED size",
+        "v": "$74.5B",
+        "asOf": "2026-12",
+        "url": "https://jamaica-gleaner.com/article/business/20261206/blackstones-75-billion-private-credit-fund-sees-redemption-requests-dip"
+      },
+      {
+        "k": "BCRED redemption requests",
+        "v": "约 9%（季度回购上限 5%）",
+        "asOf": "2026 Q4",
+        "url": "https://jamaica-gleaner.com/article/business/20261206/blackstones-75-billion-private-credit-fund-sees-redemption-requests-dip"
+      },
+      {
+        "k": "Apollo–SpaceX lease",
+        "v": "最高 $51.3B",
+        "asOf": "2026-12-01",
+        "url": "https://teslanorth.com/2026/12/04/spacex-apollo-51-billion-ai-hardware-lease/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "softbank": {
+    "what": "SoftBank Group 是总部位于东京的投资控股公司，核心资产包括 Arm 的控股权、OpenAI 约 13% 的股权、SoftBank Vision Funds 以及日本电信业务 SoftBank Corp.。公司在东京证券交易所上市，2026 年将 DigitalBridge 纳入合并范围，扩大了数字基础设施资产管理业务。",
+    "money": "合并收入主要来自日本电信业务和 Arm 的授权费与版税，利润则主要受投资公允价值变动影响。截至 2026 年 9 月 30 日的六个月，净销售额为 4.24 万亿日元，同比增长 13.3%；归属于母公司所有者的净亏损为 7,680 亿日元，其中包括美国 AI 数据中心发电设备采购计划调整产生的 5,972 亿日元损失。",
+    "chain": "SoftBank 以债务和资产抵押融资向 OpenAI 提供股权资金：2026 年 10 月完成最后一笔 100 亿美元追加投资后，累计投资额为 646 亿美元。融资来源包括 118.7 亿美元定期贷款、以全部 Intel 持股为标的的 73.5 亿美元预付远期合约、增加 50 亿美元的 Arm 股票保证金贷款，以及公开发行债券。约束来自 Arm 股价与 OpenAI 估值对抵押能力的影响，以及再融资成本。",
+    "watch": [
+      "5 年期 CDS 与美元债、日元债的发行利率",
+      "OpenAI 持股的公允价值变动及其上市安排",
+      "Arm 股票保证金贷款余额、贷款价值比（LTV）和到期债务结构"
+    ],
+    "facts": [
+      {
+        "k": "Cumulative OpenAI investment",
+        "v": "$64.6B（持股约 13%）",
+        "asOf": "2026-10",
+        "url": "https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"
+      },
+      {
+        "k": "OpenAI stake fair value",
+        "v": "$99.6B（对应成本 $54.6B）",
+        "asOf": "2026-09-30",
+        "url": "https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"
+      },
+      {
+        "k": "Net loss, H1 FY26",
+        "v": "¥768.0B（归属母公司）",
+        "asOf": "2026-04 至 2026-09",
+        "url": "https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"
+      },
+      {
+        "k": "Prepaid forwards on Intel shares",
+        "v": "$7.35B",
+        "asOf": "2026-08",
+        "url": "https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"
+      },
+      {
+        "k": "Bond issuance, H1 FY26",
+        "v": "¥4,065.3B 等值",
+        "asOf": "2026-04 至 2026-09",
+        "url": "https://group.softbank/system/files/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "anthropic": {
+    "what": "Anthropic 是美国 AI 模型公司，开发 Claude 系列模型，通过 API、企业订阅和 Claude Code 等产品向企业与个人销售。公司于 2026 年 11 月 19 日在 Nasdaq 上市，代码 ANT，发行价为 83 美元，基础发行募资约 813 亿美元。",
+    "money": "收入来自按量计费和订阅：2026 年前九个月收入为 332 亿美元，其中按量计费 263 亿美元，占 79%。前五大客户合计约占 25%，无单一客户超过 10%。2026 年第三季度收入为 169.6 亿美元，环比增长 47%，GAAP 经营亏损为 5.67 亿美元；前九个月经营活动现金流为 65.7 亿美元。2025 年收入为 45.85 亿美元。",
+    "chain": "Anthropic 向云厂商和设备出租方支付算力费用，向企业与个人客户收取模型使用费。招股书披露的采购与租赁承诺约 9,009 亿美元，其中约 707 亿美元于 2026 年 9 月 30 日后的 12 个月内到期。主要对手方包括 Google（至少 1,213 亿美元）、Amazon（至少 1,100 亿美元）、Microsoft（至少 472 亿美元）、Broadcom 及融资方（设备租赁约 1,612 亿美元）和 SpaceX（最高 1,205 亿美元）。Amazon 与 Google 同时为股东和供应商。约束来自算力交付进度，以及固定付款义务与收入增速的匹配程度。",
+    "watch": [
+      "季度收入增速与经营利润率，以及算力成本占收入的比例",
+      "长期承诺总额和未来 12 个月到期付款的变化",
+      "TPU、Trainium 与 Nvidia GPU 新增容量的交付时间",
+      "上市后锁定期安排及主要股东持股变动"
+    ],
+    "facts": [
+      {
+        "k": "IPO price",
+        "v": "$83（基础发行 $81.3B）",
+        "asOf": "2026-11-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$16.956B（环比 +47%）",
+        "asOf": "2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "k": "Revenue FY2025",
+        "v": "$4.585B",
+        "asOf": "2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "k": "Purchase and lease commitments",
+        "v": "约 $900.9B，12 个月内到期 $70.7B",
+        "asOf": "2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "k": "Google minimum commitment",
+        "v": "至少 $121.3B（2026-04 至 2033-07）",
+        "asOf": "2026-11-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "k": "Cash and short-term investments",
+        "v": "$232.4B（备考调整后）",
+        "asOf": "2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "openai": {
+    "what": "OpenAI 是美国 AI 模型公司，主要产品包括 ChatGPT、Codex 和面向开发者的 API，并与 Broadcom 合作开发自研推理芯片。公司未上市；The Wall Street Journal 报道其已秘密提交上市申请，目标为 2027 年挂牌。",
+    "money": "收入来自 ChatGPT 个人与企业订阅、API 用量和广告。公司不公开财务报表，以下数据均来自媒体报道：2026 年第三季度收入约 100 亿美元，环比增长近 50%；调整后经营亏损约 109 亿美元；11 月末年化收入约 500 亿美元，较第四季度内部目标低约 20%。",
+    "chain": "OpenAI 是已签约算力规模最大的采购方之一，付款对象包括 Microsoft Azure、Oracle、AWS、CoreWeave、AMD 和 Broadcom，股权资金来自 SoftBank、Amazon、Nvidia、MGX 等投资者。多项合约由供应商提供信用支持：Nvidia 为 SB Energy 俄亥俄园区约 4.25 GW 的建设提供最高 1,050 亿美元担保，该园区以长期租约供 OpenAI 使用。约束来自收入增速与固定算力付款之间的差距，以及持续的外部融资需求。",
+    "watch": [
+      "年化收入与内部目标的偏离程度，以及企业收入占比",
+      "公开招股文件的提交时间及其中披露的算力承诺总额",
+      "Oracle、Microsoft、CoreWeave 合约的付款与交付进度",
+      "供应商担保和残值保证规模的变化"
+    ],
+    "facts": [
+      {
+        "k": "Q3 2026 revenue",
+        "v": "约 $10B（Bloomberg 报道）",
+        "asOf": "2026-Q3",
+        "url": "https://news.bgov.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion"
+      },
+      {
+        "k": "Q3 2026 adjusted operating loss",
+        "v": "约 $10.9B（WSJ 报道）",
+        "asOf": "2026-Q3",
+        "url": "https://www.silicon.co.uk/cloud/ai/openai-losses-632286"
+      },
+      {
+        "k": "Annualized revenue",
+        "v": "约 $50B（WSJ 报道）",
+        "asOf": "2026-11",
+        "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+      },
+      {
+        "k": "Purchase commitments",
+        "v": "约 $665B（The Information 报道）",
+        "asOf": "2026-03-31",
+        "url": "https://augment.market/pulse/openai-reportedly-0-debt-665b-in-commitments"
+      },
+      {
+        "k": "Microsoft revenue from OpenAI",
+        "v": "$10.0B / 季度",
+        "asOf": "2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+      },
+      {
+        "k": "Nvidia guarantee",
+        "v": "上限 $105.0B，约 4.25GW，尚未生效",
+        "asOf": "2026-10-25",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "spacex": {
+    "what": "SpaceX 经营火箭发射、Starlink 卫星通信和 AI 业务，2026 年 2 月以换股方式收购 xAI，取得 Grok 模型与 Colossus 数据中心。公司于 2026 年 6 月 12 日上市，代码 SPCX。",
+    "money": "2026 年第三季度收入为 146 亿美元，同比增长 161%。其中 Super Intelligence 分部（AI 与算力租赁）收入 75.6 亿美元，Connectivity 分部 52.5 亿美元，Space 分部 17.7 亿美元；Starlink 用户数为 1,360 万。公司披露一名未具名客户占当季收入的 34.5%，Bloomberg 报道该客户为 Anthropic。",
+    "chain": "SpaceX 兼具算力采购方与出租方身份：向 Nvidia 等供应商采购 GPU，再将 Colossus 容量出租给 Anthropic 等客户。Anthropic 招股文件披露的合约最高金额为 1,205 亿美元，期限至 2029 年，2027 年初之后可提前 90 天通知终止。设备资金来自债券市场和私募信贷，包括约 440 亿美元的 GPU 融资票据和 Apollo 关联方最高 513 亿美元的设备租赁。约束来自客户集中度、合约可终止条款，以及电力与 GPU 交付。",
+    "watch": [
+      "Super Intelligence 分部收入及最大客户占比",
+      "已投运算力容量与公司年末 2.5–3 GW 目标的差距",
+      "资本开支、债务余额与信用评级",
+      "Anthropic 合约进入可终止期后的续约情况"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$14.6B（同比 +161%）",
+        "asOf": "2026 Q3",
+        "url": "https://pulse2.com/spacex-q3-revenue-surges-161-to-14-6-billion-as-super-intelligence-and-starlink-growth-accelerate/"
+      },
+      {
+        "k": "Super Intelligence revenue",
+        "v": "$7.56B",
+        "asOf": "2026 Q3",
+        "url": "https://pulse2.com/spacex-q3-revenue-surges-161-to-14-6-billion-as-super-intelligence-and-starlink-growth-accelerate/"
+      },
+      {
+        "k": "Starlink subscribers",
+        "v": "13.6M",
+        "asOf": "2026-09-30",
+        "url": "https://pulse2.com/spacex-q3-revenue-surges-161-to-14-6-billion-as-super-intelligence-and-starlink-growth-accelerate/"
+      },
+      {
+        "k": "Largest customer share",
+        "v": "34.5%（Customer B）",
+        "asOf": "2026 Q3",
+        "url": "https://teslanorth.com/2026/10/29/spacex-customer-b-345-q3-reportedly-anthropic/"
+      },
+      {
+        "k": "GPU financing notes",
+        "v": "约 $44B",
+        "asOf": "2026-11",
+        "url": "https://w.media/apollo-and-goldman-sachs-announce-pricing-of-us-44-billion-spacex-gpu-financing/"
+      },
+      {
+        "k": "Apollo equipment lease",
+        "v": "最高 $51.3B",
+        "asOf": "2026-12-01",
+        "url": "https://magica.com/news/spacex-finalizes-apollo-gpu-equipment-lease"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "msft": {
+    "what": "Microsoft 是全球主要的企业软件与云服务公司，产品包括 Azure、Microsoft 365、Windows、LinkedIn、GitHub 和 Xbox，并自研 Maia 加速器。公司自 2027 财年起将报告分部由三个调整为 Agents and Infra 与 Devices and Consumer 两个。",
+    "money": "收入主要来自企业订阅与云用量。2027 财年第一季度（截至 2026 年 9 月 30 日）收入为 923 亿美元，同比增长 19%，其中 Agents and Infra 为 768 亿美元，Devices and Consumer 为 155 亿美元；Azure 收入同比增长 48%。同期来自 OpenAI 的收入为 100 亿美元，约占总收入的 11%。",
+    "chain": "Microsoft 向 Nvidia、AMD、Marvell、Intel 等供应商及数据中心承包商付款，并向 Nebius 等新型云厂商租用容量；收款方为企业客户、OpenAI 和 Anthropic。公司持有 OpenAI 约 24% 的股权，同时是其云服务供应商。资本开支主要由经营现金流覆盖，2027 财年第一季度含融资租赁的资本开支为 452 亿美元，自由现金流为 186 亿美元。约束来自数据中心电力与第三方容量的交付进度。",
+    "watch": [
+      "Azure 固定汇率增速与季度指引的差异",
+      "含融资租赁的资本开支与自由现金流",
+      "商业 RPO 中 OpenAI 与 Anthropic 的占比，以及 OpenAI 应收款余额",
+      "Nebius 等第三方租赁容量的交付时间"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FQ1 FY27",
+        "v": "$92.3B（同比 +19%）",
+        "asOf": "2026-09-30",
+        "url": "https://www.verdict.co.uk/microsoft-32-rise-q1-fy27/"
+      },
+      {
+        "k": "Azure growth",
+        "v": "48%",
+        "asOf": "FQ1 FY27",
+        "url": "https://www.verdict.co.uk/microsoft-32-rise-q1-fy27/"
+      },
+      {
+        "k": "Commercial RPO",
+        "v": "$677B（同比 +73%）",
+        "asOf": "2026-09-30",
+        "url": "https://www.verdict.co.uk/microsoft-32-rise-q1-fy27/"
+      },
+      {
+        "k": "Capex incl. finance leases",
+        "v": "$45.2B",
+        "asOf": "FQ1 FY27",
+        "url": "https://sixsigmaresearch.com/p/microsoft-corp-earnings-update-fiscal"
+      },
+      {
+        "k": "Revenue from OpenAI",
+        "v": "$10.0B",
+        "asOf": "FQ1 FY27",
+        "url": "https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/"
+      },
+      {
+        "k": "OpenAI stake",
+        "v": "约 24%",
+        "asOf": "2026-09-30",
+        "url": "https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "googl": {
+    "what": "Alphabet 是 Google 的母公司，业务包括搜索与广告、YouTube、Google Cloud 和 Android，并开发 Gemini 模型与自研 TPU 加速器。TPU 用于公司内部训练和推理，也通过 Google Cloud 向外部客户提供。",
+    "money": "广告仍是最大收入来源。2026 年第三季度收入为 1,276 亿美元，同比增长 25%，其中广告收入 820 亿美元；Google Cloud 收入为 307 亿美元，同比增长 103%，经营利润率为 36.2%。第三季度末 Google Cloud 积压订单为 5,610 亿美元，其中超过 55% 预计在 24 个月内确认收入。",
+    "chain": "Alphabet 向 Broadcom、MediaTek、TSMC 供应链、Nvidia 及数据中心承包商付款，收款方包括广告主、云客户和 Anthropic；后者承诺在 2033 年 7 月前向 Google 支付至少约 1,213 亿美元，Google 同时持有其股权。第三季度购置物业与设备支出为 513.6 亿美元，自由现金流为负 90.7 亿美元，资本开支已不能由当季经营现金流完全覆盖。约束来自电力、TPU 产能和先进封装供给。",
+    "watch": [
+      "2027 年资本开支的正式指引，公司称将显著高于 2026 年",
+      "Google Cloud 收入增速、积压订单及经营利润率",
+      "自由现金流转负的持续时间与发债规模",
+      "TPU 对外部署的客户范围，包括 Oracle Cloud Infrastructure"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$127.6B（同比 +25%）",
+        "asOf": "2026 Q3",
+        "url": "https://analyticsindiamag.com/ai-news/alphabet-revenue-jumps-25-as-google-cloud-doubles-search-growth-slows"
+      },
+      {
+        "k": "Google Cloud revenue",
+        "v": "$30.7B（同比 +103%）",
+        "asOf": "2026 Q3",
+        "url": "https://analyticsindiamag.com/ai-news/alphabet-revenue-jumps-25-as-google-cloud-doubles-search-growth-slows"
+      },
+      {
+        "k": "Cloud backlog",
+        "v": "$561B",
+        "asOf": "2026-09-30",
+        "url": "https://analyticsindiamag.com/ai-news/alphabet-revenue-jumps-25-as-google-cloud-doubles-search-growth-slows"
+      },
+      {
+        "k": "PP&E purchases",
+        "v": "$51.36B",
+        "asOf": "2026 Q3",
+        "url": "https://www.verdict.co.uk/alphabet-reports-25-revenue-growth-q3-2026/"
+      },
+      {
+        "k": "Free cash flow",
+        "v": "−$9.07B",
+        "asOf": "2026 Q3",
+        "url": "https://www.verdict.co.uk/alphabet-reports-25-revenue-growth-q3-2026/"
+      },
+      {
+        "k": "Capex guidance 2026",
+        "v": "$195B–$205B",
+        "asOf": "2026-10",
+        "url": "https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "amzn": {
+    "what": "Amazon 经营电商零售、第三方卖家服务、广告和云计算业务，AWS 是全球收入规模最大的云基础设施业务之一。公司自研 Trainium 加速器和 Graviton CPU，并为 Anthropic 与 OpenAI 提供算力。",
+    "money": "2026 年第三季度净销售额为 2,019 亿美元，其中北美业务 1,129 亿美元、国际业务 431 亿美元、AWS 460 亿美元。AWS 同比增长 39%，贡献经营利润 178 亿美元，占公司经营利润 281 亿美元的 63%。第三季度末 AWS 积压订单为 5,780 亿美元。",
+    "chain": "Amazon 向 Nvidia、Marvell、存储厂商、电力供应商及建筑承包商付款，收款方包括企业云客户、Anthropic（2026 年 5 月至 2036 年 4 月承诺至少 1,100 亿美元）和 OpenAI。公司同时持有 Anthropic 与 OpenAI 的股权。截至第三季度的过去十二个月，经营现金流为 1,683 亿美元，自由现金流为负 424 亿美元，差额部分依靠债务融资，包括 12 月发行的 130 亿美元可转换债券。约束来自电力接入和芯片供给。",
+    "watch": [
+      "AWS 收入增速与经营利润率",
+      "过去十二个月自由现金流与新增债务规模",
+      "Trainium 的承诺规模，以及对 AWS 以外客户销售的进展",
+      "2027 年资本开支指引"
+    ],
+    "facts": [
+      {
+        "k": "Net sales Q3 2026",
+        "v": "$201.9B",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/412054/amazoncom-announces-third-quarter-results"
+      },
+      {
+        "k": "AWS revenue",
+        "v": "$46.0B（同比 +39%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/412054/amazoncom-announces-third-quarter-results"
+      },
+      {
+        "k": "AWS operating income",
+        "v": "$17.8B",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/412054/amazoncom-announces-third-quarter-results"
+      },
+      {
+        "k": "TTM free cash flow",
+        "v": "−$42.4B",
+        "asOf": "2026-09-30",
+        "url": "https://finviz.com/news/412054/amazoncom-announces-third-quarter-results"
+      },
+      {
+        "k": "AWS backlog",
+        "v": "$578B",
+        "asOf": "2026-09-30",
+        "url": "https://www.aboutamazon.com/news/company-news/aws-growth-ai-demand-q3-2026-earnings"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "meta": {
+    "what": "Meta Platforms 经营 Facebook、Instagram、WhatsApp 和 Threads，并开发 AI 模型、自研 MTIA 加速器和可穿戴设备。与其他大型云厂商不同，其算力主要用于自有产品的推荐、广告和 AI 助手。",
+    "money": "收入几乎全部来自广告。2026 年第三季度收入为 646.0 亿美元，同比增长 26%，其中广告收入 630.6 亿美元，占 98%。公司预计 Reality Labs 2026 年经营亏损为 180 亿至 190 亿美元。",
+    "chain": "Meta 是算力采购方，付款对象包括 Nvidia、AMD、Broadcom，以及 CoreWeave、Nebius、Oracle 等容量出租方。资金来自广告业务的经营现金流、债券发行与股权融资：2026 年 10 月，公司为 $25B 普通股（远期出售，预计不晚于 2027 年 11 月 19 日结算）与 $12.5B 强制可转换优先股定价。截至 2026 年 9 月 30 日，尚未开始的租赁承诺为 3,557 亿美元，不可撤销合同承诺为 4,545 亿美元，其中 1,214 亿美元于 2027 年到期。约束来自自由现金流下降、信用评级展望，以及外部算力收入来源有限。",
+    "watch": [
+      "2027 年资本开支与总费用指引",
+      "广告收入增速与资本开支增速的差距",
+      "表外租赁与合同承诺总额的季度变化",
+      "新增债券发行规模及评级机构行动"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$64.60B（同比 +26%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/405782/meta-reports-third-quarter-2026-results"
+      },
+      {
+        "k": "Capex Q3 2026",
+        "v": "$34.91B",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/405782/meta-reports-third-quarter-2026-results"
+      },
+      {
+        "k": "Capex guidance 2026",
+        "v": "$135B–$145B",
+        "asOf": "2026-10",
+        "url": "https://finviz.com/news/405782/meta-reports-third-quarter-2026-results"
+      },
+      {
+        "k": "Leases not yet commenced",
+        "v": "$355.7B",
+        "asOf": "2026-09-30",
+        "url": "https://magica.com/news/meta-825-billion-leases-contracts-ai-buildout"
+      },
+      {
+        "k": "Non-cancelable commitments",
+        "v": "$454.5B",
+        "asOf": "2026-09-30",
+        "url": "https://magica.com/news/meta-825-billion-leases-contracts-ai-buildout"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "orcl": {
+    "what": "Oracle 是企业软件与云基础设施公司，产品包括 Oracle Database、Fusion 与 NetSuite 应用，以及 Oracle Cloud Infrastructure（OCI）。OCI 承接大规模 GPU 集群租赁业务，是 OpenAI 的主要算力供应商之一。",
+    "money": "2027 财年第二季度（截至 2026 年 11 月 30 日）收入为 221 亿美元，同比增长 38%，其中云收入 143 亿美元；OCI 收入为 100 亿美元，同比增长 146%，SaaS 收入为 43 亿美元，软件收入为 56 亿美元。RPO 为 6,380 亿美元，低于上一季度的 6,640 亿美元；S&P 估计其中约一半来自 OpenAI。",
+    "chain": "Oracle 向 Nvidia、AMD 等芯片供应商和数据中心出租方付款，再按多年期合约向 OpenAI、Meta、Google 等客户收取租金。第二季度自由现金流为负 244 亿美元，资金缺口由债务、客户预付款、客户自带硬件和供应商融资填补，其中设备融资额度最高 157 亿美元，固定利率 5.5%。约束来自杠杆水平、BBB- 的 S&P 评级（投资级最低一档），以及对单一客户付款能力的依赖。",
+    "watch": [
+      "RPO 总额及其中 OpenAI 的占比",
+      "季度自由现金流，以及客户预付款与客户自带硬件的规模",
+      "5 年期 CDS 与 S&P、Moody's 的评级行动",
+      "OCI 毛利率和新增容量的交付进度"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FQ2 FY27",
+        "v": "$22.1B（同比 +38%）",
+        "asOf": "2026-11-30",
+        "url": "https://finviz.com/news/433350/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion"
+      },
+      {
+        "k": "OCI revenue",
+        "v": "$10.0B（同比 +146%）",
+        "asOf": "FQ2 FY27",
+        "url": "https://finviz.com/news/433350/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion"
+      },
+      {
+        "k": "RPO",
+        "v": "$638B（上一季度 $664B）",
+        "asOf": "2026-11-30",
+        "url": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+      },
+      {
+        "k": "Free cash flow",
+        "v": "−$24.4B",
+        "asOf": "FQ2 FY27",
+        "url": "https://finviz.com/news/433350/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion"
+      },
+      {
+        "k": "Equipment financing facility",
+        "v": "最高 $15.7B，固定利率 5.5%",
+        "asOf": "2026-12",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf"
+      },
+      {
+        "k": "S&P rating",
+        "v": "BBB-（投资级最低一档）",
+        "asOf": "2026-07",
+        "url": "https://startupfortune.com/sps-downgrade-leaves-oracle-financing-openais-bet-years-before-it-pays-off/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "crwv": {
+    "what": "CoreWeave 是专营 GPU 算力租赁的新型云厂商，2025 年 3 月在 Nasdaq 上市，代码 CRWV。截至 2026 年第三季度末，公司运行中电力容量超过 1.7 GW，已签约容量超过 4.6 GW。",
+    "money": "收入主要来自多年期照付不议合约。2026 年第三季度收入为 36.6 亿美元，同比增长 168%，净亏损为 7.09 亿美元；积压订单为 1,325 亿美元。客户集中度较高，10-Q 披露两名未具名客户分别占当季收入的 30% 和 24%；主要签约客户包括 Microsoft、Meta 和 OpenAI。",
+    "chain": "CoreWeave 以客户合约和 GPU 作为抵押举债，向 Nvidia 采购设备，再以租金偿付债务。Nvidia 同时是其供应商、股东和剩余产能采购承诺方，承诺上限为 63 亿美元，期限至 2032 年。第三季度末债务本金为 475 亿美元，当季利息支出为 8.46 亿美元，占收入的 23%。约束来自再融资成本、2027 年 109.7 亿美元的到期债务，以及数据中心交付延迟。",
+    "watch": [
+      "季度利息支出占收入的比例及经调整经营利润率",
+      "5 年期 CDS 与 2031、2032 年到期债券的价格",
+      "积压订单转化为收入的进度，以及客户集中度",
+      "2027 年到期债务的再融资安排"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$3.66B（同比 +168%）",
+        "asOf": "2026 Q3",
+        "url": "https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/"
+      },
+      {
+        "k": "Backlog",
+        "v": "$132.5B",
+        "asOf": "2026-09-30",
+        "url": "https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/"
+      },
+      {
+        "k": "Debt principal",
+        "v": "$47.5B",
+        "asOf": "2026-09-30",
+        "url": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf"
+      },
+      {
+        "k": "2027 maturities",
+        "v": "$10.97B",
+        "asOf": "2026-09-30",
+        "url": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf"
+      },
+      {
+        "k": "Interest expense",
+        "v": "$846M",
+        "asOf": "2026 Q3",
+        "url": "https://sec-api.io/insights/coreweave-crwv-q3-2026-earnings-132-5bn-backlog-4-6-gw-contracted-power-and-46-9bn-of-debt-sec-filing-analysis"
+      },
+      {
+        "k": "Contracted power",
+        "v": "超过 4.6 GW（运行中超过 1.7 GW）",
+        "asOf": "2026-09-30",
+        "url": "https://sec-api.io/insights/coreweave-crwv-q3-2026-earnings-132-5bn-backlog-4-6-gw-contracted-power-and-46-9bn-of-debt-sec-filing-analysis"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "nbis": {
+    "what": "Nebius Group 是总部位于阿姆斯特丹的 AI 云公司，前身为 Yandex N.V.，2024 年完成俄罗斯业务剥离后转型，在 Nasdaq 上市，代码 NBIS。公司自建数据中心并向 AI 开发者和大型科技公司出租 GPU 算力。",
+    "money": "2026 年第三季度收入为 9.81 亿美元，同比增长 571%，经调整 EBITDA 为 4.66 亿美元；前九个月收入为 19.6 亿美元。收入由大型长期合约和自助云服务构成，主要合约方为 Meta 和 Microsoft，其中 Meta 于 2026 年 3 月签订最高 270 亿美元的协议，包括 120 亿美元专用容量和最高 150 亿美元的附加容量。",
+    "chain": "Nebius 向 Nvidia 采购 GPU，向电力与建筑供应商付款，再按合约进度向 Meta、Microsoft 收款。融资来源包括可转换债券、客户预付款和 Nvidia 于 2026 年 3 月认购的 20 亿美元预付认股权证。公司预计 2026 年资本开支约 270 亿美元，2027 年为 400 亿至 450 亿美元，远高于同期收入。约束来自容量交付进度，Microsoft 新泽西项目剩余容量已延后至 2027 年第二季度。",
+    "watch": [
+      "年化经常性收入（ARR）与 2027 年 120 亿至 130 亿美元收入展望的进度",
+      "Microsoft 与 Meta 专用容量的交付时间",
+      "资本开支的融资结构，尤其是可转换债券和资产抵押融资"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$980.8M（同比 +571%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/421548/nebius-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Adjusted EBITDA",
+        "v": "$465.8M",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/421548/nebius-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Capex 2026E",
+        "v": "约 $27B",
+        "asOf": "2026",
+        "url": "https://stockanalysis.com/news/nebius-q3-2026-earnings/"
+      },
+      {
+        "k": "Revenue outlook 2027",
+        "v": "$12B–$13B",
+        "asOf": "2026-11",
+        "url": "https://stockanalysis.com/news/nebius-q3-2026-earnings/"
+      },
+      {
+        "k": "Capex outlook 2027",
+        "v": "$40B–$45B",
+        "asOf": "2026-11",
+        "url": "https://stockanalysis.com/news/nebius-q3-2026-earnings/"
+      },
+      {
+        "k": "Meta agreement",
+        "v": "最高 $27B",
+        "asOf": "2026-03-16",
+        "url": "https://siliconangle.com/2026/03/16/nebius-secures-27b-ai-infrastructure-commitment-meta-platforms/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "nvda": {
+    "what": "Nvidia 设计 GPU、CPU、网络芯片及整机柜系统，并提供 CUDA 软件平台，是 AI 训练与推理加速器的主要供应商。公司采用无晶圆厂模式，制造、先进封装和 HBM 均依赖外部供应商；当前主力平台为 Blackwell 与 2026 年下半年开始出货的 Vera Rubin。",
+    "money": "2027 财年第三季度（截至 2026 年 10 月 25 日）收入为 1,158 亿美元，同比增长 103%，其中 Data Center 收入为 1,076 亿美元，占 93%。Data Center 收入中，hyperscale 客户贡献 601 亿美元，AI Clouds、Industrial 与 Enterprise 客户贡献 475 亿美元。公司预计第四季度收入为 1,300 亿美元，上下浮动 3%，且未计入来自中国的数据中心计算收入。",
+    "chain": "Nvidia 向 TSMC、SK hynix、Samsung、Micron 等供应商付款，第三季度末供应与产能承诺为 3,900 亿美元；收款方为云厂商、新型云厂商、服务器厂商和模型公司。公司通过股权投资、担保和延长账期支持下游客户，担保最大总敞口为 1,180 亿美元，其中 1,050 亿美元对应 SB Energy 为 OpenAI 建设的园区，按建成进度生效，首期预计在 2029 财年。约束来自存储与先进封装供给、美国出口管制，以及公司治理与合规调查。",
+    "watch": [
+      "Data Center 收入增速与毛利率，公司对第四季度毛利率的指引为 71%–72%",
+      "供应承诺、担保敞口与新型云厂商协议余额的季度变化",
+      "S&P 于 2026 年 11 月 25 日启动的 90 天评级观察的结论",
+      "对华芯片出口许可与相关立法的生效情况"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FQ3 FY27",
+        "v": "$115.8B（同比 +103%）",
+        "asOf": "2026-10-25",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+      },
+      {
+        "k": "Data Center revenue",
+        "v": "$107.6B（同比 +110%）",
+        "asOf": "2026-10-25",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+      },
+      {
+        "k": "Q4 revenue guidance",
+        "v": "$130.0B ±3%（14 周）",
+        "asOf": "2026-11-17",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+      },
+      {
+        "k": "Supply and capacity commitments",
+        "v": "$390B",
+        "asOf": "2026-10-25",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+      },
+      {
+        "k": "Guarantees, maximum gross exposure",
+        "v": "$118.0B",
+        "asOf": "2026-10-25",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+      },
+      {
+        "k": "S&P rating",
+        "v": "AA，列入负面信用观察",
+        "asOf": "2026-11-25",
+        "url": "https://stockanalysis.com/news/nvidia-sp-rating-creditwatch-negative/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "avgo": {
+    "what": "Broadcom 经营半导体与基础设施软件两项业务，前者包括定制 AI 加速器（XPU）、以太网交换芯片和无线芯片，后者以 VMware 为核心。公司与 Google 合作开发 TPU，并为 Meta、OpenAI 和 Anthropic 等客户提供定制芯片或机柜系统。",
+    "money": "2026 财年（截至 2026 年 11 月 1 日）收入为 1,065 亿美元，同比增长 67%，其中 AI 半导体收入 580 亿美元，同比增长 188%，基础设施软件收入约 320 亿美元。第四季度 AI 收入为 223 亿美元，其中 XPU 约占 75%。公司对 2027 财年 AI 收入的目标为 1,250 亿美元。",
+    "chain": "Broadcom 向 TSMC、HBM 和基板供应商付款，收款方为少数大型云厂商与模型公司。公司开始以残值担保支持客户融资：截至 2026 年 11 月 1 日相关敞口为 15 亿美元，预计 2027 财年末升至约 500 亿美元，涉及两名客户。约束来自客户集中度、先进制程与封装产能，以及客户转向自有设计流程的可能性。",
+    "watch": [
+      "AI 半导体季度收入与 1,250 亿美元财年目标的进度",
+      "残值担保敞口的实际增幅及对应客户",
+      "Google TPU、OpenAI 定制芯片和 Meta MTIA 的出货时间",
+      "XPU 与机柜系统占比上升对毛利率的影响"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FY26",
+        "v": "$106.5B（同比 +67%）",
+        "asOf": "2026-11-01",
+        "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/"
+      },
+      {
+        "k": "AI revenue FY26",
+        "v": "$58B（同比 +188%）",
+        "asOf": "2026-11-01",
+        "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/"
+      },
+      {
+        "k": "AI revenue target FY27",
+        "v": "$125B",
+        "asOf": "2026-12",
+        "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/"
+      },
+      {
+        "k": "Q1 FY27 guidance",
+        "v": "收入 $38.7B，AI 收入 $26B",
+        "asOf": "2026-12",
+        "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/"
+      },
+      {
+        "k": "Residual value guarantees",
+        "v": "$1.5B，预计 FY27 末约 $50B",
+        "asOf": "2026-11-01",
+        "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/"
+      },
+      {
+        "k": "Semiconductor revenue FQ4",
+        "v": "$26.53B",
+        "asOf": "FQ4 FY26",
+        "url": "https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "amd": {
+    "what": "AMD 设计服务器与个人电脑 CPU、GPU、FPGA 和游戏机芯片，采用无晶圆厂模式。AI 业务以 Instinct 加速器和 Helios 机柜系统为主，2026 年第三季度开始批量出货 MI455X。",
+    "money": "2026 年第三季度收入为 134 亿美元，同比增长 45%。其中 Data Center 为 85.5 亿美元，同比增长 97%，Client 为 29.5 亿美元，Gaming 为 7.73 亿美元，Embedded 约 11 亿美元。公司预计第四季度收入约为 170 亿美元，上下浮动 3%，并预计 2027 年收入增速超过 80%。",
+    "chain": "AMD 向 TSMC、Samsung 等供应商付款，收款方为云厂商、服务器厂商和模型公司。OpenAI 与 Meta 分别承诺部署最多 6 GW 的 Instinct GPU，AMD 则向两家公司各发行最多 1.6 亿股认股权证，归属与出货量和股价里程碑挂钩；两项合约金额均未披露。约束来自先进制程、HBM 供应、机柜系统的量产进度，以及认股权证归属后的股本稀释。",
+    "watch": [
+      "Helios 机柜系统的季度出货量与 Data Center AI 收入",
+      "OpenAI 与 Meta 首个 1 GW 部署的进度及认股权证归属情况",
+      "服务器 CPU 收入增速，公司预计 2027 年同比翻倍"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "约 $13.4B（同比 +45%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/414840/amd-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Data Center revenue",
+        "v": "$8.55B（同比 +97%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/414840/amd-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Q4 revenue guidance",
+        "v": "约 $17B ±3%",
+        "asOf": "2026-11",
+        "url": "https://finviz.com/news/414840/amd-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Revenue growth outlook 2027",
+        "v": "超过 80%",
+        "asOf": "2026-11",
+        "url": "https://singjupost.com/amd-advanced-micro-devices-q3-2026-earnings-call-transcript/"
+      },
+      {
+        "k": "OpenAI agreement",
+        "v": "6 GW，附最多 1.6 亿股认股权证",
+        "asOf": "2025-10-06",
+        "url": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus"
+      },
+      {
+        "k": "Meta agreement",
+        "v": "6 GW，附最多 1.6 亿股认股权证",
+        "asOf": "2026-02-24",
+        "url": "https://newsroom.amd.com/news/amd-and-meta-announce-expanded-strategic-partnersh/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "intc": {
+    "what": "Intel 设计并制造个人电脑与服务器 CPU，同时经营对外开放的晶圆代工业务 Intel Foundry，提供 18A 系列制程和 EMIB 先进封装。美国政府于 2025 年 8 月同意以约 89 亿美元取得公司约 10% 的股权。",
+    "money": "2026 年第三季度收入为 165 亿美元，同比增长 21%。其中客户端业务（CCPG）收入 81 亿美元，数据中心与 AI 业务（DCAI）收入 73 亿美元，同比增长 78%。Intel Foundry 收入为 67 亿美元，经营亏损为 18.5 亿美元，其收入主要为内部产品部门的结算，合并抵销金额为 63 亿美元。",
+    "chain": "Intel 向 ASML 等设备厂商付款，并将部分产品外包给 TSMC；收款方为个人电脑厂商、服务器厂商和云厂商。在算力产业链中，公司主要提供服务器 CPU，并以先进封装和 18A 代工作为 TSMC 之外的产能来源。2026 年 11 月 18 日，公司宣布取得首个 18A 外部代工客户，制程为 18A-P，客户名称与合约金额未披露。约束来自制程良率、外部客户规模和代工业务的持续亏损。",
+    "watch": [
+      "Intel Foundry 的外部客户收入与经营亏损",
+      "18A-P 外部客户的名称、规模与量产时间",
+      "DCAI 收入增速与服务器 CPU 供给情况",
+      "资本开支与自由现金流"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$16.5B（同比 +21%）",
+        "asOf": "2026 Q3",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "DCAI revenue",
+        "v": "$7.3B（同比 +78%）",
+        "asOf": "2026 Q3",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Foundry operating loss",
+        "v": "$1.853B",
+        "asOf": "2026 Q3",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "Q4 revenue guidance",
+        "v": "$15B–$16B",
+        "asOf": "2026-10",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "k": "First external 18A-P customer",
+        "v": "已签约，客户未具名",
+        "asOf": "2026-11-18",
+        "url": "https://www.techpowerup.com/355094/intel-lands-an-unnamed-external-customer-for-its-18a-p-node"
+      },
+      {
+        "k": "U.S. government investment",
+        "v": "$8.9B 普通股投资（持股约 10%）",
+        "asOf": "2025-08-22",
+        "url": "https://www.intc.com/news-events/press-releases/detail/1748/intel-and-trump-administration-reach-historic-agreement-to"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "mu": {
+    "what": "Micron Technology 是美国存储芯片制造商，主要产品为 DRAM、HBM 和 NAND，生产基地分布于美国、新加坡、日本和台湾。公司是美国唯一的大规模 DRAM 制造商。",
+    "money": "2026 财年（截至 2026 年 9 月 3 日）收入为 1,332 亿美元，上一财年为 374 亿美元。2027 财年第一季度（截至 2026 年 12 月 3 日）收入为 636 亿美元，其中 DRAM 465 亿美元、NAND 166 亿美元，毛利率为 87.0%。公司预计第二季度收入为 680 亿美元，上下浮动 15 亿美元。",
+    "chain": "Micron 向设备与材料供应商付款，收款方为云厂商、加速器厂商、服务器与手机厂商。公司与客户签订含照付不议条款的战略客户协议，季度末 RPO 约 1,720 亿美元，提高了收入可见度。第一季度净资本开支为 117 亿美元，由 482 亿美元的经营现金流覆盖。约束来自洁净室供给、HBM 占用的晶圆产能，以及存储价格下行时的合约执行情况。",
+    "watch": [
+      "DRAM 与 NAND 平均售价的季度变化及毛利率",
+      "战略客户协议的数量、RPO 与客户预付安排",
+      "2027 财年资本开支与 Idaho、New York 新厂的建设进度"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FY26",
+        "v": "$133.19B（FY25 为 $37.38B）",
+        "asOf": "2026-09-03",
+        "url": "https://finviz.com/news/397277/micron-technology-inc-reports-record-fiscal-fourth-quarter-and-full-year-2026-results"
+      },
+      {
+        "k": "Revenue FQ1 FY27",
+        "v": "$63.6B",
+        "asOf": "2026-12-03",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+      },
+      {
+        "k": "Gross margin FQ1 FY27",
+        "v": "87.0%",
+        "asOf": "2026-12-03",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+      },
+      {
+        "k": "RPO",
+        "v": "约 $172B",
+        "asOf": "2026-12-03",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+      },
+      {
+        "k": "FQ2 revenue guidance",
+        "v": "$68.0B ±$1.5B",
+        "asOf": "2026-12",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "tsm": {
+    "what": "TSMC 是全球最大的晶圆代工企业，为无晶圆厂设计公司和系统公司制造芯片，并提供 CoWoS 等先进封装。公司总部位于台湾新竹，在台北与纽约两地上市，并在 Arizona、日本和德国设厂。",
+    "money": "2026 年第三季度收入为 467.2 亿美元，同比增长 41.2%，毛利率为 66.4%。按平台划分，高性能计算（HPC）占收入的 68%，智能手机占 21%。公司预计第四季度收入为 523 亿至 543 亿美元。据媒体引述年报，Nvidia 占 2025 年收入的 19%，为第一大客户。",
+    "chain": "TSMC 向 ASML 等设备厂商和材料供应商付款，收款方包括 Nvidia、Apple、Broadcom 和 AMD。几乎所有主流 AI 加速器均由其制造，因此其先进制程与先进封装产能决定下游出货上限。公司 2026 年资本开支指引为 600 亿至 640 亿美元，主要由经营现金流覆盖。约束来自洁净室与设备交付周期、海外工厂成本，以及地缘政治风险。",
+    "watch": [
+      "月度营收公告及 HPC 平台收入占比",
+      "2027 年资本开支指引，预计在 2027 年 1 月的业绩会公布",
+      "2 nm 量产爬坡与 CoWoS 产能扩张进度",
+      "海外产能占比上升对毛利率的影响"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$46.72B（同比 +41.2%）",
+        "asOf": "2026 Q3",
+        "url": "https://www.crnasia.com/news/2026/components-and-peripherals/tsmc-third-quarter-revenue-tops-guidance-as-ceo-says-ai-dema"
+      },
+      {
+        "k": "Q4 revenue guidance",
+        "v": "$52.3B–$54.3B",
+        "asOf": "2026-10",
+        "url": "https://www.crnasia.com/news/2026/components-and-peripherals/tsmc-third-quarter-revenue-tops-guidance-as-ceo-says-ai-dema"
+      },
+      {
+        "k": "HPC share of revenue",
+        "v": "68%",
+        "asOf": "2026 Q3",
+        "url": "https://futurumgroup.com/insights/tsmc-q3-fy-2026-earnings-beat-and-raise-on-ai-and-hpc-demand/"
+      },
+      {
+        "k": "Gross margin",
+        "v": "66.4%",
+        "asOf": "2026 Q3",
+        "url": "https://futurumgroup.com/insights/tsmc-q3-fy-2026-earnings-beat-and-raise-on-ai-and-hpc-demand/"
+      },
+      {
+        "k": "Nvidia share of revenue",
+        "v": "19%（媒体引述年报）",
+        "asOf": "2025",
+        "url": "https://www.trendforce.com/news/2026/03/02/news-tsmcs-2025-overseas-split-china-leads-profits-arizona-turns-profitable-japan-losses-triple/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "chain": {
+    "what": "本条目汇总影响算力供给的公共政策与电力条件，不对应单一公司。政策部分包括美国商务部工业与安全局（BIS）的先进芯片出口管制和国会立法，电力部分包括区域电网的容量市场、并网审批与新增发电项目。",
+    "money": "电力成本由负荷方通过容量费、电量电费和长期购电协议承担。PJM 2028/2029 交付年度容量拍卖以每兆瓦日 325 美元的价格上限成交，总额约 164 亿美元，独立市场监测机构估计其中约 63 亿美元与数据中心负荷相关。出口管制则直接影响芯片厂商的可售市场和海外云业务的收入。",
+    "chain": "电力接入决定数据中心的投运时间，进而影响 GPU 交付、收入确认和项目债务的偿付起点。上述 PJM 拍卖较可靠性目标短缺约 6.8 GW。出口方面，BIS 于 2026 年 11 月 16 日发布临时最终规则，对向目标国家企业提供超过 1,200 万 TPP 总算力的数据中心供应先进芯片设定许可要求，阈值约相当于 750 颗 H100；已为此类客户服务的数据中心须在公布后 90 天内取得许可。",
+    "watch": [
+      "BIS 临时最终规则的征求意见结果，以及 90 天过渡期于 2027 年 2 月届满后的执行情况",
+      "《出口管制现代化法案》的签署与实施细则：参议院已一致通过，众议院于 2026 年 12 月 21 日以 331 比 0 通过，待总统签署",
+      "PJM 等区域电网的容量拍卖价格与备用容量缺口",
+      "大型负荷并网规则，以及天然气与核电项目的审批进度"
+    ],
+    "facts": [
+      {
+        "k": "PJM capacity price",
+        "v": "$325/MW-day（价格上限）",
+        "asOf": "2028/2029 交付年度",
+        "url": "https://www.utilitydive.com/news/pjm-capacity-auction-price-cap-reserve-shortfall/825282/"
+      },
+      {
+        "k": "PJM reserve shortfall",
+        "v": "约 6.8 GW",
+        "asOf": "2026-07",
+        "url": "https://www.utilitydive.com/news/pjm-capacity-auction-price-cap-reserve-shortfall/825282/"
+      },
+      {
+        "k": "PJM auction cost",
+        "v": "$16.4B，其中数据中心约 $6.3B",
+        "asOf": "2026-07",
+        "url": "https://news.bloomberglaw.com/tech-and-telecom-law/ai-bumps-power-cost-60-as-mega-us-grid-fails-to-hit-supply-goal"
+      },
+      {
+        "k": "BIS remote-access threshold",
+        "v": "12,000,000 aggregate TPP（约 750 颗 H100）",
+        "asOf": "2026-11-16",
+        "url": "https://www.ashurstperkinscoie.com/en/insights/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-us-ai-chips/"
+      },
+      {
+        "k": "Compliance window",
+        "v": "公布后 90 天内取得许可",
+        "asOf": "2026-11-16",
+        "url": "https://www.ashurstperkinscoie.com/en/insights/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-us-ai-chips/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "aapl": {
+    "what": "Apple 设计并销售 iPhone、Mac、iPad 和可穿戴设备，并经营 App Store、iCloud、支付与广告等服务业务。公司自研 Apple silicon 芯片，AI 功能以设备端模型和 Private Cloud Compute 为主，并与 Google 就 Gemini 模型建立多年期合作。",
+    "money": "2026 财年收入为 4,788 亿美元，同比增长 15.1%，净利润为 1,322 亿美元。第四财季收入为 1,145 亿美元，其中 iPhone 575.8 亿美元、服务 315.7 亿美元、Mac 107.9 亿美元。收入主要来自消费者购机支出，以及开发者与服务订阅分成。",
+    "chain": "Apple 在算力资金链中主要属于终端需求方和芯片采购方：向 TSMC、存储厂商和组装厂付款，并为 Gemini 授权向 Google 付费，Bloomberg 报道金额约为每年 10 亿美元，双方未披露。公司 2026 财年资本开支约 90 亿美元，明显低于大型云厂商，部分算力由第三方提供。约束来自存储价格上涨对毛利率的影响，公司预计 12 月当季毛利率为 45%–46%，低于上一季度的 47.9%。",
+    "watch": [
+      "12 月当季 iPhone 收入与毛利率",
+      "存储采购成本及长期供应协议",
+      "Siri AI 的用户采用情况，以及 Gemini 合作的范围变化"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FY26",
+        "v": "$478.8B（同比 +15.1%）",
+        "asOf": "2026-09",
+        "url": "https://www.iclarified.com/103239/apple-reports-record-q4-revenue-of-1145-billion-307-billion-profit"
+      },
+      {
+        "k": "Net income FY26",
+        "v": "$132.2B",
+        "asOf": "2026-09",
+        "url": "https://www.iclarified.com/103239/apple-reports-record-q4-revenue-of-1145-billion-307-billion-profit"
+      },
+      {
+        "k": "iPhone revenue FQ4",
+        "v": "$57.58B",
+        "asOf": "FQ4 FY26",
+        "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/"
+      },
+      {
+        "k": "Services revenue FQ4",
+        "v": "$31.57B",
+        "asOf": "FQ4 FY26",
+        "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/"
+      },
+      {
+        "k": "Gross margin guidance",
+        "v": "45%–46%",
+        "asOf": "2026 年 12 月当季",
+        "url": "https://www.nst.com.my/amp/business/corporate/2026/11/1569497/apple-beats-sales-and-profit-expectations-ai-costs-weigh-holiday"
+      },
+      {
+        "k": "Google Gemini partnership",
+        "v": "多年期合作，金额未披露",
+        "asOf": "2026-01-12",
+        "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "shop": {
+    "what": "Shopify 是总部位于加拿大渥太华的电商软件平台，为商家提供建站、支付、物流对接、融资和线下收款工具。公司在 Nasdaq 与多伦多证券交易所上市，并向 ChatGPT 等 AI 助手开放商品目录与结账接口。",
+    "money": "收入由商家解决方案和订阅解决方案构成。2026 年第三季度收入为 37.4 亿美元，同比增长 32%，其中商家解决方案 29.1 亿美元，占 78%，主要来自支付手续费；订阅解决方案 8.36 亿美元。同期 GMV 为 1,191 亿美元，自由现金流为 8.16 亿美元，利润率为 22%。",
+    "chain": "Shopify 处于 AI 应用需求端，向模型公司和云厂商支付推理与托管费用，向商家收取订阅费和交易分成。AI 助手导购可带来增量订单，也可能使平台与 AI 入口之间产生分成安排。约束来自消费支出、支付业务占比上升对毛利率的摊薄，以及 AI 购物渠道的费率与入口控制权。",
+    "watch": [
+      "GMV 增速与支付渗透率",
+      "AI 渠道带来的订单占比及相关分成条款",
+      "毛利率与自由现金流利润率"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$3.742B（同比 +32%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/414087/shopify-sustains-rapid-growth-with-revenue-up-32-and-free-cash-flow-margin-of-22"
+      },
+      {
+        "k": "GMV",
+        "v": "$119.1B",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/414087/shopify-sustains-rapid-growth-with-revenue-up-32-and-free-cash-flow-margin-of-22"
+      },
+      {
+        "k": "Merchant solutions revenue",
+        "v": "$2.906B",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/414087/shopify-sustains-rapid-growth-with-revenue-up-32-and-free-cash-flow-margin-of-22"
+      },
+      {
+        "k": "Free cash flow",
+        "v": "$816M（利润率 22%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/414087/shopify-sustains-rapid-growth-with-revenue-up-32-and-free-cash-flow-margin-of-22"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "crm": {
+    "what": "Salesforce 是企业客户关系管理软件公司，产品包括 Sales Cloud、Service Cloud、Slack、Tableau、Data 360 和 AI 智能体平台 Agentforce。公司于 2025 年 11 月完成对数据管理软件公司 Informatica 的收购。",
+    "money": "收入主要来自企业按席位和用量付费的订阅合约。2027 财年第三季度（截至 2026 年 10 月 31 日）收入为 116 亿美元，同比增长 13%，其中订阅与支持收入 111 亿美元，Informatica 贡献 4.70 亿美元。未来 12 个月内确认的履约义务（cRPO）为 336 亿美元，同比增长 14%。",
+    "chain": "Salesforce 处于 AI 应用需求端，向 Anthropic、OpenAI 等模型公司和 AWS 等云厂商付费，再以席位和用量收入回收成本。首席执行官 Marc Benioff 在 2026 年 5 月的播客中表示，公司全年 Anthropic token 支出约 3 亿美元，该数字未见于正式披露。约束来自推理成本对毛利率的影响，以及智能体产品对席位制收入的替代风险。",
+    "watch": [
+      "cRPO 的固定汇率增速",
+      "Agentforce 的年化经常性收入披露及用量计费占比",
+      "推理成本上升对非 GAAP 营业利润率的影响"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FQ3 FY27",
+        "v": "$11.6B（同比 +13%）",
+        "asOf": "2026-10-31",
+        "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+      },
+      {
+        "k": "Subscription & support revenue",
+        "v": "$11.1B（同比 +14%）",
+        "asOf": "FQ3 FY27",
+        "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+      },
+      {
+        "k": "cRPO",
+        "v": "$33.6B（同比 +14%）",
+        "asOf": "2026-10-31",
+        "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/"
+      },
+      {
+        "k": "Q4 revenue guidance",
+        "v": "$12.14B–$12.29B",
+        "asOf": "2026-12-02",
+        "url": "https://www.constellationr.com/insights/news/salesforce-delivers-strong-q3-q4-outlook-hit-strong-us-dollar"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "databricks": {
+    "what": "Databricks 提供数据仓库、数据工程与 AI 开发平台，核心产品包括 Lakehouse、Unity Catalog、Genie 和 Lakebase。公司未上市，2026 年 12 月 16 日宣布以 2,360 亿美元估值融资 40 亿美元。",
+    "money": "收入以按用量计费的平台消费为主，付款方为大型企业的数据与 AI 部门。公司披露年化收入超过 80 亿美元，同比增速超过 70%；2026 年 6 月 AI 产品年化收入为 17 亿美元，8 月年化支出超过 100 万美元的客户超过 1,000 家。公司未发布经审计的完整财务报表。",
+    "chain": "Databricks 在 AWS、Azure 和 Google Cloud 上运行，向云厂商支付基础设施费用，并向 OpenAI、Anthropic 采购模型调用；据 TechCrunch 报道，与 OpenAI 的协议包含至少 1 亿美元的付款承诺。收款方为企业客户。约束来自云成本与模型成本对毛利率的影响，以及与 Snowflake 和云厂商自有数据产品的竞争。",
+    "watch": [
+      "年化收入与 AI 产品年化收入的更新",
+      "上市安排，以及首次公开披露的毛利率与现金流",
+      "与 OpenAI、Anthropic 协议的续约条款"
+    ],
+    "facts": [
+      {
+        "k": "Revenue run-rate",
+        "v": "超过 $8B（同比超过 +70%）",
+        "asOf": "2026-12-16",
+        "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+      },
+      {
+        "k": "Valuation",
+        "v": "$236B（融资 $4B）",
+        "asOf": "2026-12-16",
+        "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+      },
+      {
+        "k": "AI products run-rate",
+        "v": "$1.7B",
+        "asOf": "2026-06",
+        "url": "https://www.saastr.com/5-interesting-learnings-from-databricks-at-8-billion-in-run-rate-70-growth-a-236b-valuation-and-snowflake-closing-the-gap/"
+      },
+      {
+        "k": "Customers above $1M",
+        "v": "超过 1,000 家",
+        "asOf": "2026-08",
+        "url": "https://www.saastr.com/5-interesting-learnings-from-databricks-at-8-billion-in-run-rate-70-growth-a-236b-valuation-and-snowflake-closing-the-gap/"
+      },
+      {
+        "k": "OpenAI agreement",
+        "v": "至少 $100M（媒体报道）",
+        "asOf": "2025-09-25",
+        "url": "https://techcrunch.com/2025/09/25/databricks-will-bake-openai-models-into-its-products-in-100m-bet-to-spur-enterprise-adoption/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "pltr": {
+    "what": "Palantir Technologies 提供数据整合与 AI 部署软件，主要产品为面向政府的 Gotham、面向企业的 Foundry，以及接入大语言模型的 AIP。公司在 Nasdaq 上市，代码 PLTR。",
+    "money": "2026 年第三季度收入为 23.1 亿美元，同比增长 96%。其中美国收入 19.4 亿美元，占 84%，包括美国商业收入 9.84 亿美元（同比增长 148%）和美国政府收入 9.53 亿美元（同比增长 96%）。经营利润率为 47%。公司预计 2026 年收入为 85.30 亿至 85.34 亿美元。",
+    "chain": "Palantir 处于 AI 应用需求端，向云厂商支付托管费用，包括部署于 Oracle Cloud Infrastructure 的 Foundry 与 AIP，并将第三方模型集成至自有平台；收款方为美国国防与情报部门和大型企业。约束来自政府预算周期、合同集中于美国市场，以及模型供应商的使用条款。",
+    "watch": [
+      "美国商业收入增速与剩余合同价值",
+      "美国政府合同的签约规模与预算进度",
+      "2027 年收入指引及经营利润率"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "$2.313B（同比 +96%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+      },
+      {
+        "k": "U.S. commercial revenue",
+        "v": "$984M（同比 +148%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+      },
+      {
+        "k": "U.S. government revenue",
+        "v": "$953M（同比 +96%）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+      },
+      {
+        "k": "Revenue guidance 2026",
+        "v": "$8.530B–$8.534B",
+        "asOf": "2026-11",
+        "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+      },
+      {
+        "k": "Operating margin",
+        "v": "47%（GAAP）",
+        "asOf": "2026 Q3",
+        "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "stripe": {
+    "what": "Stripe 是在线支付与金融基础设施公司，双总部位于旧金山和都柏林，产品包括支付处理、Billing、税务、反欺诈和稳定币服务。公司未上市，2026 年 2 月员工股份要约收购对应的估值为 1,590 亿美元。",
+    "money": "收入主要来自按交易金额收取的手续费，以及 Billing、Tax 等软件产品收费。公司披露 2025 年处理总额为 1.9 万亿美元，同比增长 34%，并称保持盈利；Revenue 软件套件预计 2026 年达到 10 亿美元年化收入。Stripe 不披露总收入与净利润。",
+    "chain": "Stripe 为 AI 公司处理订阅与用量计费，其交易量与 AI 应用的终端付费规模相关。2026 年 8 月 19 日，公司宣布同意收购模型路由平台 OpenRouter，交易金额未披露，截至 12 月 22 日未见完成公告；交易完成后，Stripe 将经该平台向 Anthropic、OpenAI 等模型公司支付 token 费用。约束来自支付费率竞争、监管许可和 AI 客户的集中度。",
+    "watch": [
+      "2026 年度信函披露的处理总额与盈利情况，2025 年度信函于 2 月发布",
+      "OpenRouter 交易的完成时间与 token 流量数据",
+      "员工股份要约收购对应的估值及上市安排"
+    ],
+    "facts": [
+      {
+        "k": "Payment volume 2025",
+        "v": "$1.9T（同比 +34%）",
+        "asOf": "2025",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update"
+      },
+      {
+        "k": "Tender offer valuation",
+        "v": "$159B",
+        "asOf": "2026-02-24",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update"
+      },
+      {
+        "k": "Revenue suite run-rate",
+        "v": "预计 2026 年达到 $1B",
+        "asOf": "2026-02-24",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update"
+      },
+      {
+        "k": "OpenRouter acquisition",
+        "v": "已宣布协议，金额未披露",
+        "asOf": "2026-08-19",
+        "url": "https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "mgx": {
+    "what": "MGX 是阿布扎比的 AI 与先进技术投资公司，2024 年由 Mubadala 和 G42 作为创始合作方设立，投资范围涵盖 AI 基础设施、半导体和模型公司。公司未上市，不披露完整财务报表。",
+    "money": "资金来自阿布扎比主权资本和第三方机构投资者。首只基金 Fund I 于 2026 年 7 月 1 日宣布完成募集，规模为 490 亿美元，高于 450 亿美元的目标。投资回报来自股权增值以及数据中心资产的租金收入。",
+    "chain": "MGX 处于资金链的股权出资端，同时投资模型公司和数据中心资产。公司参与了 OpenAI、Anthropic 和 xAI 的融资，并为 Stargate 项目的初始股权出资方之一；2026 年 7 月与 AI Infrastructure Partnership、BlackRock 旗下 GIP 完成对 Aligned Data Centers 的收购，企业价值约 400 亿美元。约束来自主权资本的配置节奏、美国对外资审查及先进芯片出口许可，以及未上市股权的退出条件。",
+    "watch": [
+      "Fund I 的投放节奏，以及后续基金的募集计划",
+      "Aligned Data Centers 的新增签约容量和项目层面债务融资",
+      "所持模型公司的上市或减持安排",
+      "美国对阿联酋先进芯片出口许可的变化"
+    ],
+    "facts": [
+      {
+        "k": "Fund I final close",
+        "v": "$49B（目标 $45B）",
+        "asOf": "2026-07-01",
+        "url": "https://pulse2.com/mgx-confirms-fund-i-closes-at-49-billion/?noamp=mobile"
+      },
+      {
+        "k": "Aligned Data Centers EV",
+        "v": "约 $40B",
+        "asOf": "2026-07",
+        "url": "https://www.mediaoffice.abudhabi/en/technology/mgx-aip-and-blackrocks-gip-complete-acquisition-of-aligned-data-centers/"
+      },
+      {
+        "k": "Aligned footprint",
+        "v": "51 个园区，超过 6.4 GW",
+        "asOf": "2026-07",
+        "url": "https://www.mediaoffice.abudhabi/en/technology/mgx-aip-and-blackrocks-gip-complete-acquisition-of-aligned-data-centers/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "mrvl": {
+    "what": "Marvell Technology 设计数据中心互连芯片与定制加速器，产品包括光通信 DSP、交换芯片、存储控制器和定制 XPU。公司采用无晶圆厂模式，2026 年 11 月 1 日签订以全股票方式收购激光器与光模块厂商 Lumentum 的协议，交易价值约 1,150 亿美元。",
+    "money": "2027 财年第三季度（截至 2026 年 10 月 31 日）收入为 31.6 亿美元，同比增长 52%，其中数据中心收入约 26.5 亿美元，占 84%。客户集中度较高：10-Q 披露，一家分销商占当季收入的 46%，一名直接客户占 22%。公司将 2028 财年收入展望上调至 220 亿美元以上。",
+    "chain": "Marvell 向 TSMC 等代工与封装厂付款，收款方主要为云厂商及其分销渠道，据报道 AWS 的 Trainium 与 Microsoft 的 Maia 为其主要定制芯片项目。Nvidia 于 2026 年认购其 20 亿美元可转换优先股，双方在 NVLink Fusion 上合作。约束来自少数定制项目的代际更替、先进制程产能，以及 Lumentum 交易的股东与监管批准。",
+    "watch": [
+      "数据中心收入增速，以及光互连与定制芯片的收入构成",
+      "Lumentum 交易的反垄断审查进度，公司目标为 2027 年底前完成",
+      "主要云客户下一代定制芯片的供应商选择"
+    ],
+    "facts": [
+      {
+        "k": "Revenue FQ3 FY27",
+        "v": "$3.155B（同比 +52%）",
+        "asOf": "2026-10-31",
+        "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000034/0001835632-26-000034.pdf"
+      },
+      {
+        "k": "Data center revenue",
+        "v": "$2.65B（占 84%）",
+        "asOf": "FQ3 FY27",
+        "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000034/0001835632-26-000034.pdf"
+      },
+      {
+        "k": "Revenue outlook FY28",
+        "v": "超过 $22B",
+        "asOf": "2026-12",
+        "url": "https://futurumgroup.com/insights/marvell-q3-fy-2027-optical-demand-lifts-fy28-outlook-past-22b/"
+      },
+      {
+        "k": "Largest distributor / customer",
+        "v": "46% / 22%",
+        "asOf": "FQ3 FY27",
+        "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000034/0001835632-26-000034.pdf"
+      },
+      {
+        "k": "Lumentum merger",
+        "v": "换股比例 4.500，目标 2027 年底前完成",
+        "asOf": "2026-11-01",
+        "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000034/0001835632-26-000034.pdf"
+      },
+      {
+        "k": "Nvidia investment",
+        "v": "$2.0B 可转换优先股",
+        "asOf": "2026-03-31",
+        "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000019/0001835632-26-000019.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "samsung": {
+    "what": "Samsung Electronics 是韩国综合电子企业，业务包括存储芯片、晶圆代工、智能手机、显示面板和家电。半导体业务由 Device Solutions（DS）部门经营，同时提供 DRAM、HBM、NAND 和代工服务。",
+    "money": "2026 年第三季度合并收入为 195.3 万亿韩元，营业利润为 107.4 万亿韩元。DS 部门收入为 147.1 万亿韩元，营业利润为 106.5 万亿韩元，贡献了几乎全部合并营业利润，主要来自存储产品价格与出货量上升。",
+    "chain": "Samsung 向设备与材料供应商付款，收款方包括云厂商、加速器厂商和消费电子渠道。媒体报道其自 2026 年 2 月起向 Nvidia 与 AMD 供应 HBM4；与 OpenAI 签订的 Stargate 存储供应文件为意向书，不构成确定订单。公司预计 2026 年资本开支约 84.4 万亿韩元，其中 DS 部门 76.8 万亿韩元。约束来自 HBM 客户认证与良率，以及代工业务的先进制程客户基础。",
+    "watch": [
+      "HBM4 的出货量及在 Nvidia、AMD 平台中的份额",
+      "DRAM 与 NAND 合约价格，以及 DS 部门营业利润率",
+      "2027 年存储资本开支与新增产能",
+      "2 nm 代工业务的客户与盈亏情况"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "₩195.3T",
+        "asOf": "2026 Q3",
+        "url": "https://www.techpowerup.com/354261/samsung-electronics-announces-third-quarter-2026-results"
+      },
+      {
+        "k": "Operating profit Q3 2026",
+        "v": "₩107.4T",
+        "asOf": "2026 Q3",
+        "url": "https://www.techpowerup.com/354261/samsung-electronics-announces-third-quarter-2026-results"
+      },
+      {
+        "k": "DS division operating profit",
+        "v": "₩106.5T",
+        "asOf": "2026 Q3",
+        "url": "https://www.techpowerup.com/354261/samsung-electronics-announces-third-quarter-2026-results"
+      },
+      {
+        "k": "Capex 2026E",
+        "v": "约 ₩84.4T（DS 部门 ₩76.8T）",
+        "asOf": "2026",
+        "url": "https://www.techpowerup.com/354261/samsung-electronics-announces-third-quarter-2026-results"
+      },
+      {
+        "k": "HBM4 shipments",
+        "v": "向 Nvidia 与 AMD 供货（媒体报道）",
+        "asOf": "2026-02",
+        "url": "https://www.trendforce.com/news/2026/01/26/news-samsung-reportedly-set-to-begin-official-hbm4-shipments-to-nvidia-and-amd-in-february/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "skhynix": {
+    "what": "SK hynix 是韩国存储芯片制造商，主要产品为 DRAM、HBM 和 NAND，是 Nvidia AI 加速器的主要 HBM 供应商。公司在韩国交易所上市，并于 2026 年 7 月 10 日在 Nasdaq 发行 ADR，代码 SKHY，募资 265 亿美元。",
+    "money": "2026 年第三季度收入为 104.6 万亿韩元，首次超过 100 万亿韩元，营业利润为 83.3 万亿韩元，营业利润率约为 80%，净利润为 39.8 万亿韩元。增长主要来自 HBM4 出货、服务器 DDR5 与企业级 SSD 的销量和价格上升。",
+    "chain": "SK hynix 向设备与材料供应商付款，收款方为加速器厂商、云厂商和服务器厂商。公司已与 14 家主要客户签订长期协议，覆盖 2027 年至 2028 年产能的 50% 以上。HBM 供给直接影响 AI 加速器的出货量。约束来自洁净室建设周期、HBM4 良率，以及存储价格的周期性波动。",
+    "watch": [
+      "DRAM 与 NAND 合约价格的月度变化",
+      "HBM4 在 Nvidia 新一代平台中的供应份额",
+      "2027 年资本开支规模与 M15X 等新厂的投产进度",
+      "长期协议覆盖率与客户调整承诺的情况"
+    ],
+    "facts": [
+      {
+        "k": "Revenue Q3 2026",
+        "v": "₩104.6T",
+        "asOf": "2026 Q3",
+        "url": "https://www.webull.com/news/15822865136734208"
+      },
+      {
+        "k": "Operating profit Q3 2026",
+        "v": "₩83.3T",
+        "asOf": "2026 Q3",
+        "url": "https://www.webull.com/news/15822865136734208"
+      },
+      {
+        "k": "Long-term agreements",
+        "v": "14 家客户，覆盖 2027–2028 年产能 50% 以上",
+        "asOf": "2026-10-27",
+        "url": "https://www.webull.com/news/15822865136734208"
+      },
+      {
+        "k": "ADR offering",
+        "v": "$26.5B（每份 $149）",
+        "asOf": "2026-07-10",
+        "url": "https://en.sedaily.com/finance/2026/07/11/sk-hynix-debuts-on-nasdaq-pledges-us-investment"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  }
+}

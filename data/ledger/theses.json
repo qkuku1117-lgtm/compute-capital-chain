@@ -1,0 +1,2097 @@
+[
+  {
+    "id": "cv-balance-sheet",
+    "title": "融资成本对高杠杆云厂商的约束上升，尚未构成行业资本开支的首要约束",
+    "horizon": "6–18 个月",
+    "statement": "需求端尚未出现减速：2026 年第三季度 AWS 收入同比增长 39.3%，Azure 同比增长 48%，Microsoft 与 Google 管理层均表示供给受限。融资成本较一年前上升：美联储 12 月将联邦基金利率目标区间上调 25 个基点至 4.00–4.25%；10 年期美债收益率 12 月 21 日收于 5.01%，高于一年前的约 4.17%，但低于 9 月末的 5.29%；Oracle 5 年期 CDS 12 月 15 日为 373.9 个基点。\n\n约束集中于经营现金流不足以覆盖资本开支的公司。截至 2026 年 11 月的十二个月，Oracle 资本开支为经营现金流的 184%，公司已承诺 FY2030 之前新增融资不超过 $20B，并引入客户预付款与供应商融资。高评级发行人仍具备融资能力，Meta 11 月 $15B 美元债峰值认购约 3.9 倍，但发行利差高于 4 月。\n\n1954 年以来的季度数据显示，信用利差走阔领先于企业固定投资放缓，与企业利润则为同期关系。截至 2026 年 11 月，Baa 利差较一年前收窄 0.23 个百分点，该项历史信号当前并未出现。高杠杆云厂商的资本开支是否先于同业受到影响，尚无充分检验：公司层面样本仅 4 家，结果不一致。公司层面 CDS 与债券收益率能否领先于订单，现有样本亦不足以检验。",
+    "wrong": "以下八项指标中任意四项越过失效阈值：Oracle 5 年期 CDS 不高于 200 个基点；CoreWeave 2032 年票据收益率不高于 10%；Oracle 滚动十二个月资本开支不高于经营现金流的 55%；10 年期美债收益率不高于 4.20%；美国高收益债利差不高于 3.00%；Baa 利差 12 个月变化不高于 0；云厂商美元债峰值认购倍数不低于 3.5 倍；银行贷款标准净收紧比例不高于 0。截至 12 月 21 日，Baa 利差变化（−0.23 个百分点）与认购倍数（3.9 倍）两项已越过。",
+    "gauges": [
+      {
+        "id": "orcl-ccfo",
+        "label": "Oracle capex / operating cash flow, TTM",
+        "metric": "orcl.capexcfo",
+        "measure": "value",
+        "confirms": 100,
+        "breaks": 55,
+        "unit": "%",
+        "why": "衡量高杠杆云厂商对外部融资的依赖程度。",
+        "basis": "100% 表示经营现金流不足以覆盖资本开支；55% 略高于 Oracle 2025 年以前的最高值（53.0%，2018 年第二季度以来，中位数 18.0%）。"
+      },
+      {
+        "id": "orcl-cds",
+        "label": "Oracle 5Y CDS",
+        "metric": "orcl.cds",
+        "measure": "value",
+        "confirms": 300,
+        "breaks": 200,
+        "unit": "bp",
+        "why": "Oracle 资本开支超出经营现金流的幅度较大，其信用利差可直接反映市场对该类融资的定价。该指标是否领先于同业，尚无检验。",
+        "basis": "以市场利差定位：300bp 约等于 ICE BofA 美国高收益指数期权调整利差近三年中位数 302bp（n=784）；200bp 位于 BBB 指数近三年最高值 149bp 与高收益指数最低值 259bp 之间。Oracle CDS 在账本中仅有 5 个读数，不足以计算百分位。CDS 与现券利差存在基差，该对照为近似。",
+        "maxAge": 30
+      },
+      {
+        "id": "crwv-bond",
+        "label": "CoreWeave 2032 notes, yield",
+        "metric": "crwv.bond",
+        "measure": "value",
+        "confirms": 13,
+        "breaks": 10,
+        "unit": "%",
+        "why": "衡量新型云厂商的边际再融资成本。",
+        "basis": "13% 约等于 ICE BofA CCC 及以下指数有效收益率近三年中位数 13.11%（n=784）；10% 略高于该票据 9.625% 的发行票息，回落至此表示二级市场收益率接近发行票息。12 月 18 日 CCC 指数收益率已升至 18.24%，阈值为绝对水平，不区分个体与市场因素。",
+        "maxAge": 45
+      },
+      {
+        "id": "ust10",
+        "label": "UST 10Y",
+        "series": "US10Y",
+        "measure": "close",
+        "confirms": 4.75,
+        "breaks": 4.2,
+        "unit": "%",
+        "why": "长期融资的无风险定价基准。",
+        "basis": "2016 年 12 月 22 日至 2026 年 12 月 18 日日度收益率（FRED DGS10，n=2,497）：4.75% 位于第 96 百分位，4.20% 位于第 77 百分位。近二十年窗口（n=5,000）分别为第 97 与第 84 百分位；自 1962 年起的窗口中 4.75% 仅位于第 43 百分位，阈值仅适用于低利率时期之后的样本。"
+      },
+      {
+        "id": "hy-oas",
+        "label": "US high-yield OAS",
+        "metric": "credit.hyoas",
+        "measure": "value",
+        "confirms": 3.5,
+        "breaks": 3,
+        "unit": "%",
+        "why": "衡量压力是否由个别发行人扩散至整体高收益市场。",
+        "basis": "FRED 仅提供 2023 年 12 月 22 日以来数据（n=784）：3.50% 约为第 90 百分位，3.00% 约为中位数。该窗口不含衰退期，水平不可与更早周期直接比较。",
+        "maxAge": 45
+      },
+      {
+        "id": "baa-chg",
+        "label": "Baa–10Y spread, 12M change",
+        "metric": "credit.baachg",
+        "measure": "value",
+        "confirms": 0.5,
+        "breaks": 0,
+        "unit": "pp",
+        "why": "历史检验中领先于企业固定投资的利差指标。",
+        "basis": "1954 年 4 月以来 n=872：+0.50 位于第 83 百分位，0 位于第 53 百分位。",
+        "maxAge": 75
+      },
+      {
+        "id": "cover",
+        "label": "Hyperscaler peak bond bid-to-cover",
+        "metric": "credit.cover",
+        "measure": "value",
+        "confirms": 2.5,
+        "breaks": 3.5,
+        "unit": "x",
+        "why": "高评级发行人的一级市场需求强度，统一为美元债峰值认购口径。",
+        "basis": "美元债峰值认购口径，2025 年 10 月至 2026 年 11 月 8 笔交易，区间 2.5–5.2 倍，中位数约 4.0 倍。2.5 倍为样本最低值，低于 3.5 倍的仅 2 笔。样本量小。",
+        "maxAge": 100
+      },
+      {
+        "id": "sloos",
+        "label": "Bank lending standards, net tightening",
+        "metric": "credit.sloos",
+        "measure": "value",
+        "confirms": 20,
+        "breaks": 0,
+        "unit": "%",
+        "why": "衡量银行信贷供给是否同步收紧。",
+        "basis": "1990 年以来 n=147，中位数为 0；20% 约位于第 78 百分位。",
+        "maxAge": 120
+      }
+    ],
+    "breakAt": 4,
+    "entities": [
+      "fed",
+      "ust",
+      "credit",
+      "orcl",
+      "crwv",
+      "nbis"
+    ],
+    "metrics": [
+      "fed.range",
+      "credit.hyper",
+      "orcl.cds",
+      "crwv.cds",
+      "crwv.bond",
+      "orcl.capexcfo"
+    ],
+    "changes": [
+      "ch-g-1007175892",
+      "ch-g-1006947015",
+      "ch-g-1006732513",
+      "ch-g-1006623717",
+      "ch-g-1007207803",
+      "ch-g-1006726725",
+      "ch-g-1005276947",
+      "ch-g-1004544420"
+    ],
+    "calendar": [
+      "c-g-1007175892",
+      "c-g-1007175892-2",
+      "c-g-1007196994",
+      "c-orcl-q2",
+      "c-crwv-cds",
+      "c-g-1007207803",
+      "c-fed-cpi-0211",
+      "c-fed-fomc-0317",
+      "c-g-1007423041"
+    ],
+    "updatedAt": "2026-12-22",
+    "notes": [
+      {
+        "date": "2026-11-25",
+        "text": "11 月月度复盘：Oracle 5 年期 CDS 走阔至 316 个基点；现金投资级利差 11 月 20 日为 98 个基点，单周走阔 9 个基点。投资级 CDX 利差为 65.63 个基点。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "12 月 FOMC 加息 25 个基点，2027 年点阵图中值上调至 4.6%；同期 Oracle 5 年期 CDS 升至 388 个基点，2036 年到期债券利差升至 395 个基点；CoreWeave 被调出纳斯达克 100 指数，并以折价股权附认股权证方式向 Jane Street 融资 $3B。上述事实支持高利率对高杠杆主体形成约束的判断。"
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "AWS 2026 年第三季度分部收入 $45.98B，同比增长 39.3%（剔除汇率影响为 39%）",
+        "figure": "39.3%",
+        "asOf": "2026-Q3",
+        "publisher": "Amazon 业绩公告（8-K 附件 99.1）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+        "tier": "filing"
+      },
+      {
+        "claim": "Azure 2026 年第三季度（Microsoft FY27 第一财季）收入同比增长 48%",
+        "figure": "48%",
+        "asOf": "2026-09-30",
+        "publisher": "Microsoft 业绩公告（8-K 附件 99.1）",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm",
+        "tier": "filing",
+        "note": "公告未披露 Azure 收入金额，仅披露增速。"
+      },
+      {
+        "claim": "Microsoft 首席财务官表示需求仍高于供给，自然年 2026 年资本开支约 $170B，低于此前口径的原因为第三方产能延迟交付",
+        "figure": "需求高于供给",
+        "asOf": "2026-10-28",
+        "publisher": "Microsoft FY27 Q1 电话会",
+        "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+        "tier": "filing",
+        "note": "与“融资成本为首要约束”相悖的直接证据。"
+      },
+      {
+        "claim": "Google 管理层将当前环境描述为供给受限，2026 年资本开支指引维持 $195–205B，并预计 2027 年显著增加",
+        "figure": "供给受限",
+        "asOf": "2026-10-28",
+        "publisher": "Alphabet 2026 年第三季度电话会文字稿",
+        "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+        "tier": "filing"
+      },
+      {
+        "claim": "FOMC 将联邦基金利率目标区间上调 25 个基点，表决结果为 12 比 0",
+        "figure": "4.00–4.25%",
+        "asOf": "2026-12-09",
+        "publisher": "美联储",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "tier": "official"
+      },
+      {
+        "claim": "10 年期美债收益率",
+        "figure": "5.02%",
+        "asOf": "2026-12-21",
+        "publisher": "美国财政部",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "tier": "official",
+        "note": "美国财政部固定期限口径；moomoo 收盘为 5.01%。"
+      },
+      {
+        "claim": "Oracle 5 年期 CDS",
+        "figure": "373.9bp",
+        "asOf": "2026-12-15",
+        "publisher": "ICE Data（经富途快讯）",
+        "url": "https://news.futunn.com/flash/1007429303",
+        "tier": "media",
+        "note": "盘中读数。12 月 4 日 Markit 口径为 384.87bp。12 月 15 日之后的读数未检索到；有二手报道称 12 月上旬曾超过 400bp，无具体日期，未采用。"
+      },
+      {
+        "claim": "CoreWeave 2032 年到期、票息 9.625% 票据收益率",
+        "figure": "约 15%",
+        "asOf": "2026-11-17",
+        "publisher": "CNBC；智通财经",
+        "url": "https://news.futunn.com/post/1004907522",
+        "tier": "media",
+        "note": "11 月 6 日超过 16%，11 月 17 日接近 15%。11 月 10 日的两个读数不一致：Finimize 为 15.5%，TRACE 口径为 14.35%。12 月尚无可核验读数。"
+      },
+      {
+        "claim": "CoreWeave 5 年期 CDS 盘中升至 1,534bp",
+        "figure": "1,534bp",
+        "asOf": "2026-11-25",
+        "publisher": "ICE Data Services（经财联社）",
+        "url": "https://news.futunn.com/post/1005659536",
+        "tier": "media"
+      },
+      {
+        "claim": "CoreWeave 完成 $4.3B 延迟提款定期贷款，定价为 SOFR 加 300 个基点，隐含收益率 7.4%，评级 A-／Baa1／A (low)",
+        "figure": "7.4%",
+        "asOf": "2026-12-14",
+        "publisher": "CoreWeave 公告（Business Wire，经 Finviz）",
+        "url": "https://finviz.com/news/433169/coreweave-closes-43-billion-investment-grade-financing-facility-further-capitalizing-on-the-strength-of-its-contracted-customer-demand",
+        "tier": "filing",
+        "note": "反向证据：以投资级客户合同为担保的无追索融资仍可按投资级定价取得，压力集中于母公司无担保债务。"
+      },
+      {
+        "claim": "Oracle 承诺 FY2030 之前新增融资不超过 $20B（股权与债务各 $10B，不含再融资），并以供应商融资、客户自备硬件和客户预付款降低前期现金需求",
+        "figure": "$20B",
+        "asOf": "2026-10-28",
+        "publisher": "Oracle 投资者日公告",
+        "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Investor-Day-2026-Accelerating-Value-Creation/default.aspx",
+        "tier": "filing",
+        "note": "支持融资约束对 Oracle 具有实际影响。"
+      },
+      {
+        "claim": "Oracle 截至 2026 年 11 月 30 日的十二个月：资本开支 $94.5B，经营现金流 $51.3B，自由现金流 −$43.2B",
+        "figure": "资本开支／经营现金流 184%",
+        "asOf": "2026-11-30",
+        "publisher": "SEC XBRL（计算）",
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+        "tier": "filing",
+        "note": "按累计值差分得到单季值后加总。"
+      },
+      {
+        "claim": "标普于 2026 年 7 月 9 日将 Oracle 评级由 BBB 下调至 BBB-",
+        "figure": "BBB-",
+        "asOf": "2026-07-09",
+        "publisher": "Computing；华尔街见闻",
+        "url": "https://www.computing.co.uk/news/2026/ai/oracle-under-pressure-after-ratings-downgrade-over-ai-expansion",
+        "tier": "media",
+        "note": "标普原文未取得。原评级 BBB 见华尔街见闻报道。"
+      },
+      {
+        "claim": "Meta $15B 美元债峰值认购约 $58B，约 3.9 倍；2056 年期票据较 4 月同类债券利差高约 0.9 个百分点",
+        "figure": "3.9x",
+        "asOf": "2026-11-03",
+        "publisher": "Briefs Finance 转引 Bloomberg",
+        "url": "https://www.briefs.co/news/meta-reels-in-58-billion-of-bids-for-15-billion-bond-sale/",
+        "tier": "media",
+        "note": "认购需求充足，但发行成本上升。"
+      },
+      {
+        "claim": "Meta、Google 与 Microsoft 10 月 29 日后的五笔 AI 相关债券合计 $67B，高盛统计的年内云厂商发债合计 $296B",
+        "figure": "$296B",
+        "asOf": "2026-11-06",
+        "publisher": "高盛（经 CNBC）",
+        "url": "https://www.cnbc.com/2026/11/06/coreweave-bond-yield-tops-16percent-as-ai-credit-stress-rises.html",
+        "tier": "media",
+        "note": "截至 11 月 6 日，未计入其后发行。"
+      }
+    ],
+    "tests": [
+      {
+        "question": "信用利差走阔是否领先于企业利润下降（“先体现于信用市场，后体现于利润表”）",
+        "method": "穆迪 Baa 与 10 年期美债利差的四季度变化，对随后四个季度美国企业税后利润（FRED CP）对数增速回归，控制当期利润增速，Newey–West 标准误（滞后 4 期）；另取每年一个观测的非重叠样本复核。",
+        "sample": "1954 年第二季度至 2025 年第三季度，n=286，窗口重叠；非重叠样本 n=71",
+        "result": "领先相关系数 0.09（t=0.6），非重叠样本 0.17；同期相关系数 −0.68。1957 年以来 12 次利差四季度走阔 0.75 个百分点以上的事件中，10 次在触发当季利润已同比下降。以超额债券溢价替代时，控制当期增速后系数为负（t=−2.3），简单相关仅 −0.12。",
+        "verdict": "rejects",
+        "limits": "利润为修订后数据，发布滞后于利差；超额债券溢价口径存在有限预测力。结论适用于宏观层面，不代表个别公司。",
+        "sources": [
+          {
+            "name": "FRED BAA10YM",
+            "url": "https://fred.stlouisfed.org/series/BAA10YM"
+          },
+          {
+            "name": "FRED CP",
+            "url": "https://fred.stlouisfed.org/series/CP"
+          },
+          {
+            "name": "美联储超额债券溢价数据",
+            "url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv"
+          }
+        ]
+      },
+      {
+        "question": "信用利差走阔是否领先于企业资本开支放缓",
+        "method": "方法同上，被解释变量改为名义非住宅固定投资（FRED PNFI）随后四个季度的对数增速。",
+        "sample": "1954 年第二季度至 2025 年第三季度，n=286，窗口重叠；非重叠样本 n=71；1990 年后 n=143",
+        "result": "领先相关系数 −0.45（控制后 t=−4.1），非重叠样本 −0.51（t=−5.1），1990 年后 −0.55；同期相关仅 −0.17。利差四季度走阔 1 个百分点，对应随后四个季度投资增速低约 4.2 个百分点。贷款官员调查与超额债券溢价结果方向一致。12 次走阔事件中 7 次一年后投资增速下降。",
+        "verdict": "supports",
+        "limits": "投资增速上升同样领先于利差走阔（相关系数 0.42），存在双向关系，不能识别因果。截至 2026 年 11 月 Baa 利差为 1.54 个百分点，较一年前收窄 0.23，当前并未发出该信号。",
+        "sources": [
+          {
+            "name": "FRED BAA10YM",
+            "url": "https://fred.stlouisfed.org/series/BAA10YM"
+          },
+          {
+            "name": "FRED PNFI",
+            "url": "https://fred.stlouisfed.org/series/PNFI"
+          },
+          {
+            "name": "Gilchrist & Zakrajšek (2012), American Economic Review",
+            "url": "https://ideas.repec.org/a/aea/aecrev/v102y2012i4p1692-1720.html"
+          },
+          {
+            "name": "Philippon (2009), The Bond Market's q（工作论文版）",
+            "url": "https://ideas.repec.org/p/nbr/nberwo/12462.html"
+          }
+        ]
+      },
+      {
+        "question": "Oracle CDS 与 CoreWeave 债券收益率是否领先于两家公司的订单数据",
+        "method": "对照已披露订单与信用读数，并参考公司层面价格发现文献。",
+        "sample": "Oracle CDS 可核验读数 6 个、CoreWeave 积压订单 3 期，2025 年 9 月至 2026 年 12 月",
+        "result": "Oracle CDS 一年内由约 76bp 升至 373.9bp，同期剩余履约义务同比增加 $115B 至 $638B；环比由 $664B 下降，但媒体转述的原因为监管规定导致合同移出。CoreWeave 积压订单由 $55.6B 增至 $132.5B。订单尚未随信用指标走弱。公司层面研究显示股票回报领先于 CDS 与债券利差变化，未支持 CDS 领先基本面信息。",
+        "verdict": "mixed",
+        "limits": "样本仅约一年、公司 2 家，不含完整信用周期，无法进行统计检验。文献比较对象为股票价格而非订单。",
+        "sources": [
+          {
+            "name": "Oracle FQ2 FY27 业绩公告",
+            "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+          },
+          {
+            "name": "Hilscher, Pollet & Wilson (2015), JFQA（工作论文版）",
+            "url": "https://ideas.repec.org/p/brd/wpaper/35.html"
+          },
+          {
+            "name": "Norden & Weber (2009), European Financial Management",
+            "url": "https://econpapers.repec.org/RePEc:bla:eufman:v:15:y:2009:i:3:p:529-562"
+          }
+        ]
+      },
+      {
+        "question": "融资成本是否为四大云厂商资本开支的首要约束",
+        "method": "Microsoft、Google、Amazon、Meta 滚动十二个月现金资本开支同比增速，与 10 年期美债收益率十二个月变化（同期、滞后 6 与 12 个月）求相关；并核对管理层对资本开支调整原因的说明。",
+        "sample": "2019 年第一季度至 2026 年第三季度，n=31，窗口重叠，独立观测约 7 个",
+        "result": "同期相关系数 0.02，滞后 6 个月 −0.24，滞后 12 个月 −0.37。10 年期收益率升至 5% 的过程中，四家合计资本开支增速由 2025 年第三季度的 66% 升至 87%。Microsoft 将年内口径调整归因于租赁分类变更与产能延迟交付，Microsoft 与 Google 均表示供给受限。",
+        "verdict": "rejects",
+        "limits": "样本为单一上行周期，趋势性变量相关系数易受扰动；该结论不适用于 Oracle 与 CoreWeave。",
+        "sources": [
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+          },
+          {
+            "name": "FRED DGS10",
+            "url": "https://fred.stlouisfed.org/series/DGS10"
+          },
+          {
+            "name": "Microsoft FY27 Q1 电话会",
+            "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+          },
+          {
+            "name": "Microsoft FY26 Q4 电话会",
+            "url": "https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4"
+          }
+        ]
+      },
+      {
+        "question": "依赖外部融资的公司对融资条件是否更为敏感",
+        "method": "比较资本开支与经营现金流之比和年内 5 年期 CDS 变动。",
+        "sample": "2026 年 1 月 1 日至 11 月 25 日，4 家发行人（Oracle、Meta、Nvidia、Broadcom）",
+        "result": "Oracle 由约 148bp 升至 316bp，绝对变动最大；但按百分比计，Broadcom（+315%）与 Nvidia（+214%）高于 Oracle（+114%）。",
+        "verdict": "mixed",
+        "limits": "样本为 4 家，年初水平由涨幅反推；利率、供给与个体因素未分离，且读数出自单一研究者报告。",
+        "sources": [
+          {
+            "name": "华尔街见闻转引 Groundbreaker 报告",
+            "url": "https://news.futunn.com/post/1005609443"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv-lab-revenue",
+    "title": "Anthropic 当前收入增速高于履约所需水平，模型厂商的长期偿付能力仍待验证",
+    "horizon": "12–24 个月",
+    "statement": "Anthropic 招股书披露，公司采购与租赁承诺合计约 $900.9B，其中约 $70.7B 于 2026 年 9 月 30 日后的 12 个月内到期，约 $451.6B 预计于 2030 年底前到期。OpenAI 未公开财务报表；据 The Information 报道，其截至 2026 年 3 月 31 日的采购承诺约 $665B，到期结构未披露。Nvidia、Microsoft 与 Amazon 同时是两家公司的投资方和算力供应方；Google 与 Broadcom 对 Anthropic 兼具供应方与出资方或信用支持方的角色。\n\n供应商出资可为模型厂商提供现金，但不代表终端需求，长期偿付最终依赖客户付费与外部融资。按第三季度算力成本占收入 58% 测算，Anthropic 的收入需保持约 25% 的季度环比增速，方可覆盖未来 12 个月的到期承诺；保持约 10%，方可覆盖 2030 年底前的到期承诺。公司发行后备考现金及短期投资约 $232.4B，增速放缓在 12 个月内不足以单独导致违约，其影响主要体现在更长期限的偿付能力。OpenAI 的披露不足以支持同类测算。",
+    "wrong": "以下五项指标中任意两项越过失效阈值：Anthropic 或 OpenAI 的季度收入环比增速降至 10% 以下；Anthropic 季度经营亏损超过 $3B；OpenAI 调整后季度经营亏损超过 $15B；Anthropic 算力成本占收入比例升至 73% 以上。在上述情形下，已披露的承诺规模不宜作为供应商未来收入的依据。",
+    "gauges": [
+      {
+        "id": "ant-rev",
+        "label": "Anthropic revenue, QoQ",
+        "metric": "anthropic.rev",
+        "measure": "growth",
+        "confirms": 25,
+        "breaks": 10,
+        "why": "收入是长期算力合同的主要内生偿付来源。",
+        "basis": "由覆盖测算得出。Q3 收入 $16.956B，算力成本占比 58%。未来四个季度的收入若要以该占比覆盖 12 个月内到期的 $70.7B，需环比约 24.9%；未来 17 个季度的收入若要覆盖 2030 年底前的 $451.6B，需环比约 10.3%。按 48% 与 73% 占比，两项结果分别为 33.6% 与 14.8%、12.1% 与 8.0%。",
+        "maxAge": 185
+      },
+      {
+        "id": "ant-compute-share",
+        "label": "Anthropic compute cost, % of revenue",
+        "metric": "anthropic.compute-share",
+        "measure": "value",
+        "confirms": 55,
+        "breaks": 73,
+        "unit": "%",
+        "why": "衡量收入对算力成本的覆盖程度。",
+        "basis": "Q3 其他 GAAP 经营费用占收入 45%，算力占比低于 55% 即可实现经营盈利；剔除捐赠匹配与股权激励后，其他费用占比约 27%，算力占比超过 73% 时经营现金盈余消失。n=7。",
+        "maxAge": 185
+      },
+      {
+        "id": "oai-rev",
+        "label": "OpenAI revenue, QoQ",
+        "metric": "openai.rev",
+        "measure": "growth",
+        "confirms": 25,
+        "breaks": 10,
+        "why": "采购承诺约 $665B（媒体报道），到期结构未披露。",
+        "basis": "OpenAI 未披露到期结构，无法独立推导阈值，仅为可比而沿用 Anthropic 的测算结果。可得环比仅两个：Q2 约 +18%，Q3 约 +49%，不足以计算分位数。",
+        "maxAge": 185
+      },
+      {
+        "id": "ant-op",
+        "label": "Anthropic operating profit (GAAP)",
+        "metric": "anthropic.opinc",
+        "measure": "value",
+        "confirms": 0,
+        "breaks": -3,
+        "unit": "$B",
+        "why": "检验收入规模扩大后能否覆盖算力成本。",
+        "basis": "0 为 GAAP 盈亏平衡。−$3B 约等于已披露七个季度中的最大亏损（2025 年 Q3 −$3.089B，含 $1.5B 诉讼和解费用），其余六个季度均高于该值。n=7，样本很小。非现金项目对单季影响较大，须结合算力成本占比判断。",
+        "maxAge": 185
+      },
+      {
+        "id": "oai-op",
+        "label": "OpenAI operating profit (adjusted, press)",
+        "metric": "openai.opinc",
+        "measure": "value",
+        "confirms": -10,
+        "breaks": -15,
+        "unit": "$B",
+        "why": "亏损收窄是降低外部融资依赖的前提。",
+        "basis": "只有两个同口径读数（−$10.1B、−$10.9B），无法计算分位数。−$15B 相当于在 Q3 收入上回到 Q2 的 −150% 利润率；−$10B 相当于亏损低于两个已知季度。",
+        "maxAge": 185
+      }
+    ],
+    "breakAt": 2,
+    "entities": [
+      "anthropic",
+      "openai",
+      "nvda",
+      "avgo",
+      "msft",
+      "amzn",
+      "googl",
+      "orcl"
+    ],
+    "metrics": [
+      "anthropic.compute",
+      "anthropic.cash",
+      "anthropic.rev",
+      "anthropic.compute-share",
+      "openai.rev",
+      "openai.compute"
+    ],
+    "changes": [
+      "ch-g-1007206833",
+      "ch-g-1007182473",
+      "ch-g-1007144567",
+      "ch-g-1005141681-2",
+      "ch-g-1005141681",
+      "ch-avgo-guarantee-1004"
+    ],
+    "calendar": [
+      "c-g-1005141681-2",
+      "c-g-1006678489",
+      "c-g-1005079280",
+      "c-g-1007182473",
+      "c-g-1007144567",
+      "c-ant-rating",
+      "c-g-1005070587"
+    ],
+    "updatedAt": "2026-12-22",
+    "notes": [
+      {
+        "date": "2026-11-20",
+        "text": "Anthropic 完成上市后，账面现金及短期投资预计为 $232.4B，可覆盖未来 12 个月到期的 $70.7B 算力合同；$900.9B 的长期承诺仍需依赖收入持续增长予以消化。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "出现分化迹象：据《华尔街日报》报道，OpenAI 第四季度企业产品销售额低于目标 42%；据路透社报道，Nscale 暂停向 Anthropic 供应算力的西弗吉尼亚州大型园区项目；Broadcom 公开表示收紧新型云厂商的合作标准，要求由五大核心客户提供信用支持。后续以 Anthropic 上市后首份财报与 OpenAI 第四季度实际数据交叉核验。"
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "Anthropic 采购与租赁承诺总额",
+        "figure": "$900.9B",
+        "asOf": "2026-09-30",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "含短期承诺及尚未起租的租赁；其中 $186.2B 附可行使的终止权或起租前的或有条件；另有 $150–175B 无固定金额的安排未计入。11 月 2 日 S-1/A 的 $895.4B 已被取代。"
+      },
+      {
+        "claim": "未来 12 个月到期",
+        "figure": "$70.7B",
+        "asOf": "2026-09-30",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "其中约 $4.2B 为或有或可终止。"
+      },
+      {
+        "claim": "2030 年底前到期",
+        "figure": "$451.6B",
+        "asOf": "2026-09-30",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "其余在 2031–2045 年到期。"
+      },
+      {
+        "claim": "发行后现金及短期投资（备考调整后）",
+        "figure": "$232.4B",
+        "asOf": "2026-09-30",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "实际值为 $131.8B。备考口径不含超额配售所得（约 $12.2B）。"
+      },
+      {
+        "claim": "Anthropic 季度收入及环比",
+        "figure": "$16.96B",
+        "asOf": "2026-Q3",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "环比增长 46.7%；第二季度为 $11.56B，第一季度为 $4.73B。GAAP，季度数由公司直接披露。"
+      },
+      {
+        "claim": "Anthropic 季度经营损益",
+        "figure": "−$0.57B",
+        "asOf": "2026-Q3",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "第二季度为 +$0.97B。GAAP。Q3 含 $2.0B 非现金捐赠匹配费用；公司调整后经营利润为 $2.5B。"
+      },
+      {
+        "claim": "算力与基础设施成本占收入比例",
+        "figure": "58%",
+        "asOf": "2026-Q3",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "金额为 $9.86B；第二季度为 48%，2025 年第一季度为 251%。"
+      },
+      {
+        "claim": "Anthropic 经营活动现金流",
+        "figure": "+$6.57B",
+        "asOf": "2026-09-30",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "2026 年前九个月；2025 年全年为 −$2.64B。"
+      },
+      {
+        "claim": "OpenAI 采购承诺",
+        "figure": "约 $665B",
+        "asOf": "2026-03-31",
+        "publisher": "The Information（经 Augment 转述）",
+        "url": "https://augment.market/pulse/openai-reportedly-0-debt-665b-in-commitments",
+        "tier": "media",
+        "note": "仅有媒体报道；据称取自公司财务报表，未见到期结构。未读到 The Information 原文。"
+      },
+      {
+        "claim": "OpenAI 季度收入及环比",
+        "figure": "$10B",
+        "asOf": "2026-Q3",
+        "publisher": "Bloomberg",
+        "url": "https://news.bgov.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion",
+        "tier": "media",
+        "note": "环比增长近 50%，按上季 $6.7B 计算为 49%。援引知情人士；非审计数据，公司未公开财务报表。"
+      },
+      {
+        "claim": "OpenAI 季度经营亏损",
+        "figure": "−$10.9B",
+        "asOf": "2026-Q3",
+        "publisher": "The Wall Street Journal（经 Silicon UK 转述）",
+        "url": "https://www.silicon.co.uk/cloud/ai/openai-losses-632286",
+        "tier": "media",
+        "note": "第二季度为 −$10.1B。调整后口径，不含部分费用。含股权激励的 Q2 经营亏损为 $12.3B（SiliconANGLE 转述 WSJ），两者不可混用，也不可与 Anthropic 的 GAAP 数据直接比较。"
+      },
+      {
+        "claim": "OpenAI 年化收入",
+        "figure": "$50B",
+        "asOf": "2026-11",
+        "publisher": "The Wall Street Journal（经 TechCrunch 转述）",
+        "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+        "tier": "media",
+        "note": "较两个月前基本持平。折合季度约 $12.5B，对应 Q4 环比约 +25%，为推算值。"
+      },
+      {
+        "claim": "Microsoft 来自 OpenAI 的收入",
+        "figure": "$10.0B",
+        "asOf": "2026-09-30",
+        "publisher": "Microsoft 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+        "tier": "filing",
+        "note": "应收 OpenAI 款项为 $7.2B。含收入分成。单一供应商确认的收入已接近 OpenAI 同期被报道的总收入，说明其付款依赖外部融资。"
+      },
+      {
+        "claim": "Microsoft 对 OpenAI 的持股",
+        "figure": "按转换后口径约 24%",
+        "asOf": "2026-09-30",
+        "publisher": "Microsoft 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+        "tier": "filing"
+      },
+      {
+        "claim": "Amazon、Google 对 Anthropic 的持股",
+        "figure": "14.6%；13.4%",
+        "asOf": "2026-11-18",
+        "publisher": "Anthropic 424B4",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "tier": "filing",
+        "note": "占发行后总股本的比例。34.4%、31.5% 是占无投票权 Class N 股份的比例。"
+      },
+      {
+        "claim": "Broadcom 的信用支持",
+        "figure": "$43B",
+        "asOf": "2026-11-01",
+        "publisher": "Broadcom 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+        "tier": "filing",
+        "note": "2026 年 10 月签署，为残值担保上限；另有 6 月签署的一项，上限 $29B。10-K 未点名承租方；$43B 一项可由可转债条款对应至 Anthropic，$29B 一项的对象未能确认。"
+      },
+      {
+        "claim": "Nvidia 为 OpenAI 相关租赁提供担保",
+        "figure": "$105B",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "担保上限，随各期建成生效，首期预计在 2029 财年。"
+      }
+    ],
+    "tests": [
+      {
+        "question": "季度收入环比增速达到多少，Anthropic 的收入可覆盖已披露的到期承诺？",
+        "method": "以 Q3 收入 $16.956B 为起点按固定环比复利，收入乘以算力成本占比后与到期承诺比较；未计其他现金支出、税项与新增融资。",
+        "sample": "12 个月窗口（4 个季度，$70.7B）与至 2030 年底窗口（17 个季度，$451.6B）",
+        "result": "占比 58% 时分别需要环比 24.9% 与 10.3%。环比 10% 时，12 个月缺口约 $20.5B；环比为零时约 $31.4B，均低于备考现金及短期投资 $232.4B。计入扣除 $5B 最低流动性后的 $227.4B，2030 年窗口所需环比降至约 3.2%。",
+        "verdict": "mixed",
+        "limits": "情景测算，不是预测。假设全部算力支出均用于履行已披露承诺；未含 $150–175B 无固定金额的安排；逐年到期表不含尚未起租的租赁；固定环比增速持续 17 个季度并不现实。",
+        "sources": [
+          {
+            "name": "Anthropic 424B4",
+            "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+          }
+        ]
+      },
+      {
+        "question": "环比增速降至 10% 附近是否会导致合同重新议定？",
+        "method": "比较测算缺口、流动性与招股书披露的终止条款及契约。",
+        "sample": "单一公司，一个时点",
+        "result": "不支持。12 个月内现金可覆盖缺口；可行使终止权或附条件的部分为 $186.2B，占总额约 21%，其余没有以增速为触发条件的披露。招股书仅说明履约能力取决于收入显著增长，并披露每季末最低流动性 $5.0B 的契约。",
+        "verdict": "rejects",
+        "limits": "Broadcom 票据购买协议含未披露具体数值的收入增长条件；OpenAI 的合同条款未公开。",
+        "sources": [
+          {
+            "name": "Anthropic 424B4",
+            "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+          }
+        ]
+      },
+      {
+        "question": "“循环融资结构不产生现金流，外部现金仅来自客户付费与资本市场融资”是否成立？",
+        "method": "核对现金流量表、融资结构与供应商出资。",
+        "sample": "Anthropic 2026 年前九个月；同步私募",
+        "result": "仅部分成立。供应商投资会给模型厂商带来现金：同步私募 $26.0B 的认购方包括 Google、Nvidia、AMD、Broadcom、Micron、Microsoft 与 TSMC。Anthropic 同期经营现金流为 +$6.6B，融资现金流为 +$110.7B。但供应商出资不代表终端需求。",
+        "verdict": "mixed",
+        "limits": "无法从公开资料拆分供应商资金最终用于支付同一供应商的比例。",
+        "sources": [
+          {
+            "name": "Anthropic 424B4",
+            "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+          }
+        ]
+      },
+      {
+        "question": "供应商融资在客户融资条件恶化时是否造成损失？",
+        "method": "读取 Lucent、Nortel、Cisco 当年年报。",
+        "sample": "1999–2002 年电信设备行业，n=3",
+        "result": "Lucent 2000 财年末客户贷款与担保承诺合计 $8.1B，占收入 24%，其中已提取 $2.0B；2001 财年计提 $2.2B，占收入 10.6%，收入由 $28.9B 降至 $21.3B。Nortel 2000 年末客户融资承诺 $5.2B，占收入 18.5%；2001 年收入由 $27.9B 降至 $17.5B。Cisco 2001 财年坏账计提 $0.27B，存货计提 $2.8B。",
+        "verdict": "supports",
+        "limits": "样本仅三家，且按结果选取；当年客户多为高杠杆的新兴运营商，与当前客户结构不同。只能说明损失机制存在，不能推断概率。",
+        "sources": [
+          {
+            "name": "Lucent 10-K405 FY2001",
+            "url": "https://www.sec.gov/Archives/edgar/data/1006240/000095011701501896/a31752.txt"
+          },
+          {
+            "name": "Lucent 10-K405 FY2000",
+            "url": "https://www.sec.gov/Archives/edgar/data/1006240/000095012300011855/y43690e10-k405.txt"
+          },
+          {
+            "name": "Nortel 10-K 2001",
+            "url": "https://www.sec.gov/Archives/edgar/data/72911/000113031902000168/t06646e10-k.htm"
+          },
+          {
+            "name": "Cisco 10-K FY2001",
+            "url": "https://www.sec.gov/Archives/edgar/data/858877/000109581101505065/f75710e10-k.txt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv-cloud-borrower",
+    "title": "超大规模云厂商资本密集度升至 2018 年以来最高，多数公司估值倍数已下降",
+    "horizon": "9–18 个月",
+    "statement": "Microsoft、Google、Amazon 与 Meta 的 2026 年资本开支指引中值合计约 $730B，各公司对融资租赁的处理不同，合计仅反映量级。按可比的现金口径，截至 2026 年第三季度的十二个月，四家公司资本开支占收入的 33.1%，占经营现金流的 91%，两年前分别为 14.5% 与 47%。按经营现金流减现金购建固定资产计算，第三季度四家公司自由现金流合计为 −$26.4B：Amazon −$34.8B，Google −$9.1B（连续第二个季度为负），Meta −$1.2B，Microsoft +$18.6B。按公司口径另扣除融资租赁本金，Meta 为 −$2.12B，系 2012 年第二季度以来首次为负。\n\n资本投入的收入转化率并未持续恶化。AWS 每 1 美元资本开支对应的年度收入增量由一年前的 0.16 美元升至 0.18 美元，Google 云由 0.16 美元升至 0.25 美元，但 AWS 仍远低于 2018 年的 0.61 美元。\n\n以市值与经营利润之比衡量，过去十二个月 Microsoft、Google 与 Amazon 分别下降 21%、25% 与 14%，Meta 上升 15%。倍数下降与资本密集度上升同时发生，但同期长端利率亦上升，因果关系尚未得到证实。后续核心观测变量为资本开支占经营现金流的比例、收入转化率与 2027 年资本开支指引。",
+    "wrong": "以下七项指标中任意三项越过失效阈值：四家公司资本开支不高于经营现金流的 55%；Google 季度自由现金流不低于 $5B；Meta 季度自由现金流不低于 $5B；Microsoft、Google、Amazon、Meta 的市值与经营利润之比较一年前持平或上升（各计一项）。截至 12 月 21 日，仅 Meta 估值倍数一项（+14.8%）已越过。",
+    "gauges": [
+      {
+        "id": "capex-cfo",
+        "label": "Big Four capex / operating cash flow, TTM",
+        "metric": "credit.capexcfo",
+        "measure": "value",
+        "confirms": 100,
+        "breaks": 55,
+        "unit": "%",
+        "why": "衡量资本开支对外部融资的依赖程度。",
+        "basis": "100% 表示经营现金流不足以覆盖资本开支；55% 为 2018 年第二季度至 2024 年第四季度的最高值（55.3%）。"
+      },
+      {
+        "id": "googl-fcf",
+        "label": "Google quarterly free cash flow",
+        "metric": "googl.fcf",
+        "measure": "value",
+        "confirms": -5,
+        "breaks": 5,
+        "unit": "$B",
+        "why": "四家公司中现金储备最为充裕，其自由现金流转负具有较强的指示意义。",
+        "basis": "2016 年第四季度至 2026 年第三季度共 40 个季度：低于 −$5B 仅出现 2 次（2026 年第二、三季度），$5B 位于第 13 百分位，中位数 $10.9B。失效阈值低于历史常态，倾向于较早判定观点失效。单季读数受税款与罚款支付时点影响，应同时参考滚动十二个月值。",
+        "maxAge": 150
+      },
+      {
+        "id": "meta-fcf",
+        "label": "Meta quarterly free cash flow",
+        "metric": "meta.fcf",
+        "measure": "value",
+        "confirms": 0,
+        "breaks": 5,
+        "unit": "$B",
+        "why": "无对外云业务收入分摊折旧，资本开支对现金流的影响最为直接。",
+        "basis": "同一窗口 40 个季度：低于 0 仅 1 次（2026 年第三季度），$5B 位于第 35 百分位，中位数 $6.7B。历史分布与最新读数（−$1.16B）均采用现金购建固定资产口径；公司口径另扣除融资租赁本金，为 −$2.12B。",
+        "maxAge": 150
+      },
+      {
+        "id": "msft-pop",
+        "label": "Microsoft price / operating income, 12M change",
+        "metric": "msft.pop",
+        "measure": "value",
+        "confirms": -22,
+        "breaks": 0,
+        "unit": "%",
+        "why": "直接衡量估值倍数变化。",
+        "basis": "四家公司合并样本 n=373 个月，−22% 为第 25 百分位；0 表示倍数未下降。以经营利润为分母，排除股权投资公允价值变动。",
+        "maxAge": 45
+      },
+      {
+        "id": "googl-pop",
+        "label": "Google price / operating income, 12M change",
+        "metric": "googl.pop",
+        "measure": "value",
+        "confirms": -22,
+        "breaks": 0,
+        "unit": "%",
+        "why": "直接衡量估值倍数变化。",
+        "basis": "四家公司合并样本 n=373 个月，−22% 为第 25 百分位；0 表示倍数未下降。以经营利润为分母，排除股权投资公允价值变动。",
+        "maxAge": 45
+      },
+      {
+        "id": "amzn-pop",
+        "label": "Amazon price / operating income, 12M change",
+        "metric": "amzn.pop",
+        "measure": "value",
+        "confirms": -22,
+        "breaks": 0,
+        "unit": "%",
+        "why": "直接衡量估值倍数变化。",
+        "basis": "四家公司合并样本 n=373 个月，−22% 为第 25 百分位；0 表示倍数未下降。以经营利润为分母，排除股权投资公允价值变动。",
+        "maxAge": 45
+      },
+      {
+        "id": "meta-pop",
+        "label": "Meta price / operating income, 12M change",
+        "metric": "meta.pop",
+        "measure": "value",
+        "confirms": -22,
+        "breaks": 0,
+        "unit": "%",
+        "why": "直接衡量估值倍数变化。",
+        "basis": "四家公司合并样本 n=373 个月，−22% 为第 25 百分位；0 表示倍数未下降。以经营利润为分母，排除股权投资公允价值变动。",
+        "maxAge": 45
+      }
+    ],
+    "breakAt": 3,
+    "entities": [
+      "msft",
+      "googl",
+      "amzn",
+      "meta",
+      "credit"
+    ],
+    "metrics": [
+      "msft.capex26",
+      "googl.capex26",
+      "amzn.capex26",
+      "meta.capex26",
+      "amzn.qcapex",
+      "msft.qcapex",
+      "msft.azure",
+      "amzn.aws",
+      "credit.hyper",
+      "meta.outlook"
+    ],
+    "changes": [
+      "ch-meta-sp-1030",
+      "ch-amzn-q3-1029",
+      "ch-googl-q3-1028",
+      "ch-msft-q1-1028",
+      "ch-meta-q3-1021",
+      "ch-g-1005066657"
+    ],
+    "calendar": [
+      "c-g-1004995036",
+      "c-g-1005273853",
+      "c-g-1005276947",
+      "c-g-1004544420",
+      "c-msft-fq2-1220",
+      "c-meta-q4-1220",
+      "c-googl-q4-1220"
+    ],
+    "updatedAt": "2026-12-22",
+    "notes": [
+      {
+        "date": "2026-11-05",
+        "text": "第三季度财报显示，AWS（+39.3%）与 Azure（+48%）需求保持强劲，自由现金流压力则首次在多家公司同时体现：Google 第三季度自由现金流为 −$9.07B，Meta 自由现金流为 2012 年第二季度以来首次为负，标普将其评级展望下调至负面，公司随后发行 $15B 美元债与 €9B 欧元债，合计约 $25.1B。"
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Anthropic 上市后，Amazon 与 Google 所持股权具备公开市场定价，但受无投票权及变现限制约束，短期内难以替代经营现金流；2027 年资本开支指引为下一季度的核心验证点。"
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "Microsoft 自然年 2026 年资本开支约 $170B，含按全额本金计入的融资租赁",
+        "figure": "$170B",
+        "asOf": "2026-10-28",
+        "publisher": "Microsoft FY27 Q1 电话会",
+        "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+        "tier": "filing",
+        "note": "Microsoft 财年截至 6 月，此处为自然年口径。单季资本开支 $45.2B 中融资租赁 $7.4B，现金支付 $39.4B。"
+      },
+      {
+        "claim": "Microsoft 2026 年 7 月将自然年 2026 年口径调整至约 $175B，原因是建筑使用年限由 15 年改为 25 年，更多租赁归类为不计入资本开支的经营租赁",
+        "figure": "$175B",
+        "asOf": "2026-07",
+        "publisher": "Microsoft FY26 Q4 电话会",
+        "url": "https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
+        "tier": "filing",
+        "note": "年内口径发生变化，前后数值不可直接比较。"
+      },
+      {
+        "claim": "Google 2026 年资本开支指引 $195–205B，中值 $200B",
+        "figure": "$200B",
+        "asOf": "2026-10-28",
+        "publisher": "Alphabet 2026 年第三季度电话会文字稿",
+        "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+        "tier": "filing",
+        "note": "对应现金购建固定资产。"
+      },
+      {
+        "claim": "Amazon 2026 年现金资本开支约 $220B",
+        "figure": "$220B",
+        "asOf": "2026-10-29",
+        "publisher": "Amazon",
+        "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+        "tier": "filing",
+        "note": "现金口径，含零售与物流投入。"
+      },
+      {
+        "claim": "Meta 2026 年资本开支指引 $135–145B，中值 $140B，含融资租赁本金偿付",
+        "figure": "$140B",
+        "asOf": "2026-10-21",
+        "publisher": "Meta 业绩公告（8-K 附件 99.1）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+        "tier": "filing"
+      },
+      {
+        "claim": "四家公司 2026 年资本开支指引中值合计",
+        "figure": "约 $730B",
+        "asOf": "2026-10-29",
+        "publisher": "按公司指引计算",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+        "tier": "filing",
+        "note": "四家均为自然年，但口径不一致，合计仅反映量级。前三季度可比的现金购建固定资产合计为 $496.7B。"
+      },
+      {
+        "claim": "Google 第三季度自由现金流 −$9.065B；第二季度为 −$5.855B",
+        "figure": "−$9.07B",
+        "asOf": "2026-Q3",
+        "publisher": "Alphabet 业绩公告（8-K 附件 99.1）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+        "tier": "filing",
+        "note": "转负始于第二季度。第三季度另受 TPU 系统存货与欧盟罚款支付影响。过去十二个月为 +$19.7B。"
+      },
+      {
+        "claim": "Meta 第三季度自由现金流 −$2.120B（经营现金流减购建固定资产与融资租赁本金）",
+        "figure": "−$2.12B",
+        "asOf": "2026-Q3",
+        "publisher": "Meta 业绩公告（8-K 附件 99.1）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+        "tier": "filing",
+        "note": "扣除融资租赁本金 $0.964B 之前为 −$1.16B。"
+      },
+      {
+        "claim": "2012 年第二季度自由现金流为 −$0.24B：经营现金流 $242M，购建固定资产 $413M，融资租赁本金 $72M",
+        "figure": "−$0.24B",
+        "asOf": "2012-Q2",
+        "publisher": "Meta（Facebook）2012 年第二季度业绩公告",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2012/Facebook-Reports-Second-Quarter-2012-Results/default.aspx",
+        "tier": "filing",
+        "note": "数值由公告计算。2026 年第三季度为该季度以来首次为负。"
+      },
+      {
+        "claim": "Amazon 过去十二个月自由现金流（公司口径，资本开支扣除处置与激励所得）",
+        "figure": "−$42.4B",
+        "asOf": "2026-09-30",
+        "publisher": "Amazon 业绩公告（8-K 附件 99.1）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+        "tier": "filing",
+        "note": "四家中缺口最大。"
+      },
+      {
+        "claim": "四家公司第三季度自由现金流合计；Microsoft 单家为 +$18.6B",
+        "figure": "−$26.4B",
+        "asOf": "2026-Q3",
+        "publisher": "SEC XBRL（计算）",
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+        "tier": "filing",
+        "note": "统一为经营现金流减现金购建固定资产。"
+      },
+      {
+        "claim": "四家公司滚动十二个月资本开支占收入比例由 2024 年第三季度的 14.5% 升至 33.1%，占经营现金流比例由 47% 升至 91%",
+        "figure": "33.1%；91%",
+        "asOf": "2026-09-30",
+        "publisher": "SEC XBRL（计算）",
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+        "tier": "filing"
+      },
+      {
+        "claim": "五大云厂商 2026 年内累计发债（含 Oracle）",
+        "figure": "$296B",
+        "asOf": "2026-11-06",
+        "publisher": "高盛（经 CNBC）",
+        "url": "https://www.cnbc.com/2026/11/06/coreweave-bond-yield-tops-16percent-as-ai-credit-stress-rises.html",
+        "tier": "media",
+        "note": "截至 11 月 6 日。"
+      },
+      {
+        "claim": "标普将 Meta 评级展望由稳定调整为负面，评级维持 AA-",
+        "figure": "AA-，负面",
+        "asOf": "2026-10-30",
+        "publisher": "CNBC；Bloomberg",
+        "url": "https://www.cnbc.com/2026/10/30/meta-outlook-to-revised-to-negative-by-sp-after-cash-flow-negative.html",
+        "tier": "media",
+        "note": "标普原文未取得。"
+      },
+      {
+        "claim": "滚动十二个月 AWS 收入增量与资本开支之比：2018 年 0.61，2025 年第三季度 0.158，2026 年第三季度 0.183；Google 云由 0.161 升至 0.251",
+        "figure": "0.183；0.251",
+        "asOf": "2026-09-30",
+        "publisher": "SEC XBRL；分部收入经 StockAnalysis 汇总",
+        "url": "https://stockanalysis.com/stocks/amzn/metrics/revenue-by-segment/?p=quarterly",
+        "tier": "research",
+        "note": "分母为公司整体资本开支。AWS 最近四季已与公司公告核对一致。"
+      },
+      {
+        "claim": "市值与滚动十二个月经营利润之比，十二个月变化：Microsoft −20.8%，Google −25.3%，Amazon −13.9%，Meta +14.8%",
+        "figure": "20.9x",
+        "asOf": "2026-12-21",
+        "publisher": "moomoo 市销率与 SEC 经营利润（计算）",
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+        "tier": "market",
+        "note": "依次为 Microsoft 20.9 倍、Google 22.7 倍、Amazon 27.9 倍、Meta 23.3 倍。采用经营利润以排除 Anthropic、SpaceX 等持股公允价值变动对净利润的影响。"
+      },
+      {
+        "claim": "Meta 为 $25B 普通股（远期出售）与 $12.5B 强制可转换优先股定价",
+        "figure": "$37.5B",
+        "asOf": "2026-10-26",
+        "publisher": "RTTNews",
+        "url": "https://www.rttnews.com/3703109/meta-upsizes-class-a-stock-offering-to-25-bln-prices-12-5-bln-preferred-shares.aspx",
+        "tier": "media",
+        "note": "普通股款项于远期结算时到账，预计不晚于 2027 年 11 月 19 日。"
+      }
+    ],
+    "tests": [
+      {
+        "question": "商业模式是否由轻资产转向重资产",
+        "method": "四家公司滚动十二个月现金购建固定资产占收入与经营现金流的比例。",
+        "sample": "2018 年第二季度至 2026 年第三季度，34 个季度，窗口重叠",
+        "result": "占收入比例由 2018 年第三季度的 11.7% 升至 33.1%；占经营现金流比例由 41% 升至 91%，2025 年之前最高为 55.3%。四家公司占收入比例均处于样本最高：Meta 43.2%，Microsoft 39.2%，Google 33.9%，Amazon 27.0%。Oracle 为 121.4%。",
+        "verdict": "supports",
+        "limits": "现金口径不含融资租赁与经营租赁，实际资本密集度更高。“重资产”无统一定义，此处仅指比例变化。",
+        "sources": [
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+          },
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+          },
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json"
+          },
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+          }
+        ]
+      },
+      {
+        "question": "单位云收入增量所需的资本投入是否持续上升",
+        "method": "滚动十二个月云收入增量除以同期资本开支；另以上一年度资本开支为分母复核。",
+        "sample": "AWS 2018–2026 年 20 个观测；Google 云 2020–2026 年 18 个观测；窗口重叠",
+        "result": "AWS 比率由 2018 年的 0.61 降至 2025 年第三季度的 0.158，随后回升至 0.183；Google 云由 0.161 回升至 0.251，为样本期最高。以滞后一年资本开支为分母时，AWS 由 0.272 升至 0.328，Google 云由 0.254 升至 0.516，方向一致。即长期趋势上升，但最近一年所需投入下降。Microsoft 总收入口径比率由 0.57 降至 0.39，方向相反。",
+        "verdict": "mixed",
+        "limits": "资本开支含非云业务；收入确认滞后于投入；Google 云收入含 TPU 系统销售；Microsoft 未按季披露 Azure 收入金额。",
+        "sources": [
+          {
+            "name": "StockAnalysis AWS 分部收入",
+            "url": "https://stockanalysis.com/stocks/amzn/metrics/revenue-by-segment/?p=quarterly"
+          },
+          {
+            "name": "StockAnalysis Google 云分部收入",
+            "url": "https://stockanalysis.com/stocks/googl/metrics/revenue-by-segment/?p=quarterly"
+          },
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+          }
+        ]
+      },
+      {
+        "question": "十二个月相对纳斯达克 100 回报能否衡量估值倍数下调",
+        "method": "比较相对回报与市值／滚动十二个月经营利润之比的十二个月变化，按月计算。",
+        "sample": "四家公司 2017–2026 年合计 369 个月度观测，窗口重叠，独立观测约 31 个",
+        "result": "合并相关系数 0.63，Amazon 为 −0.41。倍数下降 10% 以上的 146 个观测中，相对回报低于 −10 个百分点的占 40%。",
+        "verdict": "rejects",
+        "limits": "经营利润按季更新，倍数在财报月出现跳变；Amazon 早期利润率较低，倍数波动较大。",
+        "sources": [
+          {
+            "name": "SEC XBRL 经营利润",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json"
+          }
+        ]
+      },
+      {
+        "question": "资本密集度上升是否导致估值倍数下降",
+        "method": "比较四家公司过去一年资本开支占收入比例的变化与倍数变化。",
+        "sample": "截至 2026 年 12 月 21 日，n=4",
+        "result": "比例上升幅度较大的 Microsoft（+15.7 个百分点）与 Google（+13.7）倍数降幅较大；Amazon（+9.6）降幅较小；Meta（+10.1）倍数上升 14.8%。",
+        "verdict": "mixed",
+        "limits": "仅 4 个观测，且同期长端利率上升，无法分离影响。不能据此认定因果关系。",
+        "sources": [
+          {
+            "name": "SEC XBRL",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv-upstream-pricing",
+    "title": "半导体股价深度回调，韩国 DRAM 出口价格与 TSMC 营收尚未走弱",
+    "horizon": "6–12 个月",
+    "statement": "截至 12 月 21 日，SOXX 较 6 月 22 日收盘高点回落 32.4%，上游经营数据未同步走弱：TSMC 11 月合并营收同比增长 63.5%，三个月滚动同比为 59.4%；韩国 DRAM 出口价格指数 11 月较 8 月上涨 11.6%；Micron FQ1 DRAM 价格环比上涨约 10%，其 2027 自然年 HBM 已售罄，价格与数量均已确定。\n\n经营数据稳健不足以排除周期下行，股价回撤本身构成反向证据。费城半导体指数在 1995 年以来已完成的 10 次 30% 以上回撤中，触发后 12 个月 DRAM 价格有 9 次走低；数据可得的 8 次中，TSMC 营收增速有 6 次降至 20% 以下。样本较小，且 DRAM 价格长期下行，该规律的预测力有限。\n\n部分环节已经走弱：NAND 晶圆合约价 11 月全线下跌，DDR4 现货价三周内下跌 7.1%，TrendForce 称部分中国云厂商自第四季度初起削减服务器 DRAM 需求。另据 The Information 报道，阿里巴巴、字节跳动与腾讯寻求削减对 Samsung 及 SK hynix 的存储采购承诺。TrendForce 基准情境预计 DRAM 合约价涨幅在 2027 年逐季收窄，2028 年第一季起下跌；悲观情境下 2027 年第四季即转跌，接近本观点期限的末端。本观点依据当前读数判断未来 6–12 个月 DRAM 出口价格与 TSMC 营收维持增长；上述历史样本与 TrendForce 预测构成主要反向证据，故不判断股价已经见底。",
+    "wrong": "DRAM 出口价格指数的三个月变动转负，或 TSMC 营收三个月滚动同比降至 20% 以下。两项均为月度数据，早于季度财报披露。单月营收同比不单独作为触发条件：2025 年 10 月与 2026 年 4 月单月同比分别为 16.9% 与 17.5%，其后均回升。股价指标跌破阈值不单独构成失效。",
+    "gauges": [
+      {
+        "id": "tsm-yoy",
+        "label": "TSMC revenue, 3M rolling YoY",
+        "metric": "tsm.monthly",
+        "measure": "yoy3",
+        "confirms": 40,
+        "breaks": 20,
+        "why": "按月披露、口径稳定；三个月滚动可降低单月出货时点的影响。",
+        "basis": "2016-12 至 2026-11 共 120 个月，三个月滚动同比 20% 位于第 51.7 百分位，40% 位于第 80.8 百分位，当前 59.4% 为样本最高值。20% 并非历史极端值，其依据为本轮周期：2024 年 4 月以来三个月滚动同比的最低值为 20.5%（2025 年 12 月），跌破即低于本轮全部读数。单月口径误报较多：120 个月中有 64 个月低于 20%，其中 9 个月的三个月滚动同比仍不低于 20%，包括 2025 年 10 月（16.9%）与 2026 年 4 月（17.5%）。",
+        "maxAge": 45,
+        "decisive": true
+      },
+      {
+        "id": "dram",
+        "label": "Korea DRAM export price, 3M change",
+        "metric": "dram.export3m",
+        "measure": "value",
+        "confirms": 5,
+        "breaks": 0,
+        "unit": "%",
+        "why": "官方月度价格指数，历史上领先行业销售额约一个季度。",
+        "basis": "2016-12 至 2026-11 共 120 个月，0% 位于第 46.7 百分位，5% 位于第 57.5 百分位，当前 11.6% 位于第 76.7 百分位。0% 为涨跌分界，经济含义明确；因分布中约半数月份低于 0%，跌破仅说明价格转跌，不说明幅度。",
+        "maxAge": 60,
+        "decisive": true
+      },
+      {
+        "id": "tsm-capex",
+        "label": "TSMC capex, 2026E",
+        "metric": "tsm.capex26",
+        "measure": "value",
+        "confirms": 60,
+        "breaks": 52,
+        "unit": "$B",
+        "why": "反映代工龙头对中期需求的判断。",
+        "basis": "依据公司指引：60 为现行指引（600–640 亿美元）下限，52 为 2026 年 1 月初始指引（520–560 亿美元）下限。2025 年实际为 409 亿美元。2026 年仅剩数个交易日，该指标已基本兑现，2027 年 1 月法说会公布实际值与新指引后应更换为 2027 年口径。",
+        "maxAge": 100
+      },
+      {
+        "id": "soxx-avg",
+        "label": "SOXX vs 10-month average",
+        "series": "SOXX",
+        "measure": "vsAvg10",
+        "confirms": 0,
+        "breaks": -15,
+        "why": "衡量板块中期趋势。历史上重新站上均线后 12 个月回报为正的比例为 7/10。",
+        "basis": "2017-09 至 2026-12 共 112 个月，0% 位于第 25.9 百分位，−15% 位于第 4.5 百分位，当前 −9.7% 位于第 9.8 百分位；2026 年 11 月末读数为 −14.1%，距失效阈值 0.9 个百分点。"
+      },
+      {
+        "id": "mu-avg",
+        "label": "Micron vs 10-month average",
+        "series": "MU",
+        "measure": "vsAvg10",
+        "confirms": 0,
+        "breaks": -15,
+        "why": "衡量存储板块的中期趋势，波动率高于半导体板块。",
+        "basis": "2017-09 至 2026-12 共 112 个月，0% 位于第 34.8 百分位，−15% 位于第 11.6 百分位，当前 −2.5% 位于第 30.4 百分位。Micron 波动率高于 SOXX，同为 −15% 时触发概率约为 SOXX 的 2.6 倍。"
+      }
+    ],
+    "breakAt": 3,
+    "entities": [
+      "tsm",
+      "mu",
+      "skhynix",
+      "samsung",
+      "nvda",
+      "avgo"
+    ],
+    "metrics": [
+      "tsm.monthly",
+      "dram.export3m",
+      "tsm.capex26",
+      "tsm.q4",
+      "mu.dram",
+      "mu.capex"
+    ],
+    "changes": [
+      "ch-g-1006708387",
+      "ch-g-1006613379",
+      "ch-g-1006586919",
+      "ch-g-1006553562",
+      "ch-g-1005607901",
+      "ch-tsm-oct-1110",
+      "ch-tsm-capex-1015"
+    ],
+    "calendar": [
+      "c-mu-earn",
+      "c-g-1006586919",
+      "c-g-1004711852",
+      "c-samsung-q4-0107",
+      "c-tsm-dec-0110",
+      "c-skhynix-q4-0128",
+      "c-mu-fq2-0317"
+    ],
+    "updatedAt": "2026-12-22",
+    "notes": [
+      {
+        "date": "2026-12-07",
+        "text": "TSMC 董事长魏哲家表示已无额外晶圆产能可供分配，设备交付制约扩产；野村称 TSMC 正协商 2027 年第二次涨价。存储方面，TrendForce 下调次年合约价涨幅预期，Samsung 第四季度传统 DRAM 合约价上涨 10–15%，含 HBM 上涨 15–20%。后续跟踪 Micron FQ1 财报与 TSMC 第四季度法说会。"
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "SOXX 12 月 21 日收盘价较 6 月 22 日收盘高点回落 32.4%",
+        "figure": "−32.4%",
+        "asOf": "2026-12-21",
+        "publisher": "moomoo 行情（前复权收盘），自行计算；Yahoo Finance 复核",
+        "url": "https://finance.yahoo.com/quote/SOXX/history",
+        "tier": "market",
+        "note": "由 $218.19 降至 $147.52。盘中最高 218.507 美元，同为 6 月 22 日，按盘中口径为 −32.5%。"
+      },
+      {
+        "claim": "TSMC 11 月合并营收同比增长 63.5%，环比下降 4.3%",
+        "figure": "+63.5%",
+        "asOf": "2026-11",
+        "publisher": "TSMC 6-K（2026-12-10）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm",
+        "tier": "filing",
+        "note": "营收 NT$561.9B，环比下降 4.3%。新台币合并口径，未经审计。1–11 月累计同比 +45.3%。"
+      },
+      {
+        "claim": "TSMC 营收三个月滚动同比为 59.4%（9–11 月合计对上年同期）",
+        "figure": "+59.4%",
+        "asOf": "2026-11",
+        "publisher": "TSMC 投资人关系月度营收，自行计算",
+        "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+        "tier": "filing",
+        "note": "2016 年 12 月以来 120 个月的最高值。"
+      },
+      {
+        "claim": "Micron FQ1 FY27 DRAM 价格环比上涨约 10%，比特出货量环比增长中个位数百分比",
+        "figure": "约 +10%",
+        "asOf": "2026-12-03",
+        "publisher": "Micron FQ1 FY27 管理层书面发言稿",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+        "tier": "filing",
+        "note": "Micron 全部 DRAM 产品（含 HBM）的平均实现价格，受产品结构影响，不等同于行业合约价。"
+      },
+      {
+        "claim": "Micron 2027 自然年 HBM 已售罄，价格与数量均已确定",
+        "figure": "已售罄",
+        "asOf": "2026-12-17",
+        "publisher": "Micron FQ1 FY27 管理层书面发言稿",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+        "tier": "filing",
+        "note": "仅适用于 Micron 的 HBM，不覆盖常规 DRAM 与 NAND，也不代表 Samsung 与 SK hynix；原文未披露价格与数量。"
+      },
+      {
+        "claim": "Micron 战略客户协议为照付不议，但多数设有价格上下限，不是固定价格",
+        "figure": "29 份协议",
+        "asOf": "2026-12-03",
+        "publisher": "Micron 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+        "tier": "filing",
+        "note": "剩余履约义务约 $172B。价格条款见 10-Q 收入附注；协议份数与 RPO 见管理层书面发言稿。RPO 按最低价格计量。"
+      },
+      {
+        "claim": "韩国 DRAM 出口价格指数 11 月环比上涨 1.8%，较 8 月上涨 11.6%，同比上涨 189.3%",
+        "figure": "+11.6%",
+        "asOf": "2026-11",
+        "publisher": "韩国央行 ECOS，表 402Y016，项目 30911201AA",
+        "url": "https://ecos.bok.or.kr/",
+        "tier": "official",
+        "note": "指数 315.45（2020 年为 100），三个月变动。合约货币口径。10–11 月均值较三季度均值 +10.8%；二季度 +49.9%，三季度 +14.8%，涨幅连续收窄。最近月份数据可能修订。以出口价格指数作为合约价的代理指标。"
+      },
+      {
+        "claim": "TrendForce：基准情境下常规 DRAM 合约价涨幅在 2027 年逐季收窄，下半年可能持平，2028 年第一季起全面下跌；悲观情境下 2027 年第四季起转跌",
+        "figure": "2028-Q1",
+        "asOf": "2026-11-27",
+        "publisher": "TrendForce 新闻稿",
+        "url": "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+        "tier": "research",
+        "note": "基准情境下的转跌时点；悲观情境为 2027 年第四季。预测，不是已发生的数据。"
+      },
+      {
+        "claim": "部分中国云厂商自 2026 年第四季度初起削减服务器 DRAM 需求，释放的供给大致由北美云厂商承接",
+        "figure": "定性描述",
+        "asOf": "2026-11-27",
+        "publisher": "TrendForce 新闻稿",
+        "url": "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+        "tier": "research",
+        "note": "11 月 25 日新闻稿将削减范围限定为长期协议之外的 2027 年需求。"
+      },
+      {
+        "claim": "NAND 晶圆合约价 11 月各产品线全线下跌",
+        "figure": "定性描述",
+        "asOf": "2026-11-30",
+        "publisher": "TrendForce 研究报告摘要",
+        "url": "https://www.trendforce.com/research/download/RP261130ZI",
+        "tier": "research",
+        "note": "另有二手报道称 128Gb MLC 合约价由 30.60 美元降至 28.20 美元（−8.0%），为 23 个月来首次环比下跌，原始页面未能打开。韩国央行 NAND 出口价格指数 11 月仍环比上涨 6.5%，两者口径不同。"
+      },
+      {
+        "claim": "主流 DDR4 1Gx8 现货均价三周内下跌 7.1%",
+        "figure": "−7.1%",
+        "asOf": "2026-12-15",
+        "publisher": "TrendForce 现货周报（12 月 2 日与 12 月 16 日两期）",
+        "url": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/",
+        "tier": "research",
+        "note": "由 $43.21 降至 $40.14。 DRAM 交易比重较小。"
+      },
+      {
+        "claim": "阿里巴巴、字节跳动与腾讯寻求削减对 Samsung 及 SK hynix 的多年期存储采购承诺，部分要求降价",
+        "figure": "未披露金额",
+        "asOf": "2026-12-17",
+        "publisher": "The Information（经 Finimize 转述）",
+        "url": "https://finimize.com/content/chinas-tech-giants-want-new-terms-on-memory-chips",
+        "tier": "media",
+        "note": "原始报道为付费内容，未能核对原文；二手转述称信源为匿名人士，对应关系据二手报道摘要为阿里巴巴与腾讯对 SK hynix、字节跳动对 Samsung。“寻求”不等于已达成。"
+      },
+      {
+        "claim": "SK hynix 已与 14 家主要客户签订长期协议，覆盖 2027 与 2028 年总产能的 50% 以上，价格在约定区间内随市场调整",
+        "figure": ">50%",
+        "asOf": "2026-10-28",
+        "publisher": "SK hynix 2026 年第三季度业绩公告",
+        "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+        "tier": "filing",
+        "note": "公告未披露 DRAM 平均售价与比特出货量的环比数值。"
+      },
+      {
+        "claim": "TSMC 重申 2026 年资本预算 600–640 亿美元，第三季度支出 138 亿美元",
+        "figure": "$60–64B",
+        "asOf": "2026-10-15",
+        "publisher": "TSMC 第三季度法说会文字稿（SingjuPost）",
+        "url": "https://singjupost.com/transcript-taiwan-semiconductor-manufacturing-tsm-q3-2026-earnings-call/",
+        "tier": "media",
+        "note": "公司原始文件未能直接打开。管理层未给出 2027 年数字，仅称 2026–2028 年将显著高于过去三年。"
+      }
+    ],
+    "tests": [
+      {
+        "question": "SOXX 回撤 30% 以上而经营数据尚未走弱，是否意味着上游基本面稳固？",
+        "method": "以费城半导体指数（SOXX 于 2001 年上市，此前无数据）相对 252 个交易日收盘高点首次下跌 30% 的日期为起点，创出新的 252 日高点后方重新计数。比较起点与其后 6、12 个月的韩国央行 DRAM 出口价格指数、TSMC 营收三个月滚动同比及 WSTS 全球半导体销售额三个月滚动同比。",
+        "sample": "1995-11 至 2025-04，已完成 10 次；当前（2026-11-05 触发）为第 11 次，未计入。TSMC 数据自 1999 年起，可用 8 次。",
+        "result": "触发后 12 个月，DRAM 价格指数在 10 次中有 9 次低于起点，中位数为 −46%；6 个月后仅有 5 次低于起点，方向不明确。TSMC 营收增速在 8 次中有 7 次低于起点，6 次降至 20% 以下。WSTS 销售额增速在 10 次中有 8 次低于起点。起点处 TSMC 增速高于 25% 的有 7 次，其中 6 次在 12 个月后低于 20%，唯一例外为 2025 年 4 月。结论：回撤时营收仍高速增长是常态，不能作为周期延续的证据。",
+        "verdict": "rejects",
+        "limits": "样本很小。DRAM 价格长期下行，1995 年以来任意 12 个月下跌的无条件概率为 62%（n=371，窗口重叠），TSMC 增速高于 25% 后 12 个月降至 20% 以下的无条件比例为 76%（n=120，窗口重叠），因此回撤的增量信息有限。此前 10 次触发时，DRAM 价格三个月涨幅最高仅 4.4%，当前为 11.6%，没有可直接对照的先例。",
+        "sources": [
+          {
+            "name": "费城半导体指数日线",
+            "url": "https://finance.yahoo.com/quote/%5ESOX/history"
+          },
+          {
+            "name": "韩国央行 ECOS 402Y016",
+            "url": "https://ecos.bok.or.kr/"
+          },
+          {
+            "name": "TSMC 月度营收 1999–2026",
+            "url": "https://investor.tsmc.com/english/monthly-revenue/2026"
+          },
+          {
+            "name": "WSTS 历史销售额",
+            "url": "https://www.wsts.org/67/Historical-Billings-Report"
+          }
+        ]
+      },
+      {
+        "question": "半导体下行周期是否按“合约价格走弱、订单削减、收入下滑”的次序展开？",
+        "method": "对上述各次回撤，检查股价见顶当月 DRAM 价格指数的三个月变动方向，以及首次转负的月份。",
+        "sample": "11 次股价高点（1995-09 至 2026-06）",
+        "result": "7 次高点出现时 DRAM 价格已在下跌（1997、2000、2006、2007、2011、2020、2021 年），4 次仍持平或上涨（1995、2004、2024、2026 年）。后一类中已完成的 3 次，DRAM 三个月变动分别在股价见顶后 1、5、3 个月转负。2018 年回撤为 26%，未达 30% 标准：股价 3 月见顶，合约价 10 月起下跌，间隔约 7 个月。次序因周期而异，不存在单一典型次序。",
+        "verdict": "mixed",
+        "limits": "订单环节没有连续公开数据，未找到可用的公开序列，该环节未能检验。样本很小。",
+        "sources": [
+          {
+            "name": "韩国央行 ECOS 402Y016",
+            "url": "https://ecos.bok.or.kr/"
+          },
+          {
+            "name": "费城半导体指数日线",
+            "url": "https://finance.yahoo.com/quote/%5ESOX/history"
+          },
+          {
+            "name": "TrendForce 2018-11-05",
+            "url": "https://www.trendforce.com/presscenter/news/20181105-10065.html"
+          }
+        ]
+      },
+      {
+        "question": "DRAM 合约价格是否领先于收入与股价？",
+        "method": "计算 DRAM 价格三个月变动与收入增速、股价三个月变动的交叉相关，滞后步长 3 个月。",
+        "sample": "2005-01 至 2026-11，月度 n=250–263，窗口重叠；股价部分另以季末不重叠样本复核（n=84–87）；Micron 部分为 68 个财季。",
+        "result": "对 WSTS 销售额同比，领先 3 个月时相关系数最高（0.57）；对 TSMC 营收同比，领先 3 个月时最高（0.47）；对 Micron 收入环比，同期最高（0.73），领先一季为 0.53，滞后一季为 0.69，不支持领先。股价与 DRAM 价格同期相关 0.36，股价领先一季为 0.27，DRAM 领先股价一季为 0.16。结论：合约价领先行业与代工收入约一个季度，与存储厂商自身收入同步，不领先股价。",
+        "verdict": "mixed",
+        "limits": "同比增速含基期效应，重叠窗口抬高相关系数的表观显著性，未作显著性检验。月度价格早于季报公布，具有披露时间上的优势。",
+        "sources": [
+          {
+            "name": "韩国央行 ECOS 402Y016",
+            "url": "https://ecos.bok.or.kr/"
+          },
+          {
+            "name": "WSTS 历史销售额",
+            "url": "https://www.wsts.org/67/Historical-Billings-Report"
+          },
+          {
+            "name": "Micron 收入（SEC XBRL）",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000723125/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json"
+          }
+        ]
+      },
+      {
+        "question": "Micron 股价是否通常领先于半导体板块转向？",
+        "method": "比较 Micron 与费城半导体指数在各次回撤前的最高收盘日期。",
+        "sample": "12 次高点（1995–2026，含 2018 年）",
+        "result": "Micron 早于指数见顶 3 次，同日 3 次，晚于指数 6 次；当前为晚 3 天。",
+        "verdict": "rejects",
+        "limits": "以指数高点前 9 个月至后 6 个月内的最高收盘日期衡量，未检验低点；样本很小。",
+        "sources": [
+          {
+            "name": "费城半导体指数日线",
+            "url": "https://finance.yahoo.com/quote/%5ESOX/history"
+          },
+          {
+            "name": "MU 日线",
+            "url": "https://finance.yahoo.com/quote/MU/history"
+          }
+        ]
+      },
+      {
+        "question": "重新站上十个月均线能否确认回调为阶段性调整？",
+        "method": "取各次 30% 回撤触发后首个月末收于十个月均线之上的月份，计算其后 12 个月回报。",
+        "sample": "10 次（1995–2025）",
+        "result": "10 次中 7 次为正，3 次为负（2000 年 −43.4%、2006 年 −13.5%、2008 年 −34.7%）。该信号有参考价值，但不能“确认”。",
+        "verdict": "mixed",
+        "limits": "样本很小；月末收盘口径；其中 2000 年 4 月触发当月即位于均线之上。",
+        "sources": [
+          {
+            "name": "费城半导体指数日线",
+            "url": "https://finance.yahoo.com/quote/%5ESOX/history"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv-software-turn",
+    "title": "软件股近六个月跑赢半导体，内部分化与收费模式相关但因果未证实",
+    "horizon": "6–12 个月",
+    "statement": "SOXX 相对 IGV 的比价自 6 月 22 日高点回落 43.6%。截至 12 月 21 日，IGV 高于十个月均线 7.3%，SOXX 低于十个月均线 9.7%。但按 12 个月衡量，SOXX 上涨 47.4%，IGV 下跌 1.0%，比价仍位于十年样本的第 93 百分位，板块领先地位是否转移尚不能确认。历史上比价回落 35% 以上仅有两次先例，其后 12 个月 IGV 均落后于 SOXX。\n\n软件板块内部分化显著。以 10-K 披露的收费方式划分，按用量或交易额收费的 Snowflake、Datadog 与 Shopify 最近一季收入同比增长 32%–43%，过去 12 个月均跑赢 IGV；以席位或订阅为主的 Salesforce、ServiceNow 与 Workday 收入增长 11%–21%，均跑输 IGV。Palantir 为订阅制，收入增长 95.9%，不符合该划分。\n\n席位制公司的压力目前体现于估值，尚未体现于收入：Salesforce 剔除 Informatica 后收入增长约 8.8%，与上年同期的 8.6% 基本持平，且已对智能体产品引入按用量收费。本观点判断收费模式的差异将继续影响相对表现，置信度较低，需以后续季度的收入增速与留存率验证。",
+    "wrong": "以最新收盘价计，IGV 低于十个月均线；或 Salesforce 12 个月回报跑赢 IGV 5 个百分点以上；或按用量与交易额收费公司的平均收入增速不再高于席位制公司。第一项否定软件板块趋势，后两项否定按收费模式划分受益方的判断。",
+    "gauges": [
+      {
+        "id": "igv-avg",
+        "label": "IGV vs 10-month average",
+        "series": "IGV",
+        "measure": "vsAvg10",
+        "confirms": 7.8,
+        "breaks": 0,
+        "why": "软件板块自身的中期趋势是轮动成立的前提。",
+        "basis": "2017 年 9 月至 2026 年 12 月共 112 个月，支持阈值取自身中位数 7.8%，与 Shopify 指标的取法一致；失效阈值 0 约为第 20 百分位，表示价格跌破均线。当前读数 7.3%。历史分布以月末收盘计，当月以最新收盘价计。",
+        "decisive": true
+      },
+      {
+        "id": "usage-gap",
+        "label": "Usage-based less seat-based revenue growth",
+        "metric": "chain.usagegap",
+        "measure": "value",
+        "confirms": 15,
+        "breaks": 0,
+        "unit": "pp",
+        "why": "以经营数据检验收费模式的判断：Snowflake、Datadog、Shopify 对 Salesforce、ServiceNow、Workday。",
+        "basis": "0 表示增速优势消失。15 个百分点接近 2025 年以来七个季度的中位数（15.4），区间为 12.8–21.6。样本为事后选取的六家公司，Salesforce 含并购贡献。",
+        "maxAge": 185,
+        "decisive": true
+      },
+      {
+        "id": "igv-ndx",
+        "label": "IGV vs Nasdaq 100, 12M",
+        "series": "IGV",
+        "measure": "rel12",
+        "confirms": 0,
+        "breaks": -20,
+        "why": "以 12 个月为尺度，软件板块尚未跑赢大盘科技股。",
+        "basis": "2017-12 至 2026-12 共 109 个月（独立样本约 9 个），0 位于第 59.6 百分位，−20 位于第 9.2 百分位，当前 −11.9 位于第 19.3 百分位。0 为跑平基准，−20 约为最低一成。"
+      },
+      {
+        "id": "igv-soxx",
+        "label": "IGV vs SOXX, 3M",
+        "series": "IGV",
+        "measure": "rel3",
+        "vs": "SOXX",
+        "confirms": 5,
+        "breaks": -10,
+        "why": "描述近三个月的相对强弱；历史上不具延续性。",
+        "basis": "2017-03 至 2026-12 共 118 个月（独立样本约 39 个），5 位于第 75.4 百分位，−10 位于第 22.9 百分位，当前 20.3 位于第 98.3 百分位。阈值对应上下四分位。历史上该读数不具延续性，仅描述现状。"
+      },
+      {
+        "id": "snow-rel",
+        "label": "Snowflake vs IGV, 12M",
+        "series": "SNOW",
+        "measure": "rel12",
+        "vs": "IGV",
+        "confirms": 5,
+        "breaks": -15,
+        "why": "代表按用量收费的模式。",
+        "basis": "2021-09 至 2026-12 共 64 个月（独立样本约 5 个），5 位于第 65.6 百分位，−15 位于第 43.8 百分位，中位数 −10.3，当前 +36.4 位于第 84.4 百分位。"
+      },
+      {
+        "id": "shop-rel",
+        "label": "Shopify vs IGV, 12M",
+        "series": "SHOP",
+        "measure": "rel12",
+        "vs": "IGV",
+        "confirms": 28,
+        "breaks": 0,
+        "why": "代表以交易额收费为主的模式，商家解决方案占收入 76%。",
+        "basis": "2017 年 12 月至 2026 年 12 月共 109 个月（独立样本约 9 个）。该股长期跑赢 IGV，支持阈值取自身中位数 28，失效阈值 0 约为第 20 百分位。"
+      },
+      {
+        "id": "crm-rel",
+        "label": "Salesforce vs IGV, 12M",
+        "series": "CRM",
+        "measure": "rel12",
+        "vs": "IGV",
+        "confirms": -15,
+        "breaks": 5,
+        "why": "代表以席位订阅为主、正向用量收费过渡的模式。",
+        "basis": "2017-12 至 2026-12 共 109 个月（独立样本约 9 个），−15 位于第 22.9 百分位，5 位于第 73.4 百分位，当前 −39.8 位于第 1.8 百分位。该读数波动较大：9 月末为 +5.1，越过失效阈值，11 月末为 −10.2；12 月的降幅部分来自基期由 2025 年 11 月移至较高的 12 月。",
+        "decisive": true
+      }
+    ],
+    "breakAt": 3,
+    "entities": [
+      "pltr",
+      "shop",
+      "crm",
+      "databricks",
+      "stripe"
+    ],
+    "metrics": [
+      "chain.usagegap"
+    ],
+    "changes": [],
+    "calendar": [
+      "c-pltr-q4",
+      "c-shop-q4",
+      "c-crm-q4"
+    ],
+    "updatedAt": "2026-12-22",
+    "notes": [],
+    "evidence": [
+      {
+        "claim": "SOXX 相对 IGV 的比价自 6 月 22 日高点回落 43.6%",
+        "figure": "−43.6%",
+        "asOf": "2026-12-21",
+        "publisher": "moomoo 行情（前复权收盘），自行计算",
+        "url": "https://finance.yahoo.com/quote/SOXX/history",
+        "tier": "market",
+        "note": "比价由 2.499 降至 1.410。其中 SOXX 下跌 32.4%，IGV 上涨 19.8%。当前比价仍位于 2016-12 以来月度样本的第 93.4 百分位（n=121）。"
+      },
+      {
+        "claim": "IGV 高于十个月均线 7.3%，SOXX 低于十个月均线 9.7%",
+        "figure": "+7.3% / −9.7%",
+        "asOf": "2026-12-21",
+        "publisher": "moomoo 行情，自行计算",
+        "url": "https://finance.yahoo.com/quote/IGV/history",
+        "tier": "market",
+        "note": "均线含当月最新收盘价。"
+      },
+      {
+        "claim": "过去 12 个月 SOXX 仍大幅跑赢 IGV",
+        "figure": "+47.4%；−1.0%",
+        "asOf": "2026-12-21",
+        "publisher": "moomoo 行情，自行计算",
+        "url": "https://finance.yahoo.com/quote/IGV/history",
+        "tier": "market",
+        "note": "依次为 SOXX 与 IGV；QQQ 为 +10.9%。反向证据：按 12 个月衡量，领先地位仍属半导体。"
+      },
+      {
+        "claim": "Palantir 与 Shopify 距 52 周收盘高点 1.0% 与 3.1%，Salesforce 为 41.6%",
+        "figure": "−41.6%",
+        "asOf": "2026-12-21",
+        "publisher": "moomoo 行情，自行计算",
+        "url": "https://finance.yahoo.com/quote/CRM/history",
+        "tier": "market",
+        "note": "所示为 Salesforce；Palantir 与 Shopify 为 −1.0% 与 −3.1%。按盘中高点为 −2.8%、−4.0% 与 −42.3%。高点日期分别为 2026-10-09、2026-10-12 与 2025-12-29。"
+      },
+      {
+        "claim": "Palantir 收入来自订阅与专业服务，按合同期直线确认，不是按用量收费",
+        "figure": "订阅制",
+        "asOf": "FY2025",
+        "publisher": "Palantir 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+        "tier": "filing",
+        "note": "见管理层讨论中的收入构成说明；风险因素中同时提及 subscription-based 与 usage-based 定价策略，但未披露用量收费占比。"
+      },
+      {
+        "claim": "Shopify 商家解决方案收入占 76%，主要为支付处理费与货币兑换费；订阅解决方案占 24%",
+        "figure": "76% / 24%",
+        "asOf": "FY2025",
+        "publisher": "Shopify 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+        "tier": "filing",
+        "note": "2026 年前九个月订阅占比为 23%。"
+      },
+      {
+        "claim": "Salesforce 以订阅为主，Agentforce 与 Data 360 已采用按用量收费",
+        "figure": "定性描述",
+        "asOf": "FY2026",
+        "publisher": "Salesforce 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "tier": "filing",
+        "note": "10-K 同时将客户用户数减少列为流失率的影响因素。公司未披露用量收费收入。应归类为席位制向混合制过渡。"
+      },
+      {
+        "claim": "Snowflake 采用按用量收费模式，净收入留存率 129%",
+        "figure": "129%",
+        "asOf": "2026-10-31",
+        "publisher": "Snowflake 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm",
+        "tier": "filing",
+        "note": "上年同期为 125%。"
+      },
+      {
+        "claim": "Datadog 按用量计费或按承诺用量计费，过去 12 个月净留存率为 略高于 120%",
+        "figure": "略高于 120%",
+        "asOf": "2026-09-30",
+        "publisher": "Datadog 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm",
+        "tier": "filing",
+        "note": "上年同期约 120%。公司披露最大客户第三季度用量下降。"
+      },
+      {
+        "claim": "Workday 订阅收入取决于客户数、客户员工数与订阅应用；总收入留存率约 97%",
+        "figure": "约 97%",
+        "asOf": "2026-01-31",
+        "publisher": "Workday 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/wday-20260131.htm",
+        "tier": "filing"
+      },
+      {
+        "claim": "ServiceNow 以订阅为主，部分 AI 与数据产品对超额用量收费",
+        "figure": "定性描述",
+        "asOf": "FY2025",
+        "publisher": "ServiceNow 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+        "tier": "filing",
+        "note": "属混合制，不宜作为纯席位制样本。"
+      },
+      {
+        "claim": "Salesforce 第三财季收入同比增长 13.4%，其中 Informatica 贡献约 4.7 亿美元；剔除后约为 8.8%，上年同期为 8.6%",
+        "figure": "+13.4%",
+        "asOf": "2026-10-31",
+        "publisher": "Salesforce 10-Q；剔除值为自行计算",
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+        "tier": "filing",
+        "note": "剔除并购约 +8.8%。未见席位制收入减速。剔除 Slack 自助、Informatica 与当年并购后的流失率约 8%，与上年持平。"
+      },
+      {
+        "claim": "最近一季收入同比：Palantir +95.9%、Snowflake +43.1%、Datadog +35.2%、Shopify +31.6%、ServiceNow +20.5%、Salesforce +13.4%、Workday +11.2%",
+        "figure": "11%–96%",
+        "asOf": "2026-10-31",
+        "publisher": "各公司 10-Q，SEC XBRL，自行计算",
+        "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001640147/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+        "tier": "filing",
+        "note": "名义汇率，未剔除并购。"
+      },
+      {
+        "claim": "剩余履约义务同比：Palantir +88%、ServiceNow +22%、Snowflake +21%、Salesforce +10%",
+        "figure": "+10% 至 +88%",
+        "asOf": "2026-10-31",
+        "publisher": "各公司 10-Q，SEC XBRL，自行计算",
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+        "tier": "filing",
+        "note": "Salesforce 含 Informatica。Shopify 未披露该项。"
+      }
+    ],
+    "tests": [
+      {
+        "question": "SOXX/IGV 比价见顶大幅回落后，软件是否持续跑赢半导体？",
+        "method": "以比价相对 252 个交易日高点首次回落达到阈值为起点，创新高后重新计数，计算其后 6、12 个月 IGV 减 SOXX 的回报差（复权）。",
+        "sample": "2001-07 至 2026-12；25% 阈值已完成 4 次，35% 阈值 2 次；当前一次未计入。",
+        "result": "25% 阈值：6 个月后 IGV 4 次均领先（+0.3 至 +16.1 个百分点），12 个月后 2 次领先、2 次落后（−20.0 至 +9.5）。35% 阈值：2002 年与 2024 年两次，12 个月后 IGV 分别落后 33.1 与 42.3 个百分点。当前回落已超过 35%。历史不支持“领先地位转移”具有持续性。",
+        "verdict": "rejects",
+        "limits": "样本极小（n=2 至 4），仅可说明缺乏支持，不能推断必然反转。",
+        "sources": [
+          {
+            "name": "SOXX 日线",
+            "url": "https://finance.yahoo.com/quote/SOXX/history"
+          },
+          {
+            "name": "IGV 日线",
+            "url": "https://finance.yahoo.com/quote/IGV/history"
+          }
+        ]
+      },
+      {
+        "question": "三个月相对强弱是否延续？",
+        "method": "取月末 IGV 三个月回报领先 SOXX 10 个百分点以上的月份，间隔至少等于持有期以避免重叠。",
+        "sample": "2001–2026；持有 6 个月 n=12，持有 12 个月 n=9",
+        "result": "其后 6 个月 7 次领先、中位数 +3.8 个百分点；12 个月 4 次领先、中位数 −1.6 个百分点。无条件胜率约 47%。",
+        "verdict": "mixed",
+        "limits": "样本小，差异不足以与随机区分。",
+        "sources": [
+          {
+            "name": "SOXX 日线",
+            "url": "https://finance.yahoo.com/quote/SOXX/history"
+          },
+          {
+            "name": "IGV 日线",
+            "url": "https://finance.yahoo.com/quote/IGV/history"
+          }
+        ]
+      },
+      {
+        "question": "按用量或交易额收费的公司，其收入增速与股价是否优于席位制公司？",
+        "method": "依据各公司 10-K 的收费说明分组：用量或交易额（Snowflake、Datadog、Shopify），席位或订阅为主（Salesforce、ServiceNow、Workday）；Palantir 为订阅制，单列。比较最近一季收入同比与上年同期，以及 12 个月相对 IGV 的回报。",
+        "sample": "6 家公司，单一时点",
+        "result": "收入增速：前一组 31.6%–43.1%，后一组 11.2%–20.5%；相对 IGV：前一组 +8.9 至 +51.1 个百分点，后一组 −22.0 至 −47.7 个百分点，方向一致。但表现最好的 Palantir（+95.9%）属订阅制；席位制公司收入未出现普遍减速，Salesforce 剔除并购后 8.8% 对上年 8.6%，ServiceNow 20.5% 对 21.8%，Workday 11.2% 对 12.6%。",
+        "verdict": "mixed",
+        "limits": "样本为事后选取，仅 6 家；收费模式与公司规模、增长阶段、AI 基础设施属性高度相关，无法分离；增速未剔除并购。",
+        "sources": [
+          {
+            "name": "Snowflake 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+          },
+          {
+            "name": "Datadog 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm"
+          },
+          {
+            "name": "Shopify 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm"
+          },
+          {
+            "name": "Salesforce 10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm"
+          },
+          {
+            "name": "ServiceNow 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm"
+          },
+          {
+            "name": "Workday 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000014/wday-20260131.htm"
+          },
+          {
+            "name": "Palantir 10-K",
+            "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm"
+          }
+        ]
+      },
+      {
+        "question": "基础设施投入阶段之后，价值是否向应用层转移？",
+        "method": "查找可量化该判断的利润或收入口径。",
+        "sample": "无可用的完整样本",
+        "result": "比价回落 43.6% 为价格事实，不构成价值转移的证据。当前资本开支仍在扩张，四家云厂商 2026 年指引合计约 7300 亿美元，投入阶段尚未结束，该判断的前提未成立，无法检验。",
+        "verdict": "rejects",
+        "limits": "仅说明现有数据不支持，不否定其长期可能性。",
+        "sources": [
+          {
+            "name": "Microsoft FY27 Q1 电话会",
+            "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+          },
+          {
+            "name": "Amazon Q3 2026",
+            "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv-nvda-banker",
+    "title": "Nvidia 承担的供应与信用敞口上升",
+    "horizon": "6–18 个月",
+    "statement": "截至 2026 年 10 月 25 日，Nvidia 供应与产能承诺为 $390B，约相当于 3.3 年的年化营业成本；为客户及合作方提供的担保最大总敞口为 $118.0B，其中 $105.0B 对应 OpenAI 相关园区，按建成进度生效，首期预计在 2029 财年。公司披露对部分投资级客户提供 90 天至一年的账期，应收账款周转天数由 1 月的 51 天升至 64 天。据《金融时报》报道，相关客户包括 Amazon 与 Meta，公司未确认。\n\n上述变化表明回款周期延长，公司承担的营运资金与或有信用敞口上升。现有证据不支持投资级客户付款能力不足的判断；公司提及的资产负债表约束针对新型云厂商与模型厂商。担保迄今未发生代偿，现有披露不足以认定收入的信用质量已经下降。主要风险在于，若需求放缓，供应承诺与信用敞口可能同时转化为损失。",
+    "wrong": "应收账款周转天数回落至 51 天以下，供应承诺降至 1.0 年年化营业成本以下，且收入保持增长；或担保最大总敞口降至 $60B 以下。若上述条件成立，表明相关安排为阶段性措施。",
+    "gauges": [
+      {
+        "id": "nvda-supply-cover",
+        "label": "Nvidia supply commitments, years of cost of revenue",
+        "metric": "nvda.supply-cover",
+        "measure": "value",
+        "confirms": 1.5,
+        "breaks": 1,
+        "unit": "yrs",
+        "why": "按业务规模衡量供应承诺，替代绝对金额。",
+        "basis": "供应承诺 ÷（当季营业成本 × 4），n=23，中位数 0.76 年。失效阈值 1.0 年略高于 FY21 Q4 至 FY26 Q3 的最高值 0.93 年；支持阈值 1.5 年为设定值。",
+        "maxAge": 150
+      },
+      {
+        "id": "guarantee",
+        "label": "Nvidia guarantee exposure",
+        "metric": "nvda.guarantee",
+        "measure": "value",
+        "confirms": 100,
+        "breaks": 60,
+        "unit": "$B",
+        "why": "衡量公司代客户承担的信用风险敞口。",
+        "basis": "公司自身仅五个读数，不能计算分位数。参照前一周期：Lucent 2000 财年客户贷款与担保承诺占收入 24%，Nortel 2000 年客户融资承诺占 18.5%；按 Nvidia 过去四个季度收入折算约 $87B 与 $67B，两条阈值位于其外侧。读数为最大总敞口，其中 $105.0B 尚未生效；若剔除，敞口为 $13.0B，低于失效阈值，结论对该口径敏感。",
+        "maxAge": 150,
+        "decisive": true
+      },
+      {
+        "id": "nvda-dso",
+        "label": "Nvidia days sales outstanding",
+        "metric": "nvda.dso",
+        "measure": "value",
+        "confirms": 60,
+        "breaks": 51,
+        "unit": "days",
+        "why": "衡量回款周期与公司承担的客户营运资金。",
+        "basis": "公司报告值，FY21 Q4 至 FY27 Q3，n=24，中位数 51 天。60 天位于第 88 百分位，51 天位于第 54 百分位，亦为 2026 年 1 月的水平。当前 64 天。",
+        "maxAge": 150
+      }
+    ],
+    "breakAt": 2,
+    "entities": [
+      "nvda",
+      "avgo",
+      "amd",
+      "orcl",
+      "amzn",
+      "meta"
+    ],
+    "metrics": [
+      "nvda.supply",
+      "nvda.supply-cover",
+      "nvda.guarantee",
+      "nvda.dso",
+      "nvda.guide"
+    ],
+    "changes": [
+      "ch-g-1007208583",
+      "ch-g-1007204792",
+      "ch-g-1006723075",
+      "ch-g-1006712370",
+      "ch-g-1006698278",
+      "ch-g-1004812763-2",
+      "ch-g-1004812763"
+    ],
+    "calendar": [
+      "c-g-1007208583",
+      "c-g-1004809381",
+      "c-g-1004812054",
+      "c-g-1005865531",
+      "c-g-1006572001",
+      "c-g-1004882935",
+      "c-g-1007933816",
+      "c-avgo-fq1-0305"
+    ],
+    "updatedAt": "2026-12-22",
+    "notes": [
+      {
+        "date": "2026-12-11",
+        "text": "黄仁勋在国会表示，对部分区域云厂商将保留芯片所有权并改为租赁，大型云厂商（约占第三季度收入 52%）暂不受影响；10-Q 已于 12 月 9 日提交且未重述，财务报告内部控制重大缺陷仍未整改。"
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "供应与产能承诺",
+        "figure": "$390B",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "上季为 $279B。到期：2027 财年余下 69、2028 财年 203、2029 财年 92、其后 26（$B）。部分在下达确定订单前可取消或调整。"
+      },
+      {
+        "claim": "客户与合作方担保的最大总敞口",
+        "figure": "$118.0B",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "SB Energy $105.0B（尚未生效，首期预计在 2029 财年）、电力与系统 $9.5B、新型云厂商租赁 $3.5B。迄今未发生代偿。"
+      },
+      {
+        "claim": "Amazon 364 天、Meta 90 天账期",
+        "figure": "364 天；90 天",
+        "asOf": "2026-12-15",
+        "publisher": "Financial Times（经 Silicon UK 转述）",
+        "url": "https://www.silicon.co.uk/cloud/ai/nvidia-amazon-payment-632702",
+        "tier": "media",
+        "note": "知情人士消息，公司未确认；未读到 FT 原文。Nvidia 10-Q 披露对投资级客户提供 90 天至一年的账期，未点名；Amazon 10-Q 披露获得最长一年的付款期限。"
+      },
+      {
+        "claim": "Nvidia 10-Q 的账期披露",
+        "figure": "90 天至一年",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "适用于投资级客户。7 月季度的 10-Q 已有相同披露。"
+      },
+      {
+        "claim": "Amazon 的延长付款安排",
+        "figure": "最长一年",
+        "asOf": "2026-09-30",
+        "publisher": "Amazon 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+        "tier": "filing",
+        "note": "适用于技术基础设施采购。"
+      },
+      {
+        "claim": "媒体报道 Nvidia 向 Oracle 提供 $15.7B 设备融资",
+        "figure": "未获证实",
+        "asOf": "2026-12-15",
+        "publisher": "Semafor（经 Reuters、The Star 转述）",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/12/16/nvidia-provided-oracle039s-157-billion-equipment-financing-semafor-reports",
+        "tier": "media",
+        "note": "Reuters 未能独立核实。Nvidia 10-Q 无此项融资；Broadcom 10-K 披露了条款一致的客户贷款。"
+      },
+      {
+        "claim": "Oracle 的供应商信贷额度",
+        "figure": "$15.7B",
+        "asOf": "2026-11-30",
+        "publisher": "Oracle 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+        "tier": "filing",
+        "note": "利率 5.50%，期末未提取。未点名供应商。"
+      },
+      {
+        "claim": "Broadcom 向一家客户提供的贷款",
+        "figure": "$15.7B",
+        "asOf": "2026-11-01",
+        "publisher": "Broadcom 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+        "tier": "filing",
+        "note": "2026-10-30 至 2029-03-29 分批提款，每批 5 年。未点名客户；与 Oracle 披露的条款吻合。"
+      },
+      {
+        "claim": "公司报告的应收账款周转天数",
+        "figure": "64 天",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia CFO commentary",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+        "tier": "filing",
+        "note": "上季为 60 天，1 月为 51 天。公司归因于 Rubin 出货时点及对部分投资级客户延长账期。"
+      },
+      {
+        "claim": "应收账款",
+        "figure": "$81.0B",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "2026 年 1 月 25 日为 $38.5B。"
+      },
+      {
+        "claim": "收入",
+        "figure": "$115.8B",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia CFO commentary",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+        "tier": "filing",
+        "note": "同比增长 103%。GAAP。"
+      },
+      {
+        "claim": "直接客户集中度",
+        "figure": "36%",
+        "asOf": "2026-10-25",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "三家客户超过 10%；上年同期四家合计 61%。构成反向证据。直接客户含服务器厂商，不等同于最终用户。Hyperscale 占收入 51.9%。"
+      },
+      {
+        "claim": "客户支付能力",
+        "figure": "$168.3B",
+        "asOf": "2026-09-30",
+        "publisher": "Amazon 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+        "tier": "filing",
+        "note": "过去 12 个月经营现金流；现金及有价证券为 $114.2B。构成反向证据：对投资级客户延长账期不等于客户无力付款。"
+      },
+      {
+        "claim": "新型云厂商与模型厂商的信用约束",
+        "figure": "资产负债表约束",
+        "asOf": "2026-11-17",
+        "publisher": "Nvidia CFO commentary",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+        "tier": "filing",
+        "note": "公司称其中许多客户的增长快于资产负债表与长期信用状况所能支持的程度。依据公司英文原文翻译，仅适用于该类客户。"
+      },
+      {
+        "claim": "10-Q 与内部控制",
+        "figure": "未重述",
+        "asOf": "2026-12-09",
+        "publisher": "Nvidia 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "tier": "filing",
+        "note": "10-Q 于 2026 年 12 月 9 日提交，重大缺陷尚未整改。"
+      }
+    ],
+    "tests": [
+      {
+        "question": "延长账期是否表明客户付款能力不足？",
+        "method": "按客户类别核对公司披露与主要客户的流动性。",
+        "sample": "Nvidia、Amazon、Oracle 最近一期 10-Q",
+        "result": "对投资级客户不成立：Nvidia 将长账期限定于投资级客户，Amazon 过去 12 个月经营现金流为 $168.3B。不过其前九个月资本支出 $175.7B 高于同期经营现金流 $113.8B，延期付款具有融资作用。对新型云厂商与模型厂商，公司明确提及资产负债表约束。",
+        "verdict": "rejects",
+        "limits": "账期对应的客户与金额未披露；Amazon、Meta 的名称仅见于媒体。",
+        "sources": [
+          {
+            "name": "Nvidia 10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+          },
+          {
+            "name": "Nvidia CFO commentary",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+          },
+          {
+            "name": "Amazon 10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+          }
+        ]
+      },
+      {
+        "question": "周转天数上升是否预示收入放缓？",
+        "method": "以期末应收账款 ÷ 当季收入 × 91 计算，与下一季度收入环比比较。",
+        "sample": "2018-07 至 2026-10，34 个季度，33 对",
+        "result": "相关系数 −0.33，秩相关 −0.21。天数不低于 57 天的 7 个季度，下一季度收入平均 −2.8%；其余 26 个季度平均 +17.2%。最近一次（2026-07，59.6 天）之后收入增长 20%。",
+        "verdict": "mixed",
+        "limits": "高读数集中于 2018 年与 2022 年两次下行，独立事件仅约两次；相关性不构成因果。",
+        "sources": [
+          {
+            "name": "SEC XBRL 应收账款",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/AccountsReceivableNetCurrent.json"
+          },
+          {
+            "name": "SEC XBRL 收入",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/Revenues.json"
+          }
+        ]
+      },
+      {
+        "question": "周转天数上升是否等同于收入信用质量下降？",
+        "method": "估算超出 2026 年 1 月水平（约 51 天）的应收账款，并核对减值与代偿披露。",
+        "sample": "2026-10-25 单一时点",
+        "result": "超出部分约 $15.6B，占当季收入 13.5%，说明公司为客户承担了更多营运资金。10-Q 披露担保迄今未发生代偿。数据支持回款周期延长与信用敞口上升，不支持信用质量下降的结论。",
+        "verdict": "mixed",
+        "limits": "未取得按客户或信用等级划分的应收账款。",
+        "sources": [
+          {
+            "name": "Nvidia 10-Q",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+          },
+          {
+            "name": "Nvidia CFO commentary",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+          }
+        ]
+      },
+      {
+        "question": "供应承诺上升是否增加需求放缓时的损失？",
+        "method": "考察 2023 财年的承诺、收入与存货费用。",
+        "sample": "一次完整周期，n=1",
+        "result": "承诺于 2022-05-01 达到 $9.6B（0.84 年营业成本），其后两个季度收入环比分别下降 19% 与 12%；2023 财年存货相关费用 $2.17B，其中 $1.13B 与采购义务有关。目前比率为 3.34 年。",
+        "verdict": "supports",
+        "limits": "仅一次周期；承诺口径多次变化，且当前部分承诺可调整。",
+        "sources": [
+          {
+            "name": "Nvidia CFO commentary FQ1 FY23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000073/q1fy23cfocommentary.htm"
+          },
+          {
+            "name": "Nvidia CFO commentary FQ4 FY23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23cfocommentary.htm"
+          }
+        ]
+      },
+      {
+        "question": "供应商融资的历史后果如何？",
+        "method": "读取 Lucent 与 Nortel 年报。",
+        "sample": "1999–2002 年，n=2",
+        "result": "Lucent 2001 财年客户融资及坏账计提 $2.2B，超过上年末已提取的 $2.0B；Nortel 客户融资准备由 $433M 增至 $887M。Nvidia 担保敞口占过去四个季度收入 32.6%，但扣除尚未生效的 $105B 后为 3.6%。",
+        "verdict": "mixed",
+        "limits": "样本按结果选取；担保结构、客户信用与当年不同。",
+        "sources": [
+          {
+            "name": "Lucent 10-K405 FY2001",
+            "url": "https://www.sec.gov/Archives/edgar/data/1006240/000095011701501896/a31752.txt"
+          },
+          {
+            "name": "Nortel 10-K 2001",
+            "url": "https://www.sec.gov/Archives/edgar/data/72911/000113031902000168/t06646e10-k.htm"
+          }
+        ]
+      }
+    ]
+  }
+]

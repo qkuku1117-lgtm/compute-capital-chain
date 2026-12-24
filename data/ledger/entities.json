@@ -1,21 +1,352 @@
 [
-  {"id": "fed", "name": "Federal Reserve", "zh": "美联储", "layer": "capital", "order": 1, "rates": ["US5Y", "US10Y", "US30Y"], "role": "政策利率决定整条链的融资底价。"},
-  {"id": "ust", "name": "US Treasuries", "zh": "美债曲线", "layer": "capital", "order": 2, "rates": ["US5Y", "US10Y", "US30Y"], "role": "5/10/30 年期收益率，企业发债和估值折现的基准。"},
-  {"id": "credit", "name": "Credit markets", "zh": "信用市场", "layer": "capital", "order": 3, "ticker": "HYG", "role": "债券、CDS、私募信贷：算力建设里不靠经营现金流的那部分钱从这里来。"},
-  {"id": "anthropic", "name": "Anthropic", "zh": "Anthropic", "layer": "model", "order": 1, "ticker": "ANT", "listed": "2026-11-19", "role": "AI Lab。谷歌、亚马逊的被投方，也是博通、谷歌的大客户。2026 年 11 月在纳斯达克上市。"},
-  {"id": "openai", "name": "OpenAI", "zh": "OpenAI", "layer": "model", "order": 2, "proxies": ["MSFT", "ORCL"], "role": "AI Lab。未上市，算力承诺分布在甲骨文、微软、博通、AMD、CoreWeave。"},
-  {"id": "spacex", "name": "SpaceX", "zh": "SpaceX", "layer": "cloud", "order": 6, "ticker": "SPCX", "listed": "2026-06-12", "mcapBn": 1943, "role": "综合型公司：航天、星链，2026 年 2 月收购 xAI 后也做模型，并把算力对外出租。2026 年 6 月在纳斯达克上市。"},
-  {"id": "msft", "name": "Microsoft", "zh": "微软", "layer": "cloud", "order": 1, "ticker": "MSFT", "mcapBn": 3959, "role": "云巨头。OpenAI 股东兼最大云供应方之一。"},
-  {"id": "googl", "name": "Alphabet", "zh": "谷歌", "layer": "cloud", "order": 2, "ticker": "GOOGL", "mcapBn": 3533, "role": "云巨头。Anthropic 股东，同时向其出租 TPU 算力；TPU 由博通设计和供货。"},
-  {"id": "amzn", "name": "Amazon", "zh": "亚马逊", "layer": "cloud", "order": 3, "ticker": "AMZN", "mcapBn": 2929, "role": "云巨头。Anthropic 最大外部股东。"},
-  {"id": "meta", "name": "Meta", "zh": "Meta", "layer": "cloud", "order": 4, "ticker": "META", "mcapBn": 1640, "role": "云巨头。自用算力为主，capex 已超过经营现金流；芯片同时向英伟达、AMD、博通下单。"},
-  {"id": "orcl", "name": "Oracle", "zh": "甲骨文", "layer": "cloud", "order": 5, "ticker": "ORCL", "mcapBn": 357, "role": "云厂商。积压订单约一半来自 OpenAI，靠举债先行建设。"},
-  {"id": "crwv", "name": "CoreWeave", "zh": "CoreWeave", "layer": "neocloud", "order": 1, "ticker": "CRWV", "mcapBn": 26.9, "role": "Neocloud。以客户合同为抵押举债买 GPU，信用利差是这条链上最敏感的读数。英伟达同时是它的供应商、股东和兜底买家。"},
-  {"id": "nbis", "name": "Nebius", "zh": "Nebius", "layer": "neocloud", "order": 2, "ticker": "NBIS", "mcapBn": 36.4, "role": "Neocloud。主要合同来自 Meta 和微软；英伟达是它的供应商和股东。"},
-  {"id": "nvda", "name": "Nvidia", "zh": "英伟达", "layer": "hardware", "order": 1, "ticker": "NVDA", "mcapBn": 4070, "role": "GPU。供应商，同时是 OpenAI、Anthropic、SpaceX（原 xAI）、CoreWeave、Nebius 的出资方。"},
-  {"id": "avgo", "name": "Broadcom", "zh": "博通", "layer": "hardware", "order": 2, "ticker": "AVGO", "mcapBn": 1585, "role": "定制芯片。谷歌 TPU 和 Meta MTIA 的设计与供货方；也是 Anthropic 的供应商、担保人和小股东。"},
-  {"id": "amd", "name": "AMD", "zh": "AMD", "layer": "hardware", "order": 3, "ticker": "AMD", "mcapBn": 845, "role": "GPU / CPU。向 OpenAI 和 Meta 发行认股权证换取部署承诺。"},
-  {"id": "mu", "name": "Micron", "zh": "美光", "layer": "hardware", "order": 4, "ticker": "MU", "mcapBn": 819, "role": "存储（DRAM / HBM）。价格周期读数。"},
-  {"id": "tsm", "name": "TSMC", "zh": "台积电", "layer": "hardware", "order": 5, "ticker": "TSM", "mcapBn": 2056, "role": "代工。月度营收是全链条最高频的一手需求数据。"},
-  {"id": "chain", "name": "Whole chain", "zh": "全链条", "layer": "chain", "order": 1, "ticker": "SOXX", "role": "不属于单一主体、影响整条链的事件（政策、审批、电力）。"}
+  {
+    "id": "fed",
+    "name": "Fed",
+    "zh": "美联储",
+    "layer": "capital",
+    "order": 1,
+    "rates": [
+      "US5Y",
+      "US10Y",
+      "US30Y"
+    ],
+    "role": "美国央行，设定联邦基金利率。"
+  },
+  {
+    "id": "ust",
+    "name": "Treasuries",
+    "zh": "美债曲线",
+    "layer": "capital",
+    "order": 2,
+    "rates": [
+      "US5Y",
+      "US10Y",
+      "US30Y"
+    ],
+    "role": "美国国债，长期融资与估值折现的基准利率。"
+  },
+  {
+    "id": "credit",
+    "name": "Credit",
+    "zh": "信用市场",
+    "layer": "capital",
+    "order": 3,
+    "ticker": "HYG",
+    "role": "公开信用市场：投资级债、高收益债与 CDS。",
+    "group": "credit"
+  },
+  {
+    "id": "pcredit",
+    "name": "Private credit",
+    "zh": "私募信贷 SPV",
+    "layer": "capital",
+    "order": 4,
+    "proxies": [
+      "HYG"
+    ],
+    "role": "私募信贷与基建基金，向数据中心等实物资产提供贷款。",
+    "listing": "BX / OWL"
+  },
+  {
+    "id": "softbank",
+    "name": "SoftBank",
+    "zh": "软银",
+    "layer": "capital",
+    "order": 5,
+    "proxies": [
+      "ORCL"
+    ],
+    "role": "日本投资控股集团，控股 Arm，运营愿景基金。",
+    "listing": "9984.T"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "zh": "Anthropic",
+    "layer": "model",
+    "order": 1,
+    "ticker": "ANT",
+    "listed": "2026-11-19",
+    "role": "Claude 系列模型的开发商，收入来自 API 与订阅。",
+    "group": "frontier"
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "zh": "OpenAI",
+    "layer": "model",
+    "order": 2,
+    "proxies": [
+      "MSFT",
+      "ORCL"
+    ],
+    "role": "ChatGPT 与 GPT 系列模型的开发商，收入来自订阅与 API。",
+    "group": "frontier"
+  },
+  {
+    "id": "spacex",
+    "name": "SpaceX",
+    "zh": "SpaceX",
+    "layer": "cloud",
+    "order": 6,
+    "ticker": "SPCX",
+    "listed": "2026-06-12",
+    "mcapBn": 1943,
+    "role": "火箭发射、星链卫星互联网，以及 AI 业务：算力出租、Grok 模型（原 xAI）与 Cursor 编程工具。",
+    "group": "frontier"
+  },
+  {
+    "id": "msft",
+    "name": "Microsoft",
+    "zh": "微软",
+    "layer": "cloud",
+    "order": 1,
+    "ticker": "MSFT",
+    "mcapBn": 3959,
+    "role": "Azure 云、Microsoft 365 与 Windows。",
+    "group": "cloud"
+  },
+  {
+    "id": "googl",
+    "name": "Google",
+    "zh": "谷歌",
+    "layer": "cloud",
+    "order": 2,
+    "ticker": "GOOGL",
+    "mcapBn": 3533,
+    "role": "搜索与 YouTube 广告、Google Cloud 与 Gemini 模型。",
+    "group": "cloud"
+  },
+  {
+    "id": "amzn",
+    "name": "Amazon",
+    "zh": "亚马逊",
+    "layer": "cloud",
+    "order": 3,
+    "ticker": "AMZN",
+    "mcapBn": 2929,
+    "role": "电商零售与 AWS 云服务。",
+    "group": "cloud"
+  },
+  {
+    "id": "meta",
+    "name": "Meta",
+    "zh": "Meta",
+    "layer": "cloud",
+    "order": 4,
+    "ticker": "META",
+    "mcapBn": 1640,
+    "role": "Facebook、Instagram、WhatsApp 上的广告业务。",
+    "group": "cloud"
+  },
+  {
+    "id": "orcl",
+    "name": "Oracle",
+    "zh": "甲骨文",
+    "layer": "cloud",
+    "order": 5,
+    "ticker": "ORCL",
+    "mcapBn": 357,
+    "role": "数据库与企业软件，OCI 云基础设施。",
+    "group": "cloud"
+  },
+  {
+    "id": "crwv",
+    "name": "CoreWeave",
+    "zh": "CoreWeave",
+    "layer": "neocloud",
+    "order": 1,
+    "ticker": "CRWV",
+    "mcapBn": 26.9,
+    "role": "出租英伟达 GPU 集群的 AI 云。",
+    "group": "neocloud"
+  },
+  {
+    "id": "nbis",
+    "name": "Nebius",
+    "zh": "Nebius",
+    "layer": "neocloud",
+    "order": 2,
+    "ticker": "NBIS",
+    "mcapBn": 36.4,
+    "role": "出租 GPU 算力的 AI 云，总部阿姆斯特丹。",
+    "group": "neocloud"
+  },
+  {
+    "id": "nvda",
+    "name": "Nvidia",
+    "zh": "英伟达",
+    "layer": "hardware",
+    "order": 1,
+    "ticker": "NVDA",
+    "mcapBn": 4070,
+    "role": "数据中心 GPU、整机系统与网络，CUDA 软件生态。",
+    "group": "semis"
+  },
+  {
+    "id": "avgo",
+    "name": "Broadcom",
+    "zh": "博通",
+    "layer": "hardware",
+    "order": 2,
+    "ticker": "AVGO",
+    "mcapBn": 1585,
+    "role": "定制 AI 芯片、网络芯片与 VMware 软件。",
+    "group": "semis"
+  },
+  {
+    "id": "amd",
+    "name": "AMD",
+    "zh": "AMD",
+    "layer": "hardware",
+    "order": 3,
+    "ticker": "AMD",
+    "mcapBn": 845,
+    "role": "数据中心 GPU（Instinct）与 CPU（EPYC）、PC 芯片。",
+    "group": "semis"
+  },
+  {
+    "id": "intc",
+    "name": "Intel",
+    "zh": "英特尔",
+    "layer": "fab",
+    "order": 5,
+    "ticker": "INTC",
+    "role": "x86 CPU 与晶圆代工（Intel Foundry）。",
+    "group": "semis"
+  },
+  {
+    "id": "mu",
+    "name": "Micron",
+    "zh": "美光",
+    "layer": "fab",
+    "order": 4,
+    "ticker": "MU",
+    "mcapBn": 819,
+    "role": "DRAM、HBM 与 NAND 存储芯片。",
+    "group": "semis"
+  },
+  {
+    "id": "tsm",
+    "name": "TSMC",
+    "zh": "台积电",
+    "layer": "fab",
+    "order": 1,
+    "ticker": "TSM",
+    "mcapBn": 2056,
+    "role": "全球最大的晶圆代工厂，先进制程与 CoWoS 封装。",
+    "group": "semis"
+  },
+  {
+    "id": "chain",
+    "name": "Policy & power",
+    "zh": "政策与电力",
+    "layer": "chain",
+    "order": 1,
+    "role": "不属于单一公司的事件：出口管制、审批与电力。",
+    "proxies": [
+      "SOXX"
+    ]
+  },
+  {
+    "id": "aapl",
+    "name": "Apple",
+    "zh": "苹果",
+    "layer": "demand",
+    "order": 1,
+    "ticker": "AAPL",
+    "role": "iPhone、Mac 等硬件与 App Store、iCloud 等服务。",
+    "group": "hardware"
+  },
+  {
+    "id": "shop",
+    "name": "Shopify",
+    "zh": "Shopify",
+    "layer": "demand",
+    "order": 2,
+    "ticker": "SHOP",
+    "role": "帮商家开店、收款与发货的电商平台。",
+    "group": "software"
+  },
+  {
+    "id": "crm",
+    "name": "Salesforce",
+    "zh": "Salesforce",
+    "layer": "demand",
+    "order": 3,
+    "ticker": "CRM",
+    "role": "企业 CRM 软件与 Agentforce 智能体平台。",
+    "group": "software"
+  },
+  {
+    "id": "databricks",
+    "name": "Databricks",
+    "zh": "Databricks",
+    "layer": "demand",
+    "order": 4,
+    "proxies": [
+      "SNOW"
+    ],
+    "role": "数据湖仓与 AI 平台，按用量计费。",
+    "group": "software"
+  },
+  {
+    "id": "pltr",
+    "name": "Palantir",
+    "zh": "Palantir",
+    "layer": "demand",
+    "order": 5,
+    "ticker": "PLTR",
+    "role": "面向政府与企业的数据整合与 AI 部署软件。",
+    "group": "software"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "zh": "Stripe",
+    "layer": "demand",
+    "order": 6,
+    "role": "线上支付与结算基础设施，按交易额抽成。",
+    "group": "software"
+  },
+  {
+    "id": "mgx",
+    "name": "MGX",
+    "zh": "MGX",
+    "layer": "capital",
+    "order": 6,
+    "listing": "Abu Dhabi",
+    "role": "穆巴达拉与 G42 发起的阿布扎比 AI 投资公司。"
+  },
+  {
+    "id": "mrvl",
+    "name": "Marvell",
+    "zh": "Marvell",
+    "layer": "hardware",
+    "order": 4,
+    "ticker": "MRVL",
+    "role": "定制 AI 芯片、数据中心光互连与网络芯片。",
+    "group": "semis"
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "zh": "三星电子",
+    "layer": "fab",
+    "order": 3,
+    "listing": "005930.KS",
+    "role": "存储芯片、晶圆代工与手机等消费电子。",
+    "group": "semis"
+  },
+  {
+    "id": "skhynix",
+    "name": "SK hynix",
+    "zh": "SK 海力士",
+    "layer": "fab",
+    "order": 2,
+    "ticker": "SKHY",
+    "listed": "2026-07-10",
+    "role": "以 DRAM 与 HBM 为主的存储芯片厂。",
+    "group": "semis"
+  }
 ]

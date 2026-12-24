@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sec",
+    "name": "SEC EDGAR",
+    "covers": "20 家公司的公告目录与 10-Q、10-K 季度财务",
+    "url": "https://www.sec.gov/edgar",
+    "at": 1798105590201
+  },
+  {
+    "id": "fred",
+    "name": "FRED",
+    "covers": "信用利差、实际利率、SOFR、金融条件指数、贷款标准、自台湾进口",
+    "url": "https://fred.stlouisfed.org/",
+    "at": 1798105583904
+  },
+  {
+    "id": "twse",
+    "name": "Taiwan Stock Exchange",
+    "covers": "TSMC 与四家服务器代工厂的月营收",
+    "url": "https://openapi.twse.com.tw/",
+    "at": 1798105586212
+  },
+  {
+    "id": "newsroom",
+    "name": "Company and Fed newsrooms",
+    "covers": "Nvidia、OpenAI、Microsoft、Meta 与美联储的新闻稿",
+    "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+    "at": 1798106114294
+  }
+]

@@ -1,0 +1,277 @@
+[
+  {
+    "id": "spend",
+    "label": "Capex",
+    "question": "资本开支强度",
+    "ends": [
+      "Contracting",
+      "Expanding"
+    ],
+    "gauges": [
+      {
+        "id": "capex4",
+        "label": "Hyperscaler capex, 2026E",
+        "sum": [
+          "msft.capex26",
+          "googl.capex26",
+          "amzn.capex26",
+          "meta.capex26"
+        ],
+        "measure": "value",
+        "unit": "$B",
+        "confirms": 800,
+        "breaks": 400,
+        "why": "链条资金的主要来源，取四家公司指引中值合计。",
+        "maxAge": 110,
+        "basis": "收缩一端取零增长：四家公司 2025 年现金资本开支为 $376B（SEC XBRL），计入融资租赁后估计约 $410B，取整为 400，其中租赁部分为估计。扩张一端 800 约为 2025 年现金口径的 2.1 倍，高于 2019 年以来任何一年的增速。当前值取各公司指引中值，口径不完全一致。"
+      },
+      {
+        "id": "capex-yoy",
+        "label": "Hyperscaler cash capex, TTM YoY",
+        "metric": "chain.capexyoy",
+        "measure": "value",
+        "unit": "%",
+        "confirms": 66,
+        "breaks": 0,
+        "why": "四家云厂商已经支付的资本开支，用于核对指引是否兑现。",
+        "maxAge": 150,
+        "basis": "2019 年第二季度至 2026 年第三季度共 30 个季度（SEC XBRL，现金口径，不含融资租赁）：66% 约为第 90 百分位，0 约为第 7 百分位。相邻读数共用三个季度的数据，并非独立样本。"
+      },
+      {
+        "id": "orcl-capex",
+        "label": "Oracle capex, FY27E",
+        "metric": "orcl.capex27",
+        "measure": "value",
+        "unit": "$B",
+        "confirms": 100,
+        "breaks": 56,
+        "why": "反映高杠杆云厂商的投资意愿与融资能力。",
+        "basis": "收缩一端取零增长：FY26 实际为 $55.7B（SEC XBRL）。扩张一端 100 高于现行指引上限（$90–95B）。"
+      },
+      {
+        "id": "tsm-capex",
+        "label": "TSMC capex, 2026E",
+        "metric": "tsm.capex26",
+        "measure": "value",
+        "unit": "$B",
+        "confirms": 64,
+        "breaks": 41,
+        "why": "反映上游对中期需求的判断。",
+        "maxAge": 100,
+        "basis": "收缩一端取零增长：2025 年实际为 $40.9B。扩张一端为现行指引上限 $64B。"
+      },
+      {
+        "id": "tw-server",
+        "label": "Taiwan server ODM revenue, 3M rolling YoY",
+        "metric": "chain.twserver",
+        "measure": "yoy3",
+        "unit": "%",
+        "confirms": 55,
+        "breaks": 0,
+        "why": "服务器代工厂的月营收，反映资本开支向硬件出货的转化。",
+        "maxAge": 45,
+        "basis": "2017 年 2 月至 2026 年 11 月共 118 个月（Foxconn、Quanta、Wistron、Inventec 合计）：55% 为第 95 百分位，0 约为第 25 百分位。合计含消费电子等非服务器业务。"
+      }
+    ]
+  },
+  {
+    "id": "demand",
+    "label": "End demand",
+    "question": "终端需求与收入增速",
+    "ends": [
+      "Weakening",
+      "Strong"
+    ],
+    "gauges": [
+      {
+        "id": "azure",
+        "label": "Azure revenue, YoY",
+        "metric": "msft.azure",
+        "measure": "value",
+        "unit": "%",
+        "confirms": 50,
+        "breaks": 25,
+        "why": "企业云需求的代表性指标，固定汇率口径。",
+        "basis": "2022 年第三季度至 2026 年第三季度 可核验的各季度，增速区间为 27%–48%（Microsoft 第四财季页面仅披露全年值，未纳入）。25% 与 50% 分别位于样本极值之外，代表样本未曾达到的水平。历史值为名义增速，账本为固定汇率口径，两者差异通常为 0–2 个百分点，此为估计。",
+        "maxAge": 150
+      },
+      {
+        "id": "aws",
+        "label": "AWS revenue, YoY",
+        "metric": "amzn.aws",
+        "measure": "value",
+        "unit": "%",
+        "confirms": 40,
+        "breaks": 12,
+        "why": "收入规模最大的公有云，增速变化的代表性较强。",
+        "basis": "2022 年第一季度至 2026 年第三季度共 19 个季度：区间 12.0%–39.3%，中位数 19.0%。两端取样本极值附近。",
+        "maxAge": 150
+      },
+      {
+        "id": "ant-rev",
+        "label": "Anthropic revenue, QoQ",
+        "metric": "anthropic.rev",
+        "measure": "growth",
+        "confirms": 60,
+        "breaks": 0,
+        "why": "模型层的实际收入增速。",
+        "basis": "强端 60% 为设定值，0 为收入停止增长。已披露的六个环比读数为 47%–144%，最新读数 46.7% 为其中最低。",
+        "maxAge": 185
+      },
+      {
+        "id": "oai-rev",
+        "label": "OpenAI revenue, QoQ",
+        "metric": "openai.rev",
+        "measure": "growth",
+        "confirms": 60,
+        "breaks": 0,
+        "why": "模型层的实际收入增速。",
+        "basis": "与 Anthropic 采用相同刻度以便比较，属设定值。可得环比仅两个，均来自媒体报道。",
+        "maxAge": 185
+      }
+    ]
+  },
+  {
+    "id": "supply",
+    "label": "Supply tightness",
+    "question": "上游供需与定价",
+    "ends": [
+      "Loose",
+      "Tight"
+    ],
+    "gauges": [
+      {
+        "id": "tsm-yoy",
+        "label": "TSMC revenue, 3M rolling YoY",
+        "metric": "tsm.monthly",
+        "measure": "yoy3",
+        "confirms": 48,
+        "breaks": 0,
+        "why": "反映先进制程的产能利用与出货强度。",
+        "maxAge": 45,
+        "basis": "2016 年 12 月至 2026 年 11 月共 120 个月的三个月滚动同比：48% 为第 95 百分位，0 位于第 17.5 百分位。当前读数高于上端。"
+      },
+      {
+        "id": "dram",
+        "label": "Korea DRAM export price, 3M change",
+        "metric": "dram.export3m",
+        "measure": "value",
+        "unit": "%",
+        "confirms": 20,
+        "breaks": -10,
+        "why": "官方月度价格指数，反映存储供需变化。",
+        "maxAge": 60,
+        "basis": "2016 年 12 月至 2026 年 11 月共 120 个月：20% 位于第 91.7 百分位，−10% 位于第 20 百分位。"
+      },
+      {
+        "id": "avgo-ai",
+        "label": "Broadcom AI revenue, QoQ",
+        "metric": "avgo.ai",
+        "measure": "growth",
+        "confirms": 30,
+        "breaks": 0,
+        "why": "反映定制芯片的出货节奏。",
+        "basis": "可核实的环比读数不足以计算分位。30% 接近近期实际值的中位数，0 为由增转减。该指标反映单家公司的出货节奏，不直接衡量供需。"
+      }
+    ]
+  },
+  {
+    "id": "money",
+    "label": "Financing conditions",
+    "question": "融资成本与信用可得性",
+    "ends": [
+      "Restrictive",
+      "Easy"
+    ],
+    "gauges": [
+      {
+        "id": "ust10",
+        "label": "UST 10Y",
+        "series": "US10Y",
+        "measure": "close",
+        "unit": "%",
+        "confirms": 3.5,
+        "breaks": 5.25,
+        "why": "长期融资的无风险定价基准。",
+        "basis": "近二十年日度数据（FRED DGS10，n=5,000）：3.50% 位于第 67 百分位，5.25% 位于第 99.9 百分位；近十年窗口分别为第 59 与第 99.8 百分位。紧缩端接近样本最高值，宽松端仅略高于中位数，两端并不对称，读数需结合此特征解读。"
+      },
+      {
+        "id": "orcl-cds",
+        "label": "Oracle 5Y CDS",
+        "metric": "orcl.cds",
+        "measure": "value",
+        "unit": "bp",
+        "confirms": 100,
+        "breaks": 400,
+        "why": "高杠杆云厂商的信用风险定价。",
+        "maxAge": 30,
+        "basis": "100bp 约等于 ICE BofA BBB 指数利差近三年中位数 106bp；400bp 位于高收益指数近三年第 90 百分位 348bp 与最高值 461bp 之间，并接近账本中 Oracle 的最高读数 388bp（MarketWatch，12 月 4 日；同日 Markit 口径为 384.87bp）。CDS 与现券利差存在基差。"
+      },
+      {
+        "id": "cover",
+        "label": "Hyperscaler peak bond bid-to-cover",
+        "metric": "credit.cover",
+        "measure": "value",
+        "unit": "x",
+        "confirms": 5,
+        "breaks": 2.5,
+        "why": "高评级发行人的债券需求强度。",
+        "maxAge": 100,
+        "basis": "美元债峰值认购口径，2025 年 10 月至 2026 年 11 月 8 笔交易，区间 2.5–5.2 倍，两端取样本极值附近。样本量小。"
+      },
+      {
+        "id": "hy-oas",
+        "label": "US high-yield OAS",
+        "metric": "credit.hyoas",
+        "measure": "value",
+        "unit": "%",
+        "maxAge": 45,
+        "confirms": 2.8,
+        "breaks": 3.5,
+        "why": "高收益债市场的整体风险溢价。",
+        "basis": "2023 年 12 月以来日度数据（n=784）：宽松端 2.80% 为第 25 百分位，限制端 3.50% 约为第 90 百分位。窗口不含衰退期。"
+      }
+    ]
+  },
+  {
+    "id": "price",
+    "label": "Market trend",
+    "question": "价格相对中期趋势的位置",
+    "ends": [
+      "Below trend",
+      "Above trend"
+    ],
+    "gauges": [
+      {
+        "id": "soxx-avg",
+        "label": "SOXX vs 10-month average",
+        "series": "SOXX",
+        "measure": "vsAvg10",
+        "confirms": 26,
+        "breaks": -9,
+        "why": "半导体板块。",
+        "basis": "2017 年 9 月至 2026 年 12 月共 112 个月，两端取第 10 与第 90 百分位（−9.4% 与 25.8%）。"
+      },
+      {
+        "id": "igv-avg",
+        "label": "IGV vs 10-month average",
+        "series": "IGV",
+        "measure": "vsAvg10",
+        "confirms": 17,
+        "breaks": -12,
+        "why": "软件板块。",
+        "basis": "2017 年 9 月至 2026 年 12 月共 112 个月，两端取第 10 与第 90 百分位（−11.6% 与 16.7%）。"
+      },
+      {
+        "id": "qqq-avg",
+        "label": "Nasdaq 100 vs 10-month average",
+        "series": "QQQ",
+        "measure": "vsAvg10",
+        "confirms": 16,
+        "breaks": -4,
+        "why": "大型科技股基准。",
+        "basis": "2017 年 9 月至 2026 年 12 月共 112 个月，两端取第 10 与第 90 百分位（−4.0% 与 15.7%）。"
+      }
+    ]
+  }
+]

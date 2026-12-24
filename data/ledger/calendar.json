@@ -1,131 +1,2642 @@
 [
-  { "id": "c-1111-bond", "date": "2026-11-11", "entity": "ust", "kind": "other", "title": "美债市场休市（退伍军人节），股市照常交易", "detail": "当天没有收益率读数，利率反应要等 11 月 12 日。", "src": "cal-kiplinger" },
-  { "id": "c-1111-crwv", "date": "2026-11-11", "entity": "crwv", "kind": "earnings", "title": "CoreWeave 财报后第一个完整交易日收盘", "detail": "盘后和盘前都在上涨；账本只按收盘价记反应。" },
-  { "id": "c-1112-fed", "date": "2026-11-12", "entity": "fed", "kind": "fed", "title": "联储讲话：Hammack、Goolsbee、Daly、Schmid、Williams", "detail": "Hammack 是 10 月会议两位异议者之一，这是她在 CPI 之后第一次公开讲话。时间来自二手日历。", "src": "cal-kiplinger" },
-  { "id": "c-1113-ppi", "date": "2026-11-13", "entity": "fed", "kind": "data", "title": "10 月 PPI（美东 8:30）", "detail": "当天还有 Bowman、Daly 讲话；Jefferson 或 Collins 是否讲话，两个日历不一致。", "src": "cal-fedratecalc" },
-  { "id": "c-1113-ant-dimon", "date": "2026-11-13", "entity": "anthropic", "kind": "other", "title": "Amodei 与 Jamie Dimon 直播对谈", "detail": "路演期间的公开对谈，时间和形式来自二手报道。", "src": "ant-dimon-bt" },
-  { "id": "c-1117-retail", "date": "2026-11-17", "entity": "fed", "kind": "data", "title": "10 月零售销售（美东 8:30）", "src": "cal-fedratecalc" },
-  { "id": "c-1117-nvda", "date": "2026-11-17", "entity": "nvda", "kind": "earnings", "title": "英伟达 FQ3 财报（盘后）", "detail": "公司指引 $108B ±2%，一致预期约 $108.9–111.4B。11 月 12 日的公告确认日期不变，这是临时 CEO 上任后的第一份财报。同时看 Q4 毛利率展望和董事会调查的进展说明。", "src": "nvda-ig" },
-  { "id": "c-1118-minutes", "date": "2026-11-18", "entity": "fed", "kind": "fed", "title": "FOMC 10 月会议纪要（美东 14:00）", "detail": "能看到两票异议背后的讨论范围。部分日历标为暂定。", "src": "cal-fedratecalc" },
-  { "id": "c-1118-ant-price", "date": "2026-11-18", "dateNote": "预计", "entity": "anthropic", "kind": "deal", "title": "Anthropic IPO 定价", "detail": "对照 $70–78 区间：落在区间内、上调还是下调。", "src": "s1a-abc" },
-  { "id": "c-1119-ant-list", "date": "2026-11-19", "dateNote": "预计", "entity": "anthropic", "kind": "deal", "title": "Anthropic 以 ANT 在纳斯达克开始交易", "detail": "上市后亚马逊、谷歌所持股份有了每日市价。", "src": "s1a-abc" },
-  { "id": "c-1125-pce", "date": "2026-11-25", "entity": "fed", "kind": "data", "title": "10 月 PCE 与 Q3 GDP 第二次估计（美东 8:30）", "detail": "12 月会议前最后一个主要通胀读数。", "src": "cal-fedratecalc" },
-  { "id": "c-1209-fomc", "date": "2026-12-09", "entity": "fed", "kind": "fed", "title": "FOMC 利率决议（美东 14:00）", "detail": "对照 Waller、Logan 的表态和隐含概率：不加、25bp 还是 50bp。", "src": "cnbc-fomc" },
-  { "id": "c-1209-avgo", "date": "2026-12-09", "dateNote": "12 月 9–10 日，未确认", "entity": "avgo", "kind": "earnings", "title": "博通 FQ4 财报", "detail": "指引：营收约 $34.8B，AI 半导体 $21.7B。看是否披露对 Anthropic 的订单和担保口径。", "src": "avgo-mb" },
-  { "id": "c-1210-tsm", "date": "2026-12-10", "dateNote": "通常在每月 10 日前后", "entity": "tsm", "kind": "data", "title": "台积电 11 月营收", "detail": "对照 Q4 指引 $52.3–54.3B 的进度。", "src": "tsm-6k" },
-  { "id": "c-orcl-q2", "date": "", "dateNote": "12 月，日期未公布", "entity": "orcl", "kind": "earnings", "title": "甲骨文 FQ2 财报", "detail": "看 RPO、capex 进度和债务。", "src": "orcl-call" },
-  { "id": "c-mu-earn", "date": "", "dateNote": "12 月下旬，日期未公布", "entity": "mu", "kind": "earnings", "title": "美光 FQ1 财报", "detail": "看 DRAM / HBM 合约价和 capex。" },
-  { "id": "c-openai-t2", "date": "", "dateNote": "无时间表", "entity": "openai", "kind": "deal", "title": "OpenAI 本轮第二笔（至多约 $9B）是否交割", "src": "openai-bbg" },
-  { "id": "c-nvda-probe", "date": "", "dateNote": "分析师预计 4–6 周", "entity": "nvda", "kind": "other", "title": "英伟达董事会调查结论", "src": "nvda-ti" },
-  { "id": "c-nvda-ceo", "date": "", "dateNote": "无时间表", "entity": "nvda", "kind": "other", "title": "英伟达正式 CEO 人选", "detail": "董事会称在内部和外部同时遴选，Kress 任临时 CEO 到继任者确定为止。", "src": "g-1004496150" },
-  { "id": "c-spcx-q4", "date": "", "dateNote": "Q4 财报，日期未公布", "entity": "spacex", "kind": "earnings", "title": "SpaceX 年底名义算力是否到 2.5–3GW", "detail": "对照 Q3 电话会给出的年底目标；Q3 末是 1.7GW。", "src": "spcx-q3-stcn" },
-  { "id": "c-ant-rating", "date": "", "dateNote": "无时间表", "entity": "anthropic", "kind": "other", "title": "Anthropic 首次正式信用评级", "detail": "对照 Blackstone 预期的 BB 区间。", "src": "wsjcn-blackstone" },
-  { "id": "c-crwv-cds", "date": "", "dateNote": "待补数据", "entity": "crwv", "kind": "data", "title": "CoreWeave 财报后的 CDS 和票据收益率读数", "detail": "财报前约 1,135bp / 15.5%。财报后的报价还没取到。" },
-  { "id": "c-g-1004387853", "date": "", "dateNote": "报道称最早 11 月 16 日当周启动银团", "entity": "crwv", "kind": "deal", "title": "CoreWeave 投资级贷款是否签约，定价多少", "src": "g-1004387853" },
-  { "id": "c-g-1004499128", "date": "", "dateNote": "Q4 财报，日期未公布", "entity": "nbis", "kind": "earnings", "title": "Nebius 2026 年 capex 是否落在约 $27B，2027 年展望是否调整", "src": "g-1004499128" },
-  { "id": "c-g-1004496314", "date": "", "dateNote": "无时间表", "entity": "amzn", "kind": "deal", "title": "亚马逊与 Fermi 的长期租约是否签署", "src": "g-1004496314" },
-  { "id": "c-g-1004544420", "date": "", "dateNote": "半年一期，下一期日期未公布", "entity": "credit", "kind": "other", "title": "美联储下一期《金融稳定报告》", "src": "g-1004544420" },
-  { "id": "c-g-1004406546", "date": "", "dateNote": "未公布时间表", "entity": "tsm", "kind": "other", "title": "台积电 5 亿美元创投基金正式设立进展", "src": "g-1004406546" },
-  { "id": "c-g-1004544894", "date": "", "dateNote": "未公布", "entity": "openai", "kind": "other", "title": "旧金山高等法院对暂停前沿模型研发诉讼的首次程序安排", "src": "g-1004544894" },
-  { "id": "c-1119-dc-loans", "date": "2026-11-19", "entity": "credit", "kind": "deal", "title": "约 $500M 数据中心贷款包竞价截止", "detail": "含 Stargate 新墨西哥工地的一笔 $25M。", "src": "orcl-loans-bbg" },
-  { "id": "c-1201-nvda-house", "date": "2026-12-01", "entity": "nvda", "kind": "other", "title": "众议院三个委员会要求黄仁勋闭门问询", "detail": "委员会提出的日期，报道称双方仍在协商。次日问询英伟达总法律顾问。", "src": "nvda-congress-abc" },
-  { "id": "c-1203-nvda-senate", "date": "2026-12-03", "entity": "nvda", "kind": "other", "title": "参议院银行委员会听证，要求黄仁勋出席", "detail": "主席 Tim Scott 表示不出席将动用传票。", "src": "nvda-congress-abc" },
-  { "id": "c-msft-pir", "date": "", "dateNote": "未公布", "entity": "msft", "kind": "other", "title": "微软对 11 月 12 日服务中断的复盘", "detail": "微软称将复盘事故和预防措施，没有给时间。", "src": "msft-outage-aj" },
-  { "id": "c-spcx-b22", "date": "", "dateNote": "未公布", "entity": "spacex", "kind": "other", "title": "星舰助推器回收中止的原因", "detail": "SpaceX 称根本原因仍在调查。", "src": "spcx-ift15-spo" },
-  { "id": "c-spcx-ift16", "date": "", "dateNote": "日期未公布", "entity": "spacex", "kind": "other", "title": "星舰第 16 次试飞", "detail": "看是否再次尝试回收助推器。", "src": "spcx-ift15-spo" },
-  { "id": "c-spcx-tsla", "date": "", "dateNote": "报道称最早 12 月", "entity": "spacex", "kind": "deal", "title": "SpaceX 与特斯拉是否宣布合并", "detail": "特斯拉 12 月 3 日开年度股东大会。", "src": "spcx-tsla-bbg" },
-  { "id": "c-g-1004545133", "date": "", "dateNote": "日期未公布", "entity": "nvda", "kind": "other", "title": "美国国会年度国防授权法案最终版本是否保留芯片出口审查条款", "src": "g-1004545133" },
-  { "id": "c-g-1004546966", "date": "", "dateNote": "约 2027 年 1 月中旬（决定后 60 天）", "entity": "meta", "kind": "other", "title": "Meta 整改期限届满；上诉进展", "src": "g-1004546966" },
-  { "id": "c-g-1004555126", "date": "", "dateNote": "未公布", "entity": "amzn", "kind": "other", "title": "联合发射联盟火神火箭事故原因调查", "src": "g-1004555126" },
-  { "id": "c-g-1004555546", "date": "", "dateNote": "日期未公布", "entity": "spacex", "kind": "deal", "title": "三星为 SpaceX 生产卫星芯片的官方确认或合同细节", "src": "g-1004555546" },
-  { "id": "c-g-1004556645", "date": "2026-11-18", "entity": "nvda", "kind": "other", "title": "英伟达临时 CEO Kress 召开全员员工大会", "src": "g-1004556645" },
-  { "id": "c-g-1004564751", "date": "", "dateNote": "未公布时间表", "entity": "googl", "kind": "deal", "title": "谷歌、OpenAI 或 Anthropic 是否官方确认 2028–2029 年 TPU 订单与规模", "src": "g-1004564751" },
-  { "id": "c-g-1004574478", "date": "", "dateNote": "协议持续至 2033 年 12 月 31 日，分阶段投产，具体时点未在截断报道中披露", "entity": "tsm", "kind": "deal", "title": "台积电与 Xintec 先进封装外包协议投产进展与金额披露", "src": "g-1004574478" },
-  { "id": "c-g-1004574242", "date": "", "dateNote": "报道称预计将在下周（11 月 16 日当周）公布", "entity": "nvda", "kind": "other", "title": "特朗普政府是否正式公布 AI“国家冠军”企业名单", "src": "g-1004574242" },
-  { "id": "c-g-1004580189", "date": "", "dateNote": "未公布，后续关注台积电官方回应或财报说明", "entity": "tsm", "kind": "other", "title": "台积电是否官方确认客户信用额度及预付款政策", "src": "g-1004580189" },
-  { "id": "c-g-1004604551", "date": "", "dateNote": "贝森特要求 10 天内回应（报道日期 2026-11-16）", "entity": "nvda", "kind": "other", "title": "英伟达董事会及外部法律顾问回应贝森特问询", "src": "g-1004604551" },
-  { "id": "c-g-1004617976", "date": "", "dateNote": "报道未公布交割时间表", "entity": "amzn", "kind": "deal", "title": "亚马逊与 Blackstone Digital Infrastructure Trust 数据中心售租交易交割进展", "src": "g-1004617976" },
-  { "id": "c-g-1004618807", "date": "2026-11-16", "entity": "meta", "kind": "other", "title": "加拿大参议院委员会就 C-22 法案举行听证会", "src": "g-1004618807" },
-  { "id": "c-g-1004623042", "date": "2026-12-07", "entity": "mu", "kind": "other", "title": "美光等三家内存商就 DRAM 反垄断诉讼提交答辩状", "src": "g-1004623042" },
-  { "id": "c-g-1004625711", "date": "", "dateNote": "日期未公布，待美商务部发布正式文件或后续报道披露", "entity": "nvda", "kind": "other", "title": "美商务部堵住第三国租用英伟达算力漏洞的具体规则与文件", "src": "g-1004625711" },
-  { "id": "c-g-1004627448", "date": "", "dateNote": "预计在后续财报或官方公告中披露，时间未公布", "entity": "amd", "kind": "deal", "title": "AMD 收购 World Labs 后的整合及交易金额披露", "src": "g-1004627448" },
-  { "id": "c-g-1004627153", "date": "", "dateNote": "报道未提及时间表，待完整报道或官方回应", "entity": "openai", "kind": "deal", "title": "OpenAI 潜在 50 亿美元以上收购动向的进一步披露或官方回应", "src": "g-1004627153" },
-  { "id": "c-g-1004636255", "date": "", "dateNote": "预计 2027 年上半年开始投入使用，2028 年初完成全面部署", "entity": "openai", "kind": "deal", "title": "TensorWave 为 OpenAI 部署 457MW AMD 算力开始投运", "src": "g-1004636255" },
-  { "id": "c-g-1004639797", "date": "", "dateNote": "研报未公布建设时间表，待公司公告或财报披露", "entity": "spacex", "kind": "other", "title": "SpaceX 得州与亚利桑那州超算设施投资及建设进展披露", "src": "g-1004639797" },
-  { "id": "c-g-1004640664", "date": "", "dateNote": "报道仅提及计划于 2027 年进一步扩大评估范围，未公布首阶段报告发布时间", "entity": "openai", "kind": "other", "title": "OpenAI 嵌入式 AI 安全评估报告发布及 2027 年扩围进展", "src": "g-1004640664" },
-  { "id": "c-g-1004641581", "date": "", "dateNote": "报道未公布发行或定价日期，尚处初步债券文件阶段", "entity": "googl", "kind": "deal", "title": "Alphabet 合计 30 亿美元预付能源债券发行定价与交割进展", "src": "g-1004641581" },
-  { "id": "c-g-1004654291", "date": "", "dateNote": "待后续财报或官方公告披露，时间未公布", "entity": "amd", "kind": "other", "title": "AMD 披露 Lux 超算及相关政府项目后续进展或收入贡献", "src": "g-1004654291" },
-  { "id": "c-g-1004664042", "date": "", "dateNote": "未公布具体发包时间表，待后续官方合同文件或财报披露", "entity": "spacex", "kind": "deal", "title": "SpaceX NSSL 第三阶段第二通道 9.85 亿美元合同修订具体执行与发包明细", "src": "g-1004664042" },
-  { "id": "c-g-1004661492", "date": "", "dateNote": "预计随下一季度 13F 文件或季度财报披露，具体日期未公布", "entity": "nvda", "kind": "other", "title": "英伟达下季度 SEC 持仓文件披露对 SpaceX 等持股变动", "src": "g-1004661492" },
-  { "id": "c-g-1004656654", "date": "", "dateNote": "诉状刚于 2026-11-16 提交至旧金山高等法院，具体开庭及排期尚未公布", "entity": "openai", "kind": "other", "title": "加州总检察长诉 OpenAI 案法院程序安排及公司回应", "src": "g-1004656654" },
-  { "id": "c-g-1004665339", "date": "2026-12-02", "entity": "nvda", "kind": "other", "title": "英伟达总法律顾问泰特出席众议院委员会闭门作证", "src": "g-1004665339" },
-  { "id": "c-g-1004672693", "date": "2026-12-11", "entity": "anthropic", "kind": "other", "title": "Anthropic 是否纳入罗素 1000 指数", "src": "g-1004672693" },
-  { "id": "c-g-1004711852", "date": "", "dateNote": "未公布，关注台积电后续财报会或官方说明", "entity": "tsm", "kind": "other", "title": "台积电是否官方确认明年代工价格调整", "src": "g-1004711852" },
-  { "id": "c-g-1004717853", "date": "", "dateNote": "半年一期，下一期约 2027 年上半年，日期未公布", "entity": "fed", "kind": "other", "title": "美联储下一期《金融稳定报告》", "src": "g-1004717853" },
-  { "id": "c-g-1004721828", "date": "", "dateNote": "未公布时间表", "entity": "nvda", "kind": "other", "title": "美司法部对 Megaspeed 刑事调查的进展", "src": "g-1004721828" },
-  { "id": "c-g-1004759291", "date": "", "dateNote": "未公布，待官方发布或后续报道", "entity": "googl", "kind": "other", "title": "特朗普政府对华数据中心限制措施的正式文件或具体规则", "src": "g-1004759291" },
-  { "id": "c-g-1004777324", "date": "", "dateNote": "报道未写明日期；已有众议院 12 月 1 日问询和参议院 12 月 3 日听证两个安排", "entity": "nvda", "kind": "other", "title": "黄仁勋出席国会委员会", "src": "g-1004777324" },
-  { "id": "c-g-1004785404", "date": "", "dateNote": "报道称最早 11 月 16 日当周", "entity": "spacex", "kind": "deal", "title": "SpaceX AI 芯片债务是否发行，首批规模与定价", "src": "g-1004785404" },
-  { "id": "c-g-1004794951", "date": "", "dateNote": "未公布时间表", "entity": "nvda", "kind": "other", "title": "加州总检察长对英伟达事件审查的进展", "src": "g-1004794951" },
-  { "id": "c-g-1004797452", "date": "", "dateNote": "未公布，待报告全文或公司回应", "entity": "nvda", "kind": "other", "title": "Muddy Waters 英伟达报告内容及英伟达回应", "src": "g-1004797452" },
-  { "id": "c-g-1004801799", "date": "", "dateNote": "未公布时间表", "entity": "nvda", "kind": "other", "title": "SEC 对英伟达民事调查的进展或公司回应", "src": "g-1004801799" },
-  { "id": "c-g-1004809381", "date": "", "dateNote": "公司称未来几周；报道称截止期限为 12 月初", "entity": "nvda", "kind": "other", "title": "英伟达提交 FQ3 10-Q 文件", "src": "g-1004809381" },
-  { "id": "c-g-1004808771", "date": "", "dateNote": "未公布", "entity": "googl", "kind": "other", "title": "加州 DMV 对 Waymo 高速路运营限制的后续决定", "src": "g-1004808771" },
-  { "id": "c-g-1004803821", "date": "", "dateNote": "待查阅文件原文", "entity": "nvda", "kind": "other", "title": "英伟达 11 月 17 日 8-K 所涉事项", "src": "g-1004803821" },
-  { "id": "c-g-1004812054", "date": "", "dateNote": "日期未公布", "entity": "nvda", "kind": "earnings", "title": "英伟达 FQ4 财报", "src": "g-1004812054" },
-  { "id": "c-g-1004811947", "date": "2026-12-14", "entity": "fed", "kind": "other", "title": "白宫调查委员会就库克理事举行听证", "src": "g-1004811947" },
-  { "id": "c-g-1004822499", "date": "", "dateNote": "未公布", "entity": "nvda", "kind": "other", "title": "中方是否公布针对美方芯片出口管制新规的具体反制措施", "src": "g-1004822499" },
-  { "id": "c-g-1004828097", "date": "", "dateNote": "未公布", "entity": "anthropic", "kind": "other", "title": "马来西亚 MCMC 是否对 Anthropic 采取法律行动", "src": "g-1004828097" },
-  { "id": "c-g-1004863589", "date": "", "dateNote": "报道未给出时间表", "entity": "amzn", "kind": "other", "title": "亚马逊印度 70 亿美元可再生能源追加投资的项目落地进展", "src": "g-1004863589" },
-  { "id": "c-g-1004868319", "date": "", "dateNote": "预计 2027 年下半年启动生产，新增产能目标 2028 年第三季度落地", "entity": "nvda", "kind": "other", "title": "景硕面向英伟达的 ABF 基板新增产能启动生产", "src": "g-1004868319" },
-  { "id": "c-g-1004882521", "date": "", "dateNote": "未公布时间表", "entity": "nvda", "kind": "other", "title": "黄仁勋是否提名英伟达董事候选人", "src": "g-1004882521" },
-  { "id": "c-g-1004882935", "date": "", "dateNote": "下一次季度财报，日期未公布", "entity": "amd", "kind": "earnings", "title": "AMD 下一次财报：数据中心营收占比与 2027 年展望", "src": "g-1004882935" },
-  { "id": "c-g-1004899805", "date": "", "dateNote": "报道称最早 2030 年", "entity": "googl", "kind": "deal", "title": "Quaise Project Obsidian 开始向谷歌供电", "src": "g-1004899805" },
-  { "id": "c-g-1004914370", "date": "", "dateNote": "报道未给出时间表", "entity": "msft", "kind": "deal", "title": "微软与字节跳动 5 亿美元 AI 交易是否签署", "src": "g-1004914370" },
-  { "id": "c-g-1004929362", "date": "", "dateNote": "公告未给出时间表", "entity": "msft", "kind": "deal", "title": "微软与英特尔长期协议的金额、期限和产能细节披露", "src": "g-1004929362" },
-  { "id": "c-g-1004954005-2", "date": "", "dateNote": "未公布", "entity": "anthropic", "kind": "other", "title": "Anthropic 是否回应五州官员的要求", "src": "g-1004954005-2" },
-  { "id": "c-g-1004960720", "date": "", "dateNote": "McBee 称合同明年到期，具体时间未公布", "entity": "crwv", "kind": "other", "title": "CoreWeave 明年到期的 13 万颗 GPU 重新签约的价格与进展", "src": "g-1004960720" },
-  { "id": "c-g-1004981921", "date": "", "dateNote": "未公布", "entity": "spacex", "kind": "deal", "title": "Anthropic 与 SpaceX 是否签署追加算力租约", "src": "g-1004981921" },
-  { "id": "c-g-1004975240", "date": "", "dateNote": "报道称明年 4 月", "entity": "meta", "kind": "other", "title": "Meta C 类股发行计划股东诉讼聆讯", "src": "g-1004975240" },
-  { "id": "c-g-1004987283", "date": "", "dateNote": "报道称预计最快明年完成", "entity": "nvda", "kind": "deal", "title": "英伟达融资计划首笔以芯片为抵押的客户融资交易是否完成", "src": "g-1004987283" },
-  { "id": "c-g-1004995036", "date": "", "dateNote": "Q4 财报，日期未公布", "entity": "amzn", "kind": "earnings", "title": "亚马逊 Q4 财报：2027 年资本开支指引", "src": "g-1004995036" },
-  { "id": "c-g-1005021462", "date": "2026-12-04", "entity": "anthropic", "kind": "other", "title": "Anthropic 纳入恒生港美科技指数生效", "src": "g-1005021462" },
-  { "id": "c-g-1005028785", "date": "", "dateNote": "未公布", "entity": "nvda", "kind": "other", "title": "美商务部或英伟达对 H200 对华出口许可审批报道的进一步回应", "src": "g-1005028785" },
-  { "id": "c-g-1005024628", "date": "", "dateNote": "报道未给出发行日期", "entity": "credit", "kind": "deal", "title": "Blue Owl 亚马逊租约数据中心 CMBS 是否发行及最终定价", "src": "g-1005024628" },
-  { "id": "c-g-1005030957", "date": "", "dateNote": "未公布，待台积电回应或 FT 完整报道", "entity": "tsm", "kind": "other", "title": "台积电是否官方确认暂停向中国客户发运部分芯片", "src": "g-1005030957" },
-  { "id": "c-g-1005032071", "date": "", "dateNote": "未公布", "entity": "msft", "kind": "other", "title": "微软是否披露自愿离职计划的接受人数", "src": "g-1005032071" },
-  { "id": "c-g-1005042643", "date": "", "dateNote": "未公布时间表", "entity": "spacex", "kind": "other", "title": "SpaceX 得州 $24 billion 数据中心及电厂项目是否继续推进", "src": "g-1005042643" },
-  { "id": "c-g-1005044195-2", "date": "", "dateNote": "未公布", "entity": "openai", "kind": "other", "title": "亚利桑那州对 OpenAI 等公司刑事调查的进展或公司回应", "src": "g-1005044195-2" },
-  { "id": "c-g-1005044195-3", "date": "", "dateNote": "未公布", "entity": "nvda", "kind": "other", "title": "美方是否正式调整英伟达 Blackwell 芯片的出口限制", "src": "g-1005044195-3" },
-  { "id": "c-g-1005044195-4", "date": "", "dateNote": "报道称 12 月", "entity": "nvda", "kind": "other", "title": "英伟达 12 月员工加薪和额外股权授予是否落实", "src": "g-1005044195-4" },
-  { "id": "c-g-1005052520", "date": "", "dateNote": "未公布", "entity": "anthropic", "kind": "deal", "title": "Anthropic $26 billion 私募是否完成及认购方名单", "src": "g-1005052520" },
-  { "id": "c-g-1005052994-2", "date": "", "dateNote": "每周发布，下一期约一周后，报道未写明日期", "entity": "fed", "kind": "data", "title": "下一期每周申领失业金人数", "src": "g-1005052994-2" },
-  { "id": "c-g-1005063489", "date": "", "dateNote": "未公布，待报告全文或公司回应", "entity": "amd", "kind": "other", "title": "Hunterbrook 的 AMD 报告内容及 AMD 回应", "src": "g-1005063489" },
-  { "id": "c-g-1005062568", "date": "", "dateNote": "目标 2029 年第一季度", "entity": "googl", "kind": "other", "title": "谷歌 Project Suncatcher 算力卫星由“新格伦”火箭发射", "src": "g-1005062568" },
-  { "id": "c-g-1005064848-2", "date": "", "dateNote": "未公布", "entity": "anthropic", "kind": "other", "title": "亚马逊、谷歌在 Anthropic 上市后披露的持股比例", "src": "g-1005064848-2" },
-  { "id": "c-g-1005065690", "date": "", "dateNote": "未公布", "entity": "amzn", "kind": "other", "title": "FTC 诉亚马逊广告竞价案的法院程序进展或亚马逊回应", "src": "g-1005065690" },
-  { "id": "c-g-1005070587", "date": "", "dateNote": "上市后首份财报，日期未公布", "entity": "anthropic", "kind": "earnings", "title": "Anthropic 上市后首份财报披露的现金余额", "src": "g-1005070587" },
-  { "id": "c-g-1005074095", "date": "2026-11-20", "entity": "anthropic", "kind": "deal", "title": "Anthropic IPO 发行交割；承销商是否行使最多 147 million 股增购选择权", "src": "g-1005074095" },
-  { "id": "c-g-1005079280", "date": "", "dateNote": "报道称计划 2027 年或更早上市，公开递交日期未公布", "entity": "openai", "kind": "deal", "title": "OpenAI 是否公开递交招股书", "src": "g-1005079280" },
-  { "id": "c-g-1005087099", "date": "2026-12-01", "entity": "anthropic", "kind": "other", "title": "Anthropic 纳入 MSCI 全球标准指数生效", "src": "g-1005087099" },
-  { "id": "c-g-1005088135", "date": "", "dateNote": "未公布", "entity": "crwv", "kind": "other", "title": "黄仁勋基金会 3.5 亿美元 CoreWeave 算力承诺的后续支出披露", "src": "g-1005088135" },
-  { "id": "c-g-1005093210", "date": "", "dateNote": "报道未给出时间表", "entity": "nvda", "kind": "deal", "title": "英伟达收购 Inception 是否签署或获官方确认", "src": "g-1005093210" },
-  { "id": "c-g-1005131991", "date": "", "dateNote": "未公布", "entity": "spacex", "kind": "deal", "title": "SpaceX“土星计划”最终文件是否写入抵押芯片的限制条款", "src": "g-1005131991" },
-  { "id": "c-g-1005145439", "date": "", "dateNote": "未公布时间表，待谷歌、博通或内存厂商财报及公告披露", "entity": "googl", "kind": "deal", "title": "谷歌与博通、联发科及内存厂商就 TPU 与 HBM 直接采购的官方确认或合同披露", "src": "g-1005145439" },
-  { "id": "c-g-1005141681-2", "date": "", "dateNote": "上市后首份财报，日期未公布", "entity": "anthropic", "kind": "earnings", "title": "Anthropic 上市后首份财报披露算力合同履约及短期支出进展", "src": "g-1005141681-2" },
-  { "id": "c-g-1005141681-3", "date": "", "dateNote": "未公布具体交付日期，待后续财报或公司公告披露", "entity": "anthropic", "kind": "deal", "title": "Anthropic 与 OnePWR 1.7GW 天然气发电机组交付及数据中心供电投运进展", "src": "g-1005141681-3" },
-  { "id": "c-g-1005176262", "date": "2026-12-21", "entity": "anthropic", "kind": "other", "title": "Anthropic 纳入 FTSE 全球股票指数系列生效", "src": "g-1005176262" },
-  { "id": "c-g-1005179560", "date": "", "dateNote": "未公布", "entity": "tsm", "kind": "other", "title": "台积电后续披露对 Element Labs 的持股或追加投资", "src": "g-1005179560" },
-  { "id": "c-g-1005185209", "date": "2026-12-01", "entity": "nvda", "kind": "other", "title": "英伟达向众议院民主党议员提交文件并答复问题的期限", "src": "g-1005185209" },
-  { "id": "c-g-1005190062", "date": "2026-11-24", "entity": "googl", "kind": "deal", "title": "Alphabet 60 亿加元债券交割", "src": "g-1005190062" },
-  { "id": "c-g-1005214503", "date": "", "dateNote": "新闻稿称预计 2027 年上半年", "entity": "spacex", "kind": "deal", "title": "SpaceX GPU 融资对应的 GPU 交付及租约起算", "src": "g-1005214503" },
-  { "id": "c-g-1005215700", "date": "", "dateNote": "未公布", "entity": "anthropic", "kind": "other", "title": "美国国防部或 Anthropic 就供应链风险表态的正式说明或回应", "src": "g-1005215700" },
-  { "id": "c-g-1005219248", "date": "", "dateNote": "未公布", "entity": "anthropic", "kind": "other", "title": "Alpöge 的黎曼猜想证明是否通过数学界验证", "src": "g-1005219248" },
-  { "id": "c-g-1005223807-3", "date": "", "dateNote": "未公布", "entity": "chain", "kind": "other", "title": "特朗普关于美企境外建数据中心禁令或征税的正式文件或措施", "src": "g-1005223807-3" },
-  { "id": "c-g-1005228717-2", "date": "", "dateNote": "未公布", "entity": "nvda", "kind": "other", "title": "美司法部对英伟达收购 Hugging Face 审查的进展", "src": "g-1005228717-2" },
-  { "id": "c-g-1005229649", "date": "", "dateNote": "待查阅文件原文", "entity": "amd", "kind": "other", "title": "AMD 11 月 20 日 8-K 所涉事项", "src": "g-1005229649" },
-  { "id": "c-g-1005229426", "date": "2026-12-15", "entity": "anthropic", "kind": "other", "title": "Anthropic 锁定期解禁一步，最多 303 million 股可出售", "src": "g-1005229426" },
-  { "id": "c-g-1005230650", "date": "", "dateNote": "待查阅文件原文", "entity": "orcl", "kind": "other", "title": "甲骨文 11 月 20 日 8-K 所涉事项", "src": "g-1005230650" },
-  { "id": "c-g-1005247064-2", "date": "", "dateNote": "未公布，待公司公告或财报文件披露", "entity": "nvda", "kind": "other", "title": "英伟达是否正式公布客户担保支持的新条件", "src": "g-1005247064-2" },
-  { "id": "c-g-1005246952", "date": "", "dateNote": "报道未给出审批时间表", "entity": "anthropic", "kind": "other", "title": "Western Downs Digital Park 规划审批结果", "src": "g-1005246952" }
+  {
+    "id": "c-1111-bond",
+    "date": "2026-11-11",
+    "entity": "ust",
+    "kind": "other",
+    "title": "美债市场休市（退伍军人节），股市照常交易",
+    "detail": "当天没有收益率读数，利率反应要等 11 月 12 日。",
+    "src": "cal-kiplinger"
+  },
+  {
+    "id": "c-1111-crwv",
+    "date": "2026-11-11",
+    "entity": "crwv",
+    "kind": "earnings",
+    "title": "CoreWeave 财报后第一个完整交易日收盘",
+    "detail": "盘后和盘前都在上涨；账本只按收盘价记反应。"
+  },
+  {
+    "id": "c-1112-fed",
+    "date": "2026-11-12",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "联储讲话：Hammack、Goolsbee、Daly、Schmid、Williams",
+    "detail": "Hammack 是 10 月会议两位异议者之一，这是她在 CPI 之后第一次公开讲话。时间来自二手日历。",
+    "src": "cal-kiplinger"
+  },
+  {
+    "id": "c-1113-ppi",
+    "date": "2026-11-13",
+    "entity": "fed",
+    "kind": "data",
+    "title": "10 月 PPI（美东 8:30）",
+    "detail": "当天还有 Bowman、Daly 讲话；Jefferson 或 Collins 是否讲话，两个日历不一致。",
+    "src": "cal-fedratecalc"
+  },
+  {
+    "id": "c-1113-ant-dimon",
+    "date": "2026-11-13",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Amodei 与 Jamie Dimon 直播对谈",
+    "detail": "路演期间的公开对谈，时间和形式来自二手报道。",
+    "src": "ant-dimon-bt"
+  },
+  {
+    "id": "c-1117-retail",
+    "date": "2026-11-17",
+    "entity": "fed",
+    "kind": "data",
+    "title": "10 月零售销售（美东 8:30）",
+    "src": "cal-fedratecalc"
+  },
+  {
+    "id": "c-1117-nvda",
+    "date": "2026-11-17",
+    "entity": "nvda",
+    "kind": "earnings",
+    "title": "Nvidia FQ3 财报（盘后）",
+    "detail": "公司指引 $108B ±2%，一致预期约 $108.9–111.4B。11 月 12 日的公告确认日期不变，这是临时 CEO 上任后的第一份财报。同时看 Q4 毛利率展望和董事会调查的进展说明。",
+    "src": "nvda-ig"
+  },
+  {
+    "id": "c-1118-minutes",
+    "date": "2026-11-18",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "FOMC 10 月会议纪要（美东 14:00）",
+    "detail": "能看到两票异议背后的讨论范围。部分日历标为暂定。",
+    "src": "cal-fedratecalc"
+  },
+  {
+    "id": "c-1118-ant-price",
+    "date": "2026-11-18",
+    "dateNote": "",
+    "entity": "anthropic",
+    "kind": "deal",
+    "title": "Anthropic IPO 定价",
+    "detail": "对照 $70–78 区间：落在区间内、上调还是下调。",
+    "src": "s1a-abc"
+  },
+  {
+    "id": "c-1119-ant-list",
+    "date": "2026-11-19",
+    "dateNote": "",
+    "entity": "anthropic",
+    "kind": "deal",
+    "title": "Anthropic 以 ANT 在纳斯达克开始交易",
+    "detail": "上市后 Amazon、Google 所持股份有了每日市价。",
+    "src": "s1a-abc"
+  },
+  {
+    "id": "c-1125-pce",
+    "date": "2026-11-25",
+    "entity": "fed",
+    "kind": "data",
+    "title": "10 月 PCE 与 Q3 GDP 第二次估计（美东 8:30）",
+    "detail": "12 月会议前最后一个主要通胀读数。",
+    "src": "cal-fedratecalc"
+  },
+  {
+    "id": "c-1209-fomc",
+    "date": "2026-12-09",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "FOMC 利率决议（美东 14:00）",
+    "detail": "对照 Waller、Logan 的表态和隐含概率：不加、25bp 还是 50bp。",
+    "src": "cnbc-fomc"
+  },
+  {
+    "id": "c-1209-avgo",
+    "date": "2026-12-09",
+    "dateNote": "已于 12 月 9 日盘后发布",
+    "entity": "avgo",
+    "kind": "earnings",
+    "title": "Broadcom FQ4 财报",
+    "detail": "指引：营收约 $34.8B，AI 半导体 $21.7B。看是否披露对 Anthropic 的订单和担保口径。",
+    "src": "avgo-mb"
+  },
+  {
+    "id": "c-1210-tsm",
+    "date": "2026-12-10",
+    "dateNote": "已于 12 月 10 日公布：NT$561.91B",
+    "entity": "tsm",
+    "kind": "data",
+    "title": "TSMC 11 月营收",
+    "detail": "对照 Q4 指引 $52.3–54.3B 的进度。",
+    "src": "tsm-6k"
+  },
+  {
+    "id": "c-orcl-q2",
+    "date": "2026-12-14",
+    "dateNote": "12 月 14 日盘后发布",
+    "entity": "orcl",
+    "kind": "earnings",
+    "title": "Oracle FQ2 财报",
+    "detail": "看 RPO、capex 进度和债务。",
+    "src": "orcl-call"
+  },
+  {
+    "id": "c-mu-earn",
+    "date": "2026-12-17",
+    "dateNote": "已于 12 月 17 日盘后发布",
+    "entity": "mu",
+    "kind": "earnings",
+    "title": "Micron FQ1 财报",
+    "detail": "看 DRAM / HBM 合约价和 capex。",
+    "src": "sw-mu-q1-1217"
+  },
+  {
+    "id": "c-openai-t2",
+    "date": "",
+    "dateNote": "无时间表",
+    "entity": "openai",
+    "kind": "deal",
+    "title": "OpenAI 本轮第二笔（至多约 $9B）是否交割",
+    "src": "openai-bbg"
+  },
+  {
+    "id": "c-nvda-probe",
+    "date": "",
+    "dateNote": "分析师预计 4–6 周",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 董事会调查结论",
+    "src": "nvda-ti"
+  },
+  {
+    "id": "c-nvda-ceo",
+    "date": "2026-11-23",
+    "dateNote": "无时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 正式 CEO 人选",
+    "detail": "11 月 23 日董事会一致投票恢复黄仁勋总裁兼 CEO 职务，Kress 继续任 CFO。",
+    "src": "g-1004496150"
+  },
+  {
+    "id": "c-spcx-q4",
+    "date": "",
+    "dateNote": "Q4 财报，日期未公布",
+    "entity": "spacex",
+    "kind": "earnings",
+    "title": "SpaceX 年底名义算力是否到 2.5–3GW",
+    "detail": "对照 Q3 电话会给出的年底目标；Q3 末是 1.7GW。",
+    "src": "spcx-q3-stcn"
+  },
+  {
+    "id": "c-ant-rating",
+    "date": "",
+    "dateNote": "无时间表",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 首次正式信用评级",
+    "detail": "对照 Blackstone 预期的 BB 区间。",
+    "src": "wsjcn-blackstone"
+  },
+  {
+    "id": "c-crwv-cds",
+    "date": "",
+    "dateNote": "待补数据",
+    "entity": "crwv",
+    "kind": "data",
+    "title": "CoreWeave 财报后的 CDS 和票据收益率读数",
+    "detail": "财报前约 1,135bp / 15.5%。财报后的报价还没取到。"
+  },
+  {
+    "id": "c-g-1004387853",
+    "date": "2026-12-15",
+    "dateNote": "报道称最早 11 月 16 日当周启动银团",
+    "entity": "crwv",
+    "kind": "deal",
+    "title": "CoreWeave 投资级贷款是否签约，定价多少",
+    "src": "g-1004387853"
+  },
+  {
+    "id": "c-g-1004499128",
+    "date": "",
+    "dateNote": "Q4 财报，日期未公布",
+    "entity": "nbis",
+    "kind": "earnings",
+    "title": "Nebius 2026 年 capex 是否落在约 $27B，2027 年展望是否调整",
+    "src": "g-1004499128"
+  },
+  {
+    "id": "c-g-1004496314",
+    "date": "",
+    "dateNote": "无时间表",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 与 Fermi 的长期租约是否签署",
+    "src": "g-1004496314"
+  },
+  {
+    "id": "c-g-1004544420",
+    "date": "",
+    "dateNote": "半年一期，下一期日期未公布",
+    "entity": "credit",
+    "kind": "other",
+    "title": "美联储下一期《金融稳定报告》",
+    "src": "g-1004544420"
+  },
+  {
+    "id": "c-g-1004406546",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "tsm",
+    "kind": "other",
+    "title": "TSMC 5 亿美元创投基金正式设立进展",
+    "src": "g-1004406546"
+  },
+  {
+    "id": "c-g-1004544894",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "openai",
+    "kind": "other",
+    "title": "旧金山高等法院对暂停前沿模型研发诉讼的首次程序安排",
+    "src": "g-1004544894"
+  },
+  {
+    "id": "c-1119-dc-loans",
+    "date": "2026-11-19",
+    "entity": "credit",
+    "kind": "deal",
+    "title": "约 $500M 数据中心贷款包竞价截止",
+    "detail": "含 Stargate 新墨西哥工地的一笔 $25M。",
+    "src": "orcl-loans-bbg"
+  },
+  {
+    "id": "c-1201-nvda-house",
+    "date": "2026-12-01",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "众议院三个委员会要求黄仁勋闭门问询",
+    "detail": "委员会提出的日期，报道称双方仍在协商。次日问询 Nvidia 总法律顾问。",
+    "src": "nvda-congress-abc"
+  },
+  {
+    "id": "c-1203-nvda-senate",
+    "date": "2026-12-03",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "参议院银行委员会听证，要求黄仁勋出席",
+    "detail": "主席 Tim Scott 表示不出席将动用传票。",
+    "src": "nvda-congress-abc"
+  },
+  {
+    "id": "c-msft-pir",
+    "date": "2026-11-16",
+    "dateNote": "Microsoft 11 月 16 日已披露事故原因（见 ch-g-1004651405），正式复盘文件未核实",
+    "entity": "msft",
+    "kind": "other",
+    "title": "Microsoft 对 11 月 12 日服务中断的复盘",
+    "detail": "Microsoft 称将复盘事故和预防措施，没有给时间。",
+    "src": "msft-outage-aj"
+  },
+  {
+    "id": "c-spcx-b22",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "星舰助推器回收中止的原因",
+    "detail": "SpaceX 称根本原因仍在调查。",
+    "src": "spcx-ift15-spo"
+  },
+  {
+    "id": "c-spcx-ift16",
+    "date": "2026-12-20",
+    "dateNote": "最早当天发射；SpaceX 称 12 月内最多尝试三次",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "星舰第 16 次试飞",
+    "detail": "看是否再次尝试回收助推器。",
+    "src": "sw-spacex-ift16-1219"
+  },
+  {
+    "id": "c-spcx-tsla",
+    "date": "2026-12-07",
+    "dateNote": "",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX 与特斯拉是否宣布合并",
+    "detail": "特斯拉 12 月 3 日开年度股东大会。",
+    "src": "spcx-tsla-bbg"
+  },
+  {
+    "id": "c-g-1004545133",
+    "date": "",
+    "dateNote": "日期未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美国国会年度国防授权法案最终版本是否保留芯片出口审查条款",
+    "src": "g-1004545133"
+  },
+  {
+    "id": "c-g-1004546966",
+    "date": "",
+    "dateNote": "约 2027 年 1 月中旬（决定后 60 天）",
+    "entity": "meta",
+    "kind": "other",
+    "title": "Meta 整改期限届满；上诉进展",
+    "src": "g-1004546966"
+  },
+  {
+    "id": "c-g-1004555126",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "联合发射联盟火神火箭事故原因调查",
+    "src": "g-1004555126"
+  },
+  {
+    "id": "c-g-1004555546",
+    "date": "",
+    "dateNote": "日期未公布",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "Samsung 为 SpaceX 生产卫星芯片的官方确认或合同细节",
+    "src": "g-1004555546"
+  },
+  {
+    "id": "c-g-1004556645",
+    "date": "2026-11-18",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 临时 CEO Kress 召开全员员工大会",
+    "src": "g-1004556645"
+  },
+  {
+    "id": "c-g-1004564751",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "googl",
+    "kind": "deal",
+    "title": "Google、OpenAI 或 Anthropic 是否官方确认 2028–2029 年 TPU 订单与规模",
+    "src": "g-1004564751"
+  },
+  {
+    "id": "c-g-1004574478",
+    "date": "",
+    "dateNote": "协议持续至 2033 年 12 月 31 日，分阶段投产，具体时点未在截断报道中披露",
+    "entity": "tsm",
+    "kind": "deal",
+    "title": "TSMC 与 Xintec 先进封装外包协议投产进展与金额披露",
+    "src": "g-1004574478"
+  },
+  {
+    "id": "c-g-1004574242",
+    "date": "",
+    "dateNote": "报道称预计将在下周（11 月 16 日当周）公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "特朗普政府是否正式公布 AI“国家冠军”企业名单",
+    "src": "g-1004574242"
+  },
+  {
+    "id": "c-g-1004580189",
+    "date": "",
+    "dateNote": "未公布，后续关注 TSMC 官方回应或财报说明",
+    "entity": "tsm",
+    "kind": "other",
+    "title": "TSMC 是否官方确认客户信用额度及预付款政策",
+    "src": "g-1004580189"
+  },
+  {
+    "id": "c-g-1004604551",
+    "date": "",
+    "dateNote": "贝森特要求 10 天内回应（报道日期 2026-11-16）",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 董事会及外部法律顾问回应贝森特问询",
+    "src": "g-1004604551"
+  },
+  {
+    "id": "c-g-1004617976",
+    "date": "",
+    "dateNote": "报道未公布交割时间表",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 与 Blackstone Digital Infrastructure Trust 数据中心售租交易交割进展",
+    "src": "g-1004617976"
+  },
+  {
+    "id": "c-g-1004618807",
+    "date": "2026-11-16",
+    "entity": "meta",
+    "kind": "other",
+    "title": "加拿大参议院委员会就 C-22 法案举行听证会",
+    "src": "g-1004618807"
+  },
+  {
+    "id": "c-g-1004623042",
+    "date": "2026-12-07",
+    "entity": "mu",
+    "kind": "other",
+    "title": "Micron 等三家内存商就 DRAM 反垄断诉讼提交答辩状",
+    "src": "g-1004623042"
+  },
+  {
+    "id": "c-g-1004625711",
+    "date": "",
+    "dateNote": "日期未公布，待美商务部发布正式文件或后续报道披露",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美商务部堵住第三国租用 Nvidia 算力漏洞的具体规则与文件",
+    "src": "g-1004625711"
+  },
+  {
+    "id": "c-g-1004627448",
+    "date": "",
+    "dateNote": "预计在后续财报或官方公告中披露，时间未公布",
+    "entity": "amd",
+    "kind": "deal",
+    "title": "AMD 收购 World Labs 后的整合及交易金额披露",
+    "src": "g-1004627448"
+  },
+  {
+    "id": "c-g-1004627153",
+    "date": "",
+    "dateNote": "报道未提及时间表，待完整报道或官方回应",
+    "entity": "openai",
+    "kind": "deal",
+    "title": "OpenAI 潜在 50 亿美元以上收购动向的进一步披露或官方回应",
+    "src": "g-1004627153"
+  },
+  {
+    "id": "c-g-1004636255",
+    "date": "",
+    "dateNote": "预计 2027 年上半年开始投入使用，2028 年初完成全面部署",
+    "entity": "openai",
+    "kind": "deal",
+    "title": "TensorWave 为 OpenAI 部署 457MW AMD 算力开始投运",
+    "src": "g-1004636255"
+  },
+  {
+    "id": "c-g-1004639797",
+    "date": "",
+    "dateNote": "研报未公布建设时间表，待公司公告或财报披露",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 得州与亚利桑那州超算设施投资及建设进展披露",
+    "src": "g-1004639797"
+  },
+  {
+    "id": "c-g-1004640664",
+    "date": "",
+    "dateNote": "报道仅提及计划于 2027 年进一步扩大评估范围，未公布首阶段报告发布时间",
+    "entity": "openai",
+    "kind": "other",
+    "title": "OpenAI 嵌入式 AI 安全评估报告发布及 2027 年扩围进展",
+    "src": "g-1004640664"
+  },
+  {
+    "id": "c-g-1004641581",
+    "date": "",
+    "dateNote": "报道未公布发行或定价日期，尚处初步债券文件阶段",
+    "entity": "googl",
+    "kind": "deal",
+    "title": "Alphabet 合计 30 亿美元预付能源债券发行定价与交割进展",
+    "src": "g-1004641581"
+  },
+  {
+    "id": "c-g-1004654291",
+    "date": "",
+    "dateNote": "待后续财报或官方公告披露，时间未公布",
+    "entity": "amd",
+    "kind": "other",
+    "title": "AMD 披露 Lux 超算及相关政府项目后续进展或收入贡献",
+    "src": "g-1004654291"
+  },
+  {
+    "id": "c-g-1004664042",
+    "date": "",
+    "dateNote": "未公布具体发包时间表，待后续官方合同文件或财报披露",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX NSSL 第三阶段第二通道 9.85 亿美元合同修订具体执行与发包明细",
+    "src": "g-1004664042"
+  },
+  {
+    "id": "c-g-1004661492",
+    "date": "",
+    "dateNote": "预计随下一季度 13F 文件或季度财报披露，具体日期未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 下季度 SEC 持仓文件披露对 SpaceX 等持股变动",
+    "src": "g-1004661492"
+  },
+  {
+    "id": "c-g-1004656654",
+    "date": "",
+    "dateNote": "诉状刚于 2026-11-16 提交至旧金山高等法院，具体开庭及排期尚未公布",
+    "entity": "openai",
+    "kind": "other",
+    "title": "加州总检察长诉 OpenAI 案法院程序安排及公司回应",
+    "src": "g-1004656654"
+  },
+  {
+    "id": "c-g-1004665339",
+    "date": "2026-12-02",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 总法律顾问泰特出席众议院委员会闭门作证",
+    "src": "g-1004665339"
+  },
+  {
+    "id": "c-g-1004672693",
+    "date": "2026-12-11",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 是否纳入罗素 1000 指数",
+    "src": "g-1004672693"
+  },
+  {
+    "id": "c-g-1004711852",
+    "date": "",
+    "dateNote": "未公布，关注 TSMC 后续财报会或官方说明",
+    "entity": "tsm",
+    "kind": "other",
+    "title": "TSMC 是否官方确认明年代工价格调整",
+    "src": "g-1004711852"
+  },
+  {
+    "id": "c-g-1004717853",
+    "date": "",
+    "dateNote": "半年一期，下一期约 2027 年上半年，日期未公布",
+    "entity": "fed",
+    "kind": "other",
+    "title": "美联储下一期《金融稳定报告》",
+    "src": "g-1004717853"
+  },
+  {
+    "id": "c-g-1004721828",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美司法部对 Megaspeed 刑事调查的进展",
+    "src": "g-1004721828"
+  },
+  {
+    "id": "c-g-1004759291",
+    "date": "",
+    "dateNote": "未公布，待官方发布或后续报道",
+    "entity": "googl",
+    "kind": "other",
+    "title": "特朗普政府对华数据中心限制措施的正式文件或具体规则",
+    "src": "g-1004759291"
+  },
+  {
+    "id": "c-g-1004777324",
+    "date": "2026-12-01",
+    "dateNote": "报道未写明日期；已有众议院 12 月 1 日问询和参议院 12 月 3 日听证两个安排",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "黄仁勋出席国会委员会",
+    "src": "g-1004777324"
+  },
+  {
+    "id": "c-g-1004785404",
+    "date": "2026-11-20",
+    "dateNote": "",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX AI 芯片债务是否发行，首批规模与定价",
+    "src": "g-1004785404"
+  },
+  {
+    "id": "c-g-1004794951",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "加州总检察长对 Nvidia 事件审查的进展",
+    "src": "g-1004794951"
+  },
+  {
+    "id": "c-g-1004797452",
+    "date": "",
+    "dateNote": "未公布，待报告全文或公司回应",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Muddy Waters Nvidia 报告内容及 Nvidia 回应",
+    "src": "g-1004797452"
+  },
+  {
+    "id": "c-g-1004801799",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "SEC 对 Nvidia 民事调查的进展或公司回应",
+    "src": "g-1004801799"
+  },
+  {
+    "id": "c-g-1004809381",
+    "date": "2026-12-09",
+    "dateNote": "公司称未来几周；报道称截止期限为 12 月初",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 提交 FQ3 10-Q 文件",
+    "src": "g-1004809381",
+    "detail": "12 月 9 日盘后提交，此前数据未重述。"
+  },
+  {
+    "id": "c-g-1004808771",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "googl",
+    "kind": "other",
+    "title": "加州 DMV 对 Waymo 高速路运营限制的后续决定",
+    "src": "g-1004808771"
+  },
+  {
+    "id": "c-g-1004803821",
+    "date": "",
+    "dateNote": "待查阅文件原文",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 11 月 17 日 8-K 所涉事项",
+    "src": "g-1004803821"
+  },
+  {
+    "id": "c-g-1004812054",
+    "date": "",
+    "dateNote": "日期未公布",
+    "entity": "nvda",
+    "kind": "earnings",
+    "title": "Nvidia FQ4 财报",
+    "src": "g-1004812054"
+  },
+  {
+    "id": "c-g-1004811947",
+    "date": "2026-12-14",
+    "entity": "fed",
+    "kind": "other",
+    "title": "白宫调查委员会就库克理事举行听证",
+    "src": "g-1004811947"
+  },
+  {
+    "id": "c-g-1004822499",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "中方是否公布针对美方芯片出口管制新规的具体反制措施",
+    "src": "g-1004822499"
+  },
+  {
+    "id": "c-g-1004828097",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "马来西亚 MCMC 是否对 Anthropic 采取法律行动",
+    "src": "g-1004828097"
+  },
+  {
+    "id": "c-g-1004863589",
+    "date": "",
+    "dateNote": "报道未给出时间表",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "Amazon 印度 70 亿美元可再生能源追加投资的项目落地进展",
+    "src": "g-1004863589"
+  },
+  {
+    "id": "c-g-1004868319",
+    "date": "",
+    "dateNote": "预计 2027 年下半年启动生产，新增产能目标 2028 年第三季度落地",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "景硕面向 Nvidia 的 ABF 基板新增产能启动生产",
+    "src": "g-1004868319"
+  },
+  {
+    "id": "c-g-1004882521",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "黄仁勋是否提名 Nvidia 董事候选人",
+    "src": "g-1004882521"
+  },
+  {
+    "id": "c-g-1004882935",
+    "date": "",
+    "dateNote": "下一次季度财报，日期未公布",
+    "entity": "amd",
+    "kind": "earnings",
+    "title": "AMD 下一次财报：数据中心营收占比与 2027 年展望",
+    "src": "g-1004882935"
+  },
+  {
+    "id": "c-g-1004899805",
+    "date": "",
+    "dateNote": "报道称最早 2030 年",
+    "entity": "googl",
+    "kind": "deal",
+    "title": "Quaise Project Obsidian 开始向 Google 供电",
+    "src": "g-1004899805"
+  },
+  {
+    "id": "c-g-1004914370",
+    "date": "",
+    "dateNote": "报道未给出时间表",
+    "entity": "msft",
+    "kind": "deal",
+    "title": "Microsoft 与字节跳动 5 亿美元 AI 交易是否签署",
+    "src": "g-1004914370"
+  },
+  {
+    "id": "c-g-1004929362",
+    "date": "",
+    "dateNote": "公告未给出时间表",
+    "entity": "msft",
+    "kind": "deal",
+    "title": "Microsoft 与 Intel 长期协议的金额、期限和产能细节披露",
+    "src": "g-1004929362"
+  },
+  {
+    "id": "c-g-1004954005-2",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 是否回应五州官员的要求",
+    "src": "g-1004954005-2"
+  },
+  {
+    "id": "c-g-1004960720",
+    "date": "",
+    "dateNote": "McBee 称合同明年到期，具体时间未公布",
+    "entity": "crwv",
+    "kind": "other",
+    "title": "CoreWeave 明年到期的 13 万颗 GPU 重新签约的价格与进展",
+    "src": "g-1004960720"
+  },
+  {
+    "id": "c-g-1004981921",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "Anthropic 与 SpaceX 是否签署追加算力租约",
+    "src": "g-1004981921"
+  },
+  {
+    "id": "c-g-1004975240",
+    "date": "",
+    "dateNote": "报道称明年 4 月",
+    "entity": "meta",
+    "kind": "other",
+    "title": "Meta C 类股发行计划股东诉讼聆讯",
+    "src": "g-1004975240"
+  },
+  {
+    "id": "c-g-1004987283",
+    "date": "",
+    "dateNote": "报道称预计最快明年完成",
+    "entity": "nvda",
+    "kind": "deal",
+    "title": "Nvidia 融资计划首笔以芯片为抵押的客户融资交易是否完成",
+    "src": "g-1004987283"
+  },
+  {
+    "id": "c-g-1004995036",
+    "date": "",
+    "dateNote": "Q4 财报，日期未公布",
+    "entity": "amzn",
+    "kind": "earnings",
+    "title": "Amazon Q4 财报：2027 年资本开支指引",
+    "src": "g-1004995036"
+  },
+  {
+    "id": "c-g-1005021462",
+    "date": "2026-12-04",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 纳入恒生港美科技指数生效",
+    "src": "g-1005021462"
+  },
+  {
+    "id": "c-g-1005028785",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美商务部或 Nvidia 对 H200 对华出口许可审批报道的进一步回应",
+    "src": "g-1005028785"
+  },
+  {
+    "id": "c-g-1005024628",
+    "date": "",
+    "dateNote": "报道未给出发行日期",
+    "entity": "credit",
+    "kind": "deal",
+    "title": "Blue Owl Amazon 租约数据中心 CMBS 是否发行及最终定价",
+    "src": "g-1005024628"
+  },
+  {
+    "id": "c-g-1005030957",
+    "date": "",
+    "dateNote": "未公布，待 TSMC 回应或 FT 完整报道",
+    "entity": "tsm",
+    "kind": "other",
+    "title": "TSMC 是否官方确认暂停向中国客户发运部分芯片",
+    "src": "g-1005030957"
+  },
+  {
+    "id": "c-g-1005032071",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "msft",
+    "kind": "other",
+    "title": "Microsoft 是否披露自愿离职计划的接受人数",
+    "src": "g-1005032071"
+  },
+  {
+    "id": "c-g-1005042643",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 得州 $24 billion 数据中心及电厂项目是否继续推进",
+    "src": "g-1005042643"
+  },
+  {
+    "id": "c-g-1005044195-2",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "openai",
+    "kind": "other",
+    "title": "亚利桑那州对 OpenAI 等公司刑事调查的进展或公司回应",
+    "src": "g-1005044195-2"
+  },
+  {
+    "id": "c-g-1005044195-3",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美方是否正式调整 Nvidia Blackwell 芯片的出口限制",
+    "src": "g-1005044195-3"
+  },
+  {
+    "id": "c-g-1005044195-4",
+    "date": "",
+    "dateNote": "报道称 12 月",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 12 月员工加薪和额外股权授予是否落实",
+    "src": "g-1005044195-4"
+  },
+  {
+    "id": "c-g-1005052520",
+    "date": "2026-11-24",
+    "dateNote": "",
+    "entity": "anthropic",
+    "kind": "deal",
+    "title": "Anthropic $26 billion 私募是否完成及认购方名单",
+    "src": "g-1005052520"
+  },
+  {
+    "id": "c-g-1005052994-2",
+    "date": "",
+    "dateNote": "每周发布，下一期约一周后，报道未写明日期",
+    "entity": "fed",
+    "kind": "data",
+    "title": "下一期每周申领失业金人数",
+    "src": "g-1005052994-2"
+  },
+  {
+    "id": "c-g-1005063489",
+    "date": "",
+    "dateNote": "未公布，待报告全文或公司回应",
+    "entity": "amd",
+    "kind": "other",
+    "title": "Hunterbrook 的 AMD 报告内容及 AMD 回应",
+    "src": "g-1005063489"
+  },
+  {
+    "id": "c-g-1005062568",
+    "date": "",
+    "dateNote": "目标 2029 年第一季度",
+    "entity": "googl",
+    "kind": "other",
+    "title": "Google Project Suncatcher 算力卫星由“新格伦”火箭发射",
+    "src": "g-1005062568"
+  },
+  {
+    "id": "c-g-1005064848-2",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Amazon、Google 在 Anthropic 上市后披露的持股比例",
+    "src": "g-1005064848-2"
+  },
+  {
+    "id": "c-g-1005065690",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "FTC 诉 Amazon 广告竞价案的法院程序进展或 Amazon 回应",
+    "src": "g-1005065690"
+  },
+  {
+    "id": "c-g-1005070587",
+    "date": "",
+    "dateNote": "上市后首份财报，日期未公布",
+    "entity": "anthropic",
+    "kind": "earnings",
+    "title": "Anthropic 上市后首份财报披露的现金余额",
+    "src": "g-1005070587"
+  },
+  {
+    "id": "c-g-1005074095",
+    "date": "2026-11-20",
+    "entity": "anthropic",
+    "kind": "deal",
+    "title": "Anthropic IPO 发行交割；承销商是否行使最多 147 million 股增购选择权",
+    "src": "g-1005074095"
+  },
+  {
+    "id": "c-g-1005079280",
+    "date": "",
+    "dateNote": "报道称计划 2027 年或更早上市，公开递交日期未公布",
+    "entity": "openai",
+    "kind": "deal",
+    "title": "OpenAI 是否公开递交招股书",
+    "src": "g-1005079280"
+  },
+  {
+    "id": "c-g-1005087099",
+    "date": "2026-12-01",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 纳入 MSCI 全球标准指数生效",
+    "src": "g-1005087099"
+  },
+  {
+    "id": "c-g-1005088135",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "crwv",
+    "kind": "other",
+    "title": "黄仁勋基金会 3.5 亿美元 CoreWeave 算力承诺的后续支出披露",
+    "src": "g-1005088135"
+  },
+  {
+    "id": "c-g-1005093210",
+    "date": "",
+    "dateNote": "报道未给出时间表",
+    "entity": "nvda",
+    "kind": "deal",
+    "title": "Nvidia 收购 Inception 是否签署或获官方确认",
+    "src": "g-1005093210"
+  },
+  {
+    "id": "c-g-1005131991",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX“土星计划”最终文件是否写入抵押芯片的限制条款",
+    "src": "g-1005131991"
+  },
+  {
+    "id": "c-g-1005145439",
+    "date": "",
+    "dateNote": "未公布时间表，待 Google、Broadcom 或内存厂商财报及公告披露",
+    "entity": "googl",
+    "kind": "deal",
+    "title": "Google 与 Broadcom、联发科及内存厂商就 TPU 与 HBM 直接采购的官方确认或合同披露",
+    "src": "g-1005145439"
+  },
+  {
+    "id": "c-g-1005141681-2",
+    "date": "",
+    "dateNote": "上市后首份财报，日期未公布",
+    "entity": "anthropic",
+    "kind": "earnings",
+    "title": "Anthropic 上市后首份财报披露算力合同履约及短期支出进展",
+    "src": "g-1005141681-2"
+  },
+  {
+    "id": "c-g-1005141681-3",
+    "date": "",
+    "dateNote": "未公布具体交付日期，待后续财报或公司公告披露",
+    "entity": "anthropic",
+    "kind": "deal",
+    "title": "Anthropic 与 OnePWR 1.7GW 天然气发电机组交付及数据中心供电投运进展",
+    "src": "g-1005141681-3"
+  },
+  {
+    "id": "c-g-1005176262",
+    "date": "2026-12-21",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 纳入 FTSE 全球股票指数系列生效",
+    "src": "g-1005176262"
+  },
+  {
+    "id": "c-g-1005179560",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "tsm",
+    "kind": "other",
+    "title": "TSMC 后续披露对 Element Labs 的持股或追加投资",
+    "src": "g-1005179560"
+  },
+  {
+    "id": "c-g-1005185209",
+    "date": "2026-12-01",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 向众议院民主党议员提交文件并答复问题的期限",
+    "src": "g-1005185209"
+  },
+  {
+    "id": "c-g-1005190062",
+    "date": "2026-11-24",
+    "entity": "googl",
+    "kind": "deal",
+    "title": "Alphabet 60 亿加元债券交割",
+    "src": "g-1005190062"
+  },
+  {
+    "id": "c-g-1005214503",
+    "date": "",
+    "dateNote": "新闻稿称预计 2027 年上半年",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX GPU 融资对应的 GPU 交付及租约起算",
+    "src": "g-1005214503"
+  },
+  {
+    "id": "c-g-1005215700",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "美国国防部或 Anthropic 就供应链风险表态的正式说明或回应",
+    "src": "g-1005215700"
+  },
+  {
+    "id": "c-g-1005219248",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Alpöge 的黎曼猜想证明是否通过数学界验证",
+    "src": "g-1005219248"
+  },
+  {
+    "id": "c-g-1005223807-3",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "chain",
+    "kind": "other",
+    "title": "特朗普关于美企境外建数据中心禁令或征税的正式文件或措施",
+    "src": "g-1005223807-3"
+  },
+  {
+    "id": "c-g-1005228717-2",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美司法部对 Nvidia 收购 Hugging Face 审查的进展",
+    "src": "g-1005228717-2"
+  },
+  {
+    "id": "c-g-1005229649",
+    "date": "",
+    "dateNote": "待查阅文件原文",
+    "entity": "amd",
+    "kind": "other",
+    "title": "AMD 11 月 20 日 8-K 所涉事项",
+    "src": "g-1005229649"
+  },
+  {
+    "id": "c-g-1005229426",
+    "date": "2026-12-15",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 锁定期解禁一步，最多 303 million 股可出售",
+    "src": "g-1005229426"
+  },
+  {
+    "id": "c-g-1005230650",
+    "date": "2026-11-20",
+    "dateNote": "已查：Item 5.07 股东投票结果",
+    "entity": "orcl",
+    "kind": "other",
+    "title": "Oracle 11 月 20 日 8-K 所涉事项",
+    "src": "g-1005230650"
+  },
+  {
+    "id": "c-g-1005247064-2",
+    "date": "",
+    "dateNote": "未公布，待公司公告或财报文件披露",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 是否正式公布客户担保支持的新条件",
+    "src": "g-1005247064-2"
+  },
+  {
+    "id": "c-g-1005246952",
+    "date": "",
+    "dateNote": "报道未给出审批时间表",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Western Downs Digital Park 规划审批结果",
+    "src": "g-1005246952"
+  },
+  {
+    "id": "c-g-1005273631",
+    "date": "2026-11-23",
+    "dateNote": "Amazon 11 月 23 日宣布签约",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 收购 Decart 是否签约",
+    "src": "g-1005273631"
+  },
+  {
+    "id": "c-g-1005273853",
+    "date": "",
+    "dateNote": "Amazon、Google Q4 财报，日期未公布",
+    "entity": "anthropic",
+    "kind": "earnings",
+    "title": "Amazon、Google Q4 财报披露所持 Anthropic 股份的价值与持股比例",
+    "src": "g-1005273853"
+  },
+  {
+    "id": "c-g-1005276349",
+    "date": "",
+    "dateNote": "明年 1 月民主党掌控国会、海姆斯就任主席之后",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "海姆斯出任众议院情报委员会主席后是否对 SpaceX 项目设置“资金围栏”，以及 SpaceX 或马斯克的回应",
+    "src": "g-1005276349"
+  },
+  {
+    "id": "c-g-1005276947",
+    "date": "",
+    "dateNote": "每个交易日更新，报道没有给出具体验证日期",
+    "entity": "credit",
+    "kind": "data",
+    "title": "投资级 CDX 与现金 IG 利差后续读数",
+    "src": "g-1005276947"
+  },
+  {
+    "id": "c-g-1005287588",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "openai",
+    "kind": "other",
+    "title": "OpenAI 行业研发限制提议的具体方案及其他前沿开发者的回应",
+    "src": "g-1005287588"
+  },
+  {
+    "id": "c-g-1005334390",
+    "date": "",
+    "dateNote": "公司称未来几周",
+    "entity": "orcl",
+    "kind": "other",
+    "title": "Oracle 向 OpenAI 交付首批 Nvidia Vera Rubin 机架",
+    "src": "g-1005334390"
+  },
+  {
+    "id": "c-g-1005337400",
+    "date": "",
+    "dateNote": "公司称补救方案仍在制定，未公布时间",
+    "entity": "googl",
+    "kind": "other",
+    "title": "Waymo 封闭高速车道召回的补救方案",
+    "src": "g-1005337400"
+  },
+  {
+    "id": "c-g-1005354576",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "弗吉尼亚州、俄勒冈州诉 SpaceX（Grok）案的法院程序安排或公司回应",
+    "src": "g-1005354576"
+  },
+  {
+    "id": "c-g-1005366340",
+    "date": "2026-12-09",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "星际基地数据中心园区房产税减免及经济发展协议当地投票",
+    "src": "g-1005366340"
+  },
+  {
+    "id": "c-g-1005382238",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "fed",
+    "kind": "other",
+    "title": "美联储监察长办公室对鲍曼缄默期事件的调查结论",
+    "src": "g-1005382238"
+  },
+  {
+    "id": "c-g-1005396398",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "FAA 对 Amazon MK30 无人机密歇根事故的调查结论",
+    "src": "g-1005396398"
+  },
+  {
+    "id": "c-g-1005405962",
+    "date": "",
+    "dateNote": "报道未给出庭审时间表",
+    "entity": "openai",
+    "kind": "other",
+    "title": "OpenAI 前工程师阿尔福赞窃听案后续法院程序",
+    "src": "g-1005405962"
+  },
+  {
+    "id": "c-g-1005427646",
+    "date": "",
+    "dateNote": "未公布，待后续招股补充文件",
+    "entity": "amd",
+    "kind": "deal",
+    "title": "AMD 是否依据 S-3ASR 储架注册发行证券及规模",
+    "src": "g-1005427646"
+  },
+  {
+    "id": "c-g-1005448737",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "加列戈调查 Nvidia 公告前交易的要求是否获监管机构回应",
+    "src": "g-1005448737"
+  },
+  {
+    "id": "c-g-1005461958",
+    "date": "",
+    "dateNote": "未公布，待得州地方审批或 TSMC 公告",
+    "entity": "tsm",
+    "kind": "deal",
+    "title": "得州是否批准 TSMC 子公司 Brazos County 项目房产税减免，TSMC 是否确定选址",
+    "src": "g-1005461958"
+  },
+  {
+    "id": "c-g-1005479522",
+    "date": "",
+    "dateNote": "未公布，需满足包括监管批准在内的成交条件",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 收购 Decart 交割进展",
+    "src": "g-1005479522"
+  },
+  {
+    "id": "c-g-1005506914",
+    "date": "",
+    "dateNote": "未公布，待《联邦公报》或商务部公告",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美商务部公布被列入黑名单的 7 家公司名单及正式文件",
+    "src": "g-1005506914"
+  },
+  {
+    "id": "c-g-1005531972",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "deal",
+    "title": "美国政府是否就入股 Nvidia 提出正式方案",
+    "src": "g-1005531972"
+  },
+  {
+    "id": "c-g-1005570458",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "googl",
+    "kind": "other",
+    "title": "马来西亚通讯监管机构诉 Google（YouTube 有害内容）案的法院程序或 Google 回应",
+    "src": "g-1005570458"
+  },
+  {
+    "id": "c-g-1005583459",
+    "date": "2026-12-10",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "卢特尼克是否于 12 月 10 日出席 Nvidia 事件听证",
+    "src": "g-1005583459"
+  },
+  {
+    "id": "c-g-1005605336",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 对路透 Alice Huang 关联企业报道的回应",
+    "src": "g-1005605336"
+  },
+  {
+    "id": "c-g-1005613937",
+    "date": "2026-12-04",
+    "entity": "tsm",
+    "kind": "other",
+    "title": "TSMC 凤凰城工厂扩建项目动工仪式，特朗普是否出席",
+    "src": "g-1005613937"
+  },
+  {
+    "id": "c-g-1006572001",
+    "date": "2026-12-17",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "卢特尼克在参议院银行委员会就 Nvidia 事件作证",
+    "src": "g-1006572001"
+  },
+  {
+    "id": "c-g-1006553397",
+    "date": "",
+    "dateNote": "未公布，待后续 SEC 文件或财报披露",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX 与 Apollo 设备租赁的实际采购规模与设备交付",
+    "src": "g-1006553397"
+  },
+  {
+    "id": "c-g-1006547917",
+    "date": "",
+    "dateNote": "报道称最早 12 月，可能推迟至 2027 年 1 月",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "欧盟委员会是否对 Anthropic、OpenAI 启动正式调查程序",
+    "src": "g-1006547917"
+  },
+  {
+    "id": "c-g-1006556122",
+    "date": "2026-12-04",
+    "dateNote": "已查：完成 $13B 可转债发行",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "Amazon 12 月 4 日 8-K 所涉事项",
+    "src": "g-1006556122"
+  },
+  {
+    "id": "c-g-1005865531",
+    "date": "",
+    "dateNote": "标普称列入后 90 天内给出结论",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "标普对 Nvidia 负面观察的结论",
+    "src": "g-1005865531"
+  },
+  {
+    "id": "c-g-1005711930",
+    "date": "",
+    "dateNote": "通函未在抓取内容中给出会议日期",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Sunsuria 特别股东大会是否批准向 Amazon 出售土地",
+    "src": "g-1005711930"
+  },
+  {
+    "id": "c-1211-ndx",
+    "date": "2026-12-11",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "纳斯达克公布纳斯达克 100 年度成分股调整",
+    "detail": "纳斯达克 12 月 11 日盘后公布：Anthropic 纳入、CoreWeave 移出，12 月 21 日开盘前生效。",
+    "src": "ndx-ant-jpm"
+  },
+  {
+    "id": "c-g-1006586919",
+    "date": "",
+    "dateNote": "通常在 1 月中旬，日期未公布",
+    "entity": "tsm",
+    "kind": "earnings",
+    "title": "TSMC Q4 法说会对产能及设备供应的说明",
+    "src": "g-1006586919"
+  },
+  {
+    "id": "c-g-1006588054",
+    "date": "2027-03-15",
+    "entity": "googl",
+    "kind": "other",
+    "title": "Chrome 停止信任 P-256 根证书及中间 CA 密钥生效",
+    "src": "g-1006588054"
+  },
+  {
+    "id": "c-g-1006601090",
+    "date": "",
+    "dateNote": "约 2027 年 1 月初，报道未给出日期",
+    "entity": "nvda",
+    "kind": "data",
+    "title": "SemiAnalysis 下一期 B300/GB300 月度租赁价格读数",
+    "src": "g-1006601090"
+  },
+  {
+    "id": "c-g-1006605117",
+    "date": "",
+    "dateNote": "报道未给出时间表，OpenAI 尚未公布上线时间",
+    "entity": "openai",
+    "kind": "deal",
+    "title": "OpenAI 得州 Jalapeño 部署协议是否签署，SB Energy 建设融资是否敲定",
+    "src": "g-1006605117"
+  },
+  {
+    "id": "c-g-1006610461",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "NSA AI 密码学研究管控是否成为正式要求及执行机构",
+    "src": "g-1006610461"
+  },
+  {
+    "id": "c-g-1006612933",
+    "date": "2026-12-10",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "黄仁勋出席众议院情报委员会机密闭门会议",
+    "src": "g-1006612933"
+  },
+  {
+    "id": "c-g-1006612892",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "美司法部对 Alice Huang 的 FARA 调查进展",
+    "src": "g-1006612892"
+  },
+  {
+    "id": "c-g-1006619848",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 是否就该 GPU 驱动漏洞发布安全公告或补丁",
+    "src": "g-1006619848"
+  },
+  {
+    "id": "c-g-1006624495",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "tsm",
+    "kind": "deal",
+    "title": "TSMC 与索尼熊本图像传感器合资公司设立及出资进展",
+    "src": "g-1006624495"
+  },
+  {
+    "id": "c-g-1006622761",
+    "date": "2026-12-08",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX IPO 180 日禁售期届满",
+    "src": "g-1006622761"
+  },
+  {
+    "id": "c-g-1006659813",
+    "date": "2026-12-07",
+    "dateNote": "未公布，待后续招股补充文件",
+    "entity": "crwv",
+    "kind": "deal",
+    "title": "CoreWeave 是否依据 S-3ASR 储架注册发行证券及规模",
+    "src": "g-1006659813"
+  },
+  {
+    "id": "c-g-1006662513",
+    "date": "2026-12-07",
+    "dateNote": "报道未给出定价或交割日期",
+    "entity": "crwv",
+    "kind": "deal",
+    "title": "CoreWeave 股票及认股权证发行定价与交割",
+    "src": "g-1006662513"
+  },
+  {
+    "id": "c-g-1006678576",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX 与 Bloom Energy 是否签署燃料电池采购协议",
+    "src": "g-1006678576"
+  },
+  {
+    "id": "c-g-1006678489",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "openai",
+    "kind": "other",
+    "title": "OpenAI 第四季度营收及年化营收的进一步披露",
+    "src": "g-1006678489"
+  },
+  {
+    "id": "c-g-1006680416",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 是否发布 12 月 7 日 Claude 服务中断的复盘",
+    "src": "g-1006680416"
+  },
+  {
+    "id": "c-g-1006685322",
+    "date": "",
+    "dateNote": "未公布，待公司回应或具名媒体后续报道",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 或其供应商是否确认暂停出货及涉及范围",
+    "src": "g-1006685322"
+  },
+  {
+    "id": "c-g-1006687766",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 任命首位首席合规官",
+    "src": "g-1006687766"
+  },
+  {
+    "id": "c-g-1006689651",
+    "date": "",
+    "dateNote": "信件未写明回复期限，报道未给出时间",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 是否回应 Raskin 来信并提供数据中心保密协议",
+    "src": "g-1006689651"
+  },
+  {
+    "id": "c-g-1006698278",
+    "date": "",
+    "dateNote": "未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Jennis v. Huang 派生诉讼的法院程序安排或 Nvidia 回应",
+    "src": "g-1006698278"
+  },
+  {
+    "id": "c-g-1006705600",
+    "date": "",
+    "dateNote": "未公布，待公司公告或后续报道",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 是否官方确认 Redcar 数据中心项目及规模",
+    "src": "g-1006705600"
+  },
+  {
+    "id": "c-g-1006715995",
+    "date": "",
+    "dateNote": "公司称将继续评估现有协议，未给出时间",
+    "entity": "meta",
+    "kind": "other",
+    "title": "Meta 是否完成终止全部现行数据中心保密协议",
+    "src": "g-1006715995"
+  },
+  {
+    "id": "c-g-1006707941",
+    "date": "",
+    "dateNote": "信件回复期限报道未写明",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 是否回应 Blumenthal 关于宴会厅捐款的来信",
+    "src": "g-1006707941"
+  },
+  {
+    "id": "c-g-1007211841",
+    "date": "2027-01-27",
+    "dateNote": "美东 14:00 公布决议",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储 2027 年 1 月 FOMC 利率决议与沃勒投票立场",
+    "src": "g-1007211841"
+  },
+  {
+    "id": "c-g-1007211841-2",
+    "date": "2027-01-27",
+    "dateNote": "美东 14:00 公布决议",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储 2027 年 1 月 FOMC 利率决议与政策路径表态",
+    "src": "g-1007211841-2"
+  },
+  {
+    "id": "c-g-1007208583",
+    "date": "",
+    "dateNote": "报道未公布正式实施日期与受影响客户名单",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 区域云服务商芯片租赁与 Fleet Intelligence 核验模式实施进展",
+    "src": "g-1007208583"
+  },
+  {
+    "id": "c-g-1007207803",
+    "date": "2026-12-21",
+    "entity": "crwv",
+    "kind": "other",
+    "title": "CoreWeave 调出及 Anthropic 调入纳斯达克 100 指数生效",
+    "src": "g-1007207803"
+  },
+  {
+    "id": "c-g-1007196994",
+    "date": "2027-01-14",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储本轮储备管理购债月度周期结束（约 100 亿美元国库券）",
+    "src": "g-1007196994"
+  },
+  {
+    "id": "c-g-1007193321",
+    "date": "",
+    "dateNote": "报道未公布动工及投运时间表",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "Amazon 俄亥俄州 Sidney 30 亿美元数据中心园区建设及投运进展",
+    "src": "g-1007193321"
+  },
+  {
+    "id": "c-g-1007190880",
+    "date": "",
+    "dateNote": "报道未公布后续调查时间表",
+    "entity": "meta",
+    "kind": "other",
+    "title": "欧盟委员会对 Meta 反垄断调查及文件提交后续进展",
+    "src": "g-1007190880"
+  },
+  {
+    "id": "c-g-1007190300",
+    "date": "",
+    "dateNote": "无既定披露时间表",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX 与特斯拉是否进一步披露合并谈判终止详情",
+    "src": "g-1007190300"
+  },
+  {
+    "id": "c-g-1007182473",
+    "date": "",
+    "dateNote": "报道未公布复工或融资解决时间表",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Nscale 西弗吉尼亚州 Monarch 数据中心项目是否恢复建设",
+    "src": "g-1007182473"
+  },
+  {
+    "id": "c-g-1007180011",
+    "date": "",
+    "dateNote": "Relativity Space 目标于 2027 年年中首次发射 Terran R",
+    "entity": "amzn",
+    "kind": "other",
+    "title": "Relativity Space Terran R 首飞及 Amazon 发射合同履约",
+    "src": "g-1007180011"
+  },
+  {
+    "id": "c-g-1007175892",
+    "date": "2027-01-27",
+    "dateNote": "美东 14:00 公布决议",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储 2027 年 1 月 FOMC 利率决议",
+    "src": "g-1007175892"
+  },
+  {
+    "id": "c-g-1007175892-2",
+    "date": "2027-01-13",
+    "dateNote": "美东 8:30",
+    "entity": "fed",
+    "kind": "data",
+    "title": "美国 12 月 CPI 数据发布",
+    "src": "g-1007175892-2"
+  },
+  {
+    "id": "c-g-1007144567",
+    "date": "",
+    "dateNote": "待 Broadcom 后续财报或公开活动披露，日期未公布",
+    "entity": "avgo",
+    "kind": "earnings",
+    "title": "Broadcom 后续财报及会议对五大客户及新云渠道需求变化的披露",
+    "src": "g-1007144567"
+  },
+  {
+    "id": "c-g-1006949065",
+    "date": "2027-01-27",
+    "dateNote": "美东 14:00 公布决议",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "工作组在 1 月 FOMC 会议汇报沟通方式研究结果",
+    "src": "g-1006949065"
+  },
+  {
+    "id": "c-g-1007418441",
+    "date": "",
+    "dateNote": "报道未公布服务上线时间表，SpaceX 尚未回应",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 是否确认叙利亚星链运营许可及上线时间",
+    "src": "g-1007418441"
+  },
+  {
+    "id": "c-g-1007413836",
+    "date": "",
+    "dateNote": "报道未公布相关金额与披露时间表",
+    "entity": "nvda",
+    "kind": "earnings",
+    "title": "Nvidia 或 Meta 是否在财报或文件中披露 90 天芯片账期细节",
+    "src": "g-1007413836"
+  },
+  {
+    "id": "c-g-1007411240",
+    "date": "",
+    "dateNote": "预计明年春季或美联储正式公告时公布，具体日期未写明",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储官方公布国际金融司与运营及支付系统司人事变动",
+    "src": "g-1007411240"
+  },
+  {
+    "id": "c-g-1007408846",
+    "date": "",
+    "dateNote": "报道未公布披露时间表",
+    "entity": "nvda",
+    "kind": "earnings",
+    "title": "Nvidia 后续季报或投资文件是否披露对 Perplexity 出资金额",
+    "src": "g-1007408846"
+  },
+  {
+    "id": "c-g-1007407937",
+    "date": "",
+    "dateNote": "报道未公布官方确认时间表",
+    "entity": "nvda",
+    "kind": "earnings",
+    "title": "Nvidia 或 Amazon 后续财报披露应收账款及 364 天芯片账期条款",
+    "src": "g-1007407937"
+  },
+  {
+    "id": "c-g-1007402498",
+    "date": "",
+    "dateNote": "报道未公布具体行动时间表",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "参议院民主党人是否正式发出文件调取要求或启动相关调查",
+    "src": "g-1007402498"
+  },
+  {
+    "id": "c-g-1007401665",
+    "date": "",
+    "dateNote": "报道未公布官方调查时间表",
+    "entity": "msft",
+    "kind": "other",
+    "title": "Microsoft 及美方机构公布 IIS 漏洞攻击波及范围与调查进展",
+    "src": "g-1007401665"
+  },
+  {
+    "id": "c-g-1007375628",
+    "date": "",
+    "dateNote": "无既定披露时间表",
+    "entity": "orcl",
+    "kind": "earnings",
+    "title": "Oracle 后续财报或文件是否披露该转售新客户及合同规模",
+    "src": "g-1007375628"
+  },
+  {
+    "id": "c-g-1007375628-2",
+    "date": "2026-12-15",
+    "dateNote": "FQ2 10-Q 已于 12 月 15 日提交，明细未逐项核对",
+    "entity": "orcl",
+    "kind": "earnings",
+    "title": "Oracle FQ2 10-Q 或后续公告披露 420 亿美元新签合约明细及 RPO 变动",
+    "src": "g-1007375628-2"
+  },
+  {
+    "id": "c-g-1007361467",
+    "date": "",
+    "dateNote": "待得州新一届民主党政府上任后推进，具体时间未公布",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "得州新任民主党政府上台后是否正式启动对 SpaceX 监管特权与补贴的审查",
+    "src": "g-1007361467"
+  },
+  {
+    "id": "c-g-1007333017",
+    "date": "",
+    "dateNote": "待查阅 SEC 文件原文",
+    "entity": "crwv",
+    "kind": "other",
+    "title": "CoreWeave 12 月 14 日 8-K 所涉事项",
+    "src": "g-1007333017"
+  },
+  {
+    "id": "c-g-1007332198",
+    "date": "2026-12-14",
+    "dateNote": "已查：Item 2.02 FQ2 业绩新闻稿",
+    "entity": "orcl",
+    "kind": "other",
+    "title": "Oracle 12 月 14 日 8-K 所涉事项",
+    "src": "g-1007332198"
+  },
+  {
+    "id": "c-g-1007408070",
+    "date": "",
+    "dateNote": "未公布具体时间，待 Meta 收到正式裁决后决定",
+    "entity": "meta",
+    "kind": "other",
+    "title": "Meta 就法国 2.75 亿欧元反垄断罚款正式裁决的后续应对或上诉进展",
+    "src": "g-1007408070"
+  },
+  {
+    "id": "c-g-1007408070-2",
+    "date": "",
+    "dateNote": "报道仅提及周一发布临时命令，未公布后续正式裁决时间表",
+    "entity": "meta",
+    "kind": "other",
+    "title": "英国 CMA 对 Meta WhatsApp 开放 AI 智能体案的正式裁决或后续进展",
+    "src": "g-1007408070-2"
+  },
+  {
+    "id": "c-g-1007419548",
+    "date": "",
+    "dateNote": "报道未公布审查结论时间表",
+    "entity": "fed",
+    "kind": "other",
+    "title": "白宫三人委员会对美联储理事库克免职审查结果及后续进展",
+    "src": "g-1007419548"
+  },
+  {
+    "id": "c-g-1007420900",
+    "date": "",
+    "dateNote": "报道未公布该项目许可审批及资金支付的时间表",
+    "entity": "orcl",
+    "kind": "other",
+    "title": "Oracle 新墨西哥州数据中心项目审批及近 6 亿美元社区利益落实进展",
+    "src": "g-1007420900"
+  },
+  {
+    "id": "c-g-1007422762",
+    "date": "2026-12-15",
+    "dateNote": "FQ2 10-Q 已于 12 月 15 日提交，明细未逐项核对",
+    "entity": "orcl",
+    "kind": "earnings",
+    "title": "Oracle FQ2 10-Q 披露对供应商无条件采购义务明细",
+    "src": "g-1007422762"
+  },
+  {
+    "id": "c-g-1007422159-2",
+    "date": "",
+    "dateNote": "2027 年推进期间，待后续季报或公司公告披露",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 2027 年 10GW 算力建设进展与财报披露",
+    "src": "g-1007422159-2"
+  },
+  {
+    "id": "c-g-1007424011",
+    "date": "2026-12-15",
+    "dateNote": "FQ2 10-Q 已于 12 月 15 日提交，明细未逐项核对",
+    "entity": "orcl",
+    "kind": "earnings",
+    "title": "Oracle FQ2 10-Q 或后续财报披露至 2030 财年 AI 扩张客户预付款及供应商融资条款",
+    "src": "g-1007424011"
+  },
+  {
+    "id": "c-g-1007423052",
+    "date": "2027-01-14",
+    "dateNote": "美东 8:30",
+    "entity": "fed",
+    "kind": "data",
+    "title": "美国 12 月 PPI 数据发布",
+    "src": "g-1007423052"
+  },
+  {
+    "id": "c-g-1007423041",
+    "date": "",
+    "dateNote": "约 2027 年 3 月中旬；华尔街见闻称 3 月 11 日，公司未正式公告",
+    "entity": "orcl",
+    "kind": "earnings",
+    "title": "Oracle FQ3 财报：云营收增速及 Q3 指引兑现情况",
+    "src": "g-1007423041"
+  },
+  {
+    "id": "c-g-1007429303",
+    "date": "",
+    "dateNote": "每个交易日更新，报道未给出特定验证日期",
+    "entity": "orcl",
+    "kind": "data",
+    "title": "Oracle 5 年期 CDS 后续读数",
+    "src": "g-1007429303"
+  },
+  {
+    "id": "c-g-1007530605",
+    "date": "",
+    "dateNote": "未公布时间表，待后续报道或 Nvidia 回应",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "纽约州总检察长对 Nvidia 调查的进展或公司回应",
+    "src": "g-1007530605"
+  },
+  {
+    "id": "c-g-1007530106",
+    "date": "",
+    "dateNote": "未公布披露时间表，待后续财报或官方文件确认",
+    "entity": "nvda",
+    "kind": "deal",
+    "title": "Nvidia 或 Oracle 财报文件是否披露 157 亿美元、5.5% 利率设备融资协议",
+    "src": "g-1007530106"
+  },
+  {
+    "id": "c-g-1007527485",
+    "date": "",
+    "dateNote": "未公布，待欧盟委员会决定是否上诉",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "欧盟委员会是否就 Run:ai 审查程序裁决提出上诉",
+    "src": "g-1007527485"
+  },
+  {
+    "id": "c-g-1007525637",
+    "date": "",
+    "dateNote": "未来七年认购权行权期内，待后续财报或公告披露履约及归属进展",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "AWS 与意法半导体激光芯片协议履约及 1360 万股认购权归属进展",
+    "src": "g-1007525637"
+  },
+  {
+    "id": "c-g-1007504817",
+    "date": "",
+    "dateNote": "未公布，待 SpaceX 后续通报起火原因或测试安排是否受影响",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 星际基地 Massey's 测试点火灾原因及后续测试安排",
+    "src": "g-1007504817"
+  },
+  {
+    "id": "c-g-1007501323",
+    "date": "",
+    "dateNote": "未公布，待工商信息核实或 OpenAI 官方披露端侧硬件量产进展",
+    "entity": "openai",
+    "kind": "other",
+    "title": "OpenAI 在华子公司“奥链”官方确认及硬件供应链落地进展",
+    "src": "g-1007501323"
+  },
+  {
+    "id": "c-g-1007496257",
+    "date": "",
+    "dateNote": "未公布，待美国国会相关委员会是否采取进一步审查行动",
+    "entity": "openai",
+    "kind": "other",
+    "title": "美国国会是否就 AI 训练数据对华销售启动审查或立法程序",
+    "src": "g-1007496257"
+  },
+  {
+    "id": "c-g-1007462933",
+    "date": "",
+    "dateNote": "未公布开庭及排期时间表",
+    "entity": "meta",
+    "kind": "other",
+    "title": "密歇根州诉 Meta 欺诈广告案法院程序进展",
+    "src": "g-1007462933"
+  },
+  {
+    "id": "c-g-1007430511",
+    "date": "",
+    "dateNote": "季度数据，待 MSCI 后续季度私人信贷减记数据更新",
+    "entity": "pcredit",
+    "kind": "data",
+    "title": "MSCI 下一期私募软件贷款减记比例及私人信贷指数读数",
+    "src": "g-1007430511"
+  },
+  {
+    "id": "c-g-1007394554",
+    "date": "",
+    "dateNote": "未公布时间表，待 Intel 后续财报或官方说明先进封装产能及良率进展",
+    "entity": "intc",
+    "kind": "other",
+    "title": "Intel 先进封装键合设备交付及 EMIB 产能扩张进展",
+    "src": "g-1007394554"
+  },
+  {
+    "id": "c-g-1007215233",
+    "date": "",
+    "dateNote": "未公布，待 SoftBank、Nvidia 或美方调查机构后续披露",
+    "entity": "softbank",
+    "kind": "other",
+    "title": "SoftBank 或 Nvidia 就 SkyVault 交易及 Alice Huang 关联的后续回应或披露",
+    "src": "g-1007215233"
+  },
+  {
+    "id": "c-fed-pce-1223",
+    "date": "2026-12-23",
+    "entity": "fed",
+    "kind": "data",
+    "title": "11 月 PCE、三季度 GDP 第三次估计（美东 8:30）",
+    "detail": "1 月 27 日会议前最后一份 PCE；同日公布当周初请失业金人数。",
+    "src": "sw-fed-moocal-1220"
+  },
+  {
+    "id": "c-fed-cook-1224",
+    "date": "2026-12-24",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "库克在全美商业经济协会年度经济政策会议讲话",
+    "detail": "金十日历列北京时间周四 22:30（美东 9:30）；当周唯一安排的美联储官员讲话。",
+    "src": "sw-fed-week-1219"
+  },
+  {
+    "id": "c-fed-minutes-1230",
+    "date": "2026-12-30",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "FOMC 12 月会议纪要（美东 14:00）",
+    "src": "sw-fed-moocal-1220"
+  },
+  {
+    "id": "c-fed-jobs-0108",
+    "date": "2027-01-08",
+    "entity": "fed",
+    "kind": "data",
+    "title": "12 月非农就业报告（美东 8:30）",
+    "detail": "前值 −6000 人。",
+    "src": "sw-fed-bls-2027-1220"
+  },
+  {
+    "id": "c-fed-beige-0113",
+    "date": "2027-01-13",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储褐皮书",
+    "src": "beige-book-1125"
+  },
+  {
+    "id": "c-fed-pce-0128",
+    "date": "2027-01-28",
+    "entity": "fed",
+    "kind": "data",
+    "title": "12 月 PCE、四季度 GDP 初值（美东 8:30）",
+    "detail": "在 1 月 27 日 FOMC 决议之后一天公布。",
+    "src": "sw-fed-bea-2027-1220"
+  },
+  {
+    "id": "c-fed-jobs-0205",
+    "date": "2027-02-05",
+    "entity": "fed",
+    "kind": "data",
+    "title": "1 月非农就业报告（美东 8:30）",
+    "src": "sw-fed-bls-2027-1220"
+  },
+  {
+    "id": "c-fed-cpi-0211",
+    "date": "2027-02-11",
+    "entity": "fed",
+    "kind": "data",
+    "title": "1 月 CPI（美东 8:30）",
+    "detail": "BLS 同时重算 2022–2026 年季节因子并更新 2027 年权重。",
+    "src": "sw-fed-bls-2027-1220"
+  },
+  {
+    "id": "c-fed-pce-0225",
+    "date": "2027-02-25",
+    "entity": "fed",
+    "kind": "data",
+    "title": "1 月 PCE、四季度 GDP 第二次估计（美东 8:30）",
+    "src": "sw-fed-bea-2027-1220"
+  },
+  {
+    "id": "c-fed-jobs-0305",
+    "date": "2027-03-05",
+    "entity": "fed",
+    "kind": "data",
+    "title": "2 月非农就业报告（美东 8:30）",
+    "src": "sw-fed-bls-2027-1220"
+  },
+  {
+    "id": "c-fed-cpi-0310",
+    "date": "2027-03-10",
+    "entity": "fed",
+    "kind": "data",
+    "title": "2 月 CPI（美东 8:30）",
+    "src": "sw-fed-bls-2027-1220"
+  },
+  {
+    "id": "c-fed-fomc-0317",
+    "date": "2027-03-17",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "FOMC 利率决议（美东 14:00）",
+    "detail": "12 月 20 日 FedWatch：升至 4.50–4.75% 的概率 61.1%。",
+    "src": "sw-fed-moocal-1220"
+  },
+  {
+    "id": "c-fed-pce-0331",
+    "date": "2027-03-31",
+    "entity": "fed",
+    "kind": "data",
+    "title": "2 月 PCE、四季度 GDP 第三次估计（美东 8:30）",
+    "src": "sw-fed-bea-2027-1220"
+  },
+  {
+    "id": "c-fed-williams-term",
+    "date": "",
+    "entity": "fed",
+    "kind": "other",
+    "title": "纽约联储主席威廉姆斯任期安排",
+    "dateNote": "报道称内部规定可能要求其在 2027 年 6 月年满 65 岁时卸任，本人预计任职至 2028 年 6 月；未有正式公告",
+    "src": "sw-fed-williams-1218"
+  },
+  {
+    "id": "c-pcredit-stack-relaunch",
+    "date": "",
+    "entity": "pcredit",
+    "kind": "deal",
+    "title": "Blue Owl 是否重启 Stack 亚太数据中心出售",
+    "dateNote": "报道称日后可能重启，未给时间表",
+    "src": "sw-pcredit-stack-1210"
+  },
+  {
+    "id": "c-softbank-q3",
+    "date": "",
+    "entity": "softbank",
+    "kind": "earnings",
+    "title": "SoftBank 集团 2026 财年第三季度财报（含 LTV 与 OpenAI 估值）",
+    "dateNote": "通常在 2 月中上旬发布，日期未公布",
+    "src": "sw-softbank-cds-1211"
+  },
+  {
+    "id": "c-orcl-greenchile-0517",
+    "date": "2027-05-17",
+    "entity": "orcl",
+    "kind": "other",
+    "title": "Green Chile 管道目标投运（Oracle 新墨西哥 Project Jupiter 供气）",
+    "src": "sw-orcl-pipeline-1218"
+  },
+  {
+    "id": "c-msft-fq2-1220",
+    "date": "",
+    "dateNote": "未公布；往年在 1 月下旬",
+    "entity": "msft",
+    "kind": "earnings",
+    "title": "Microsoft FQ2 FY27 财报：季度 capex、Azure 增速、商业积压订单",
+    "src": "msft-ds"
+  },
+  {
+    "id": "c-googl-q4-1220",
+    "date": "",
+    "dateNote": "未公布；往年在 2 月初",
+    "entity": "googl",
+    "kind": "earnings",
+    "title": "Alphabet Q4 财报：2027 年 capex 指引",
+    "src": "capex-gate"
+  },
+  {
+    "id": "c-meta-q4-1220",
+    "date": "",
+    "dateNote": "未公布；往年在 1 月下旬",
+    "entity": "meta",
+    "kind": "earnings",
+    "title": "Meta Q4 财报：2027 年 capex 指引",
+    "src": "meta-q3"
+  },
+  {
+    "id": "c-googl-ftc-court",
+    "date": "",
+    "dateNote": "和解需法院批准，时间未公布",
+    "entity": "googl",
+    "kind": "other",
+    "title": "Google 与 FTC 10 亿美元儿童隐私和解获法院批准",
+    "src": "sw-googl-ftc-1216"
+  },
+  {
+    "id": "c-amzn-vistra-ppa",
+    "date": "",
+    "dateNote": "报道未给出时间表",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 与 Vistra Beaver Valley 20 年购电协议是否签署",
+    "src": "sw-amzn-vistra-1218"
+  },
+  {
+    "id": "c-chain-bis-dc-license-0217",
+    "date": "2027-02-17",
+    "dateNote": "规则 11 月 19 日生效后 90 天内",
+    "entity": "chain",
+    "kind": "other",
+    "title": "已向中国总部企业提供大量算力的海外数据中心取得 BIS 许可的期限",
+    "detail": "适用于单个或关联数据中心对 D:5 组或澳门总部企业提供超过 12,000,000 TPP 算力的情形。",
+    "src": "sw-chain-bis-remote-1119"
+  },
+  {
+    "id": "c-chain-bis-remote-comment-0119",
+    "date": "2027-01-19",
+    "dateNote": "有律所写 1 月 18 日",
+    "entity": "chain",
+    "kind": "other",
+    "title": "BIS 远程算力暂行最终规则公开意见截止",
+    "src": "sw-chain-bis-remote-1119"
+  },
+  {
+    "id": "c-chain-bis-quantum-comment-0213",
+    "date": "2027-02-13",
+    "entity": "chain",
+    "kind": "other",
+    "title": "BIS 量子与半导体物项管制暂行最终规则公开意见截止",
+    "src": "sw-chain-bis-quantum-spb"
+  },
+  {
+    "id": "c-chain-killswitch-rule",
+    "date": "",
+    "dateNote": "卢特尼克 12 月 17 日称预计未来一个月内公布",
+    "entity": "chain",
+    "kind": "other",
+    "title": "商务部芯片位置追踪与“断电开关”规则是否公布",
+    "src": "sw-chain-killswitch-1217"
+  },
+  {
+    "id": "c-aapl-fq1",
+    "date": "",
+    "dateNote": "通常 1 月下旬，日期未公布",
+    "entity": "aapl",
+    "kind": "earnings",
+    "title": "Apple FQ1 财报",
+    "detail": "看存储成本对毛利率的影响，以及 Gemini 授权、私有云计算等 AI 支出口径。"
+  },
+  {
+    "id": "c-pltr-q4",
+    "date": "",
+    "dateNote": "通常 2 月初，日期未公布",
+    "entity": "pltr",
+    "kind": "earnings",
+    "title": "Palantir Q4 财报",
+    "detail": "看政府与商业收入和云端支出口径。"
+  },
+  {
+    "id": "c-shop-q4",
+    "date": "",
+    "dateNote": "通常 2 月中旬，日期未公布",
+    "entity": "shop",
+    "kind": "earnings",
+    "title": "Shopify Q4 财报",
+    "detail": "看 ChatGPT 等 AI 渠道结账的成交额和分成口径。"
+  },
+  {
+    "id": "c-crm-q4",
+    "date": "",
+    "dateNote": "通常 2 月下旬至 3 月初，日期未公布",
+    "entity": "crm",
+    "kind": "earnings",
+    "title": "Salesforce FQ4 财报",
+    "detail": "看是否披露对 Anthropic 等模型的 token 支出。"
+  },
+  {
+    "id": "c-anthropic-nvda-loan-1216",
+    "date": "",
+    "dateNote": "转述称路透报道预计明年完成",
+    "entity": "anthropic",
+    "kind": "deal",
+    "title": "Anthropic 约 $17B Nvidia 芯片债务融资是否签署及条款",
+    "src": "sw-anthropic-nvda-loan-1216"
+  },
+  {
+    "id": "c-mu-fq2-0317",
+    "date": "",
+    "dateNote": "2027 年 3 月下旬，日期未公布",
+    "entity": "mu",
+    "kind": "earnings",
+    "title": "Micron FQ2 财报",
+    "detail": "指引：营收 $680 亿 ± $15 亿，毛利率约 87%，EPS $43.50 ± $1。HBM 价格 1 月 1 日重置后的首个季度。",
+    "src": "sw-mu-call-1217"
+  },
+  {
+    "id": "c-avgo-fq1-0305",
+    "date": "",
+    "dateNote": "2027 年 3 月上中旬，日期未公布",
+    "entity": "avgo",
+    "kind": "earnings",
+    "title": "Broadcom FQ1 FY27 财报",
+    "detail": "指引：营收约 $38.7B，AI 半导体 $26.0B。看两家客户融资支持的敞口变化。",
+    "src": "sw-avgo-q4-1209"
+  },
+  {
+    "id": "c-mrvl-q4-0305",
+    "date": "",
+    "dateNote": "2027 年 3 月上旬，日期未公布",
+    "entity": "mrvl",
+    "kind": "earnings",
+    "title": "Marvell FQ4 FY27 财报",
+    "detail": "指引：营收 $3.900B ± 5%。",
+    "src": "sw-mrvl-q3-1201"
+  },
+  {
+    "id": "c-mrvl-lumentum-close",
+    "date": "",
+    "dateNote": "预计 2028 年上半年；外部期限 2027-11-01，可延至 2028-08-01",
+    "entity": "mrvl",
+    "kind": "deal",
+    "title": "Marvell 收购 Lumentum 的股东投票、监管批准与交割",
+    "src": "sw-mrvl-lumentum-1102"
+  },
+  {
+    "id": "c-intc-q4-0122",
+    "date": "",
+    "dateNote": "2027 年 1 月下旬，日期未公布",
+    "entity": "intc",
+    "kind": "earnings",
+    "title": "Intel Q4 财报",
+    "detail": "指引：营收 $150–160 亿，调整后 EPS $0.25。看 18A 外部客户与代工进展。",
+    "src": "sw-intc-q3-1029"
+  },
+  {
+    "id": "c-tsm-dec-0110",
+    "date": "",
+    "dateNote": "通常在 1 月 10 日前后",
+    "entity": "tsm",
+    "kind": "data",
+    "title": "TSMC 12 月营收",
+    "detail": "对照 Q4 指引 $52.3–54.3B 的完成度。",
+    "src": "sw-tsm-nov-1210"
+  },
+  {
+    "id": "c-skhynix-q4-0128",
+    "date": "",
+    "dateNote": "日期未公布；Benzinga 称暂定 2027 年 2 月 13 日",
+    "entity": "skhynix",
+    "kind": "earnings",
+    "title": "SK hynix Q4 财报与新一轮回购方案",
+    "src": "sw-skhynix-buyback-1217"
+  },
+  {
+    "id": "c-samsung-q4-0107",
+    "date": "",
+    "dateNote": "通常在 1 月上旬发布初步业绩，日期未公布",
+    "entity": "samsung",
+    "kind": "earnings",
+    "title": "Samsung Electronics Q4 初步业绩"
+  },
+  {
+    "id": "c-skhynix-china-1217",
+    "date": "",
+    "dateNote": "未公布，待 Samsung、SK hynix 或中国客户回应",
+    "entity": "skhynix",
+    "kind": "other",
+    "title": "Samsung、SK hynix 就中国客户削减存储采购的回应或合同变更披露",
+    "src": "sw-skhynix-china-1217"
+  },
+  {
+    "id": "c-nvda-taiwan-review-1209",
+    "date": "",
+    "dateNote": "未公布时间表",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 台湾客户受管制产品交付审查结论及罚款金额",
+    "src": "sw-nvda-10q-1209"
+  },
+  {
+    "id": "c-nvda-china-halt-1215",
+    "date": "",
+    "dateNote": "报道未写明暂停时长",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 对华 L20、RTX Pro 系列暂停出货的原因与恢复时间",
+    "src": "sw-nvda-china-halt-1215"
+  },
+  {
+    "id": "c-nvda-senate-board-1217",
+    "date": "",
+    "dateNote": "作证日期未公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 董事长 Jones、总法律顾问 Teter 出席参议院银行委员会公开作证",
+    "src": "sw-nvda-senate-1217"
+  },
+  {
+    "id": "c-g-1007923195",
+    "date": "",
+    "dateNote": "需待可行性研究完成后推进最终投资决定，未公布时间表",
+    "entity": "amzn",
+    "kind": "deal",
+    "title": "Amazon 与 Vistra 960MW 小堆项目最终投资决定及新机组购电协议",
+    "src": "g-1007923195"
+  },
+  {
+    "id": "c-g-1007910142",
+    "date": "",
+    "dateNote": "报道称项目目标在 2027 年下半年完成",
+    "entity": "meta",
+    "kind": "deal",
+    "title": "Meta 与 LG 电子 Instagram 专用转码芯片项目完成情况",
+    "src": "g-1007910142"
+  },
+  {
+    "id": "c-g-1007897726",
+    "date": "",
+    "dateNote": "未公布后续内部整改或监管回应时间表",
+    "entity": "openai",
+    "kind": "other",
+    "title": "OpenAI 对 EIM1 内部模型安全事件后续整改或监管回应",
+    "src": "g-1007897726"
+  },
+  {
+    "id": "c-g-1007895440",
+    "date": "",
+    "dateNote": "公开说明书称计划于 2027 年 1 月发行",
+    "entity": "tsm",
+    "kind": "deal",
+    "title": "TSMC 69 亿台币无担保公司债完成发行",
+    "src": "g-1007895440"
+  },
+  {
+    "id": "c-g-1007889452",
+    "date": "2026-12-21",
+    "entity": "chain",
+    "kind": "other",
+    "title": "美国众议院按快速程序审议参议院对华芯片及设备出口限制立法包",
+    "src": "g-1007889452"
+  },
+  {
+    "id": "c-g-1007829591",
+    "date": "",
+    "dateNote": "未公布官方公告或后续披露时间表",
+    "entity": "databricks",
+    "kind": "deal",
+    "title": "Databricks 40 亿美元融资及 2360 亿美元估值的官方公告或后续披露",
+    "src": "g-1007829591"
+  },
+  {
+    "id": "c-g-1007934475",
+    "date": "",
+    "dateNote": "未公布，待美联储官方披露或后续报道",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "纽约联储银行私募信贷敞口审查具体发现或后续监管行动",
+    "src": "g-1007934475"
+  },
+  {
+    "id": "c-g-1007933816",
+    "date": "2027-01-12",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "Nvidia 股东提案提交截止日及数据中心融资提案落地情况",
+    "src": "g-1007933816"
+  },
+  {
+    "id": "c-g-1007934718",
+    "date": "2026-12-21",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 星舰第 16 次试飞及双级回收结果",
+    "src": "g-1007934718"
+  },
+  {
+    "id": "c-g-1007934487",
+    "date": "",
+    "dateNote": "尚穆根 12 月 21 日称相关决定可能在未来数日公布",
+    "entity": "nvda",
+    "kind": "other",
+    "title": "新加坡政府公布对 Megaspeed 及另三家公司 Nvidia 芯片转运调查的进一步行动决定",
+    "src": "g-1007934487"
+  },
+  {
+    "id": "c-g-1007937540",
+    "date": "",
+    "dateNote": "报道未提及时间表，待公司公告或后续财报披露",
+    "entity": "orcl",
+    "kind": "other",
+    "title": "Oracle 是否公布正式裁员计划或在年报中披露员工人数变动",
+    "src": "g-1007937540"
+  },
+  {
+    "id": "c-g-1007937163",
+    "date": "",
+    "dateNote": "报道未公布签约时间表，待公司公告或后续披露",
+    "entity": "openai",
+    "kind": "deal",
+    "title": "OpenAI 与 Anthropic 付费开放未公开前沿模型合作签约及金额披露",
+    "src": "g-1007937163"
+  },
+  {
+    "id": "c-g-1007953856",
+    "date": "",
+    "dateNote": "未公布开庭或排期时间表",
+    "entity": "meta",
+    "kind": "other",
+    "title": "大卫·拉米雷斯诉 Meta（Muse AI 隐私）案法院程序进展或公司回应",
+    "src": "g-1007953856"
+  },
+  {
+    "id": "c-g-1007952841",
+    "date": "",
+    "dateNote": "认领期持续至 2028 年 12 月，待后续财报或公告披露",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 后续向新认领“特朗普账户”追加捐赠股票的披露",
+    "src": "g-1007952841"
+  },
+  {
+    "id": "c-g-1007952343",
+    "date": "",
+    "dateNote": "报道未公布转股时间表",
+    "entity": "spacex",
+    "kind": "deal",
+    "title": "SpaceX 是否将 Singulus 可转债转换为股权",
+    "src": "g-1007952343"
+  },
+  {
+    "id": "c-g-1007987466",
+    "date": "",
+    "dateNote": "按季度披露，下一期约 2027 年一季度末，日期未公布",
+    "entity": "pcredit",
+    "kind": "data",
+    "title": "Apollo Debt Solutions BDC 下一季度赎回申请比例与限赎安排",
+    "src": "g-1007987466"
+  },
+  {
+    "id": "c-g-1007982469",
+    "date": "",
+    "dateNote": "报道未公布调查时间表",
+    "entity": "googl",
+    "kind": "other",
+    "title": "意大利竞争监管机构对 Google 与 Microsoft 订阅服务调查进展或裁决",
+    "src": "g-1007982469"
+  },
+  {
+    "id": "c-g-1007971685",
+    "date": "2026-12-22",
+    "entity": "spacex",
+    "kind": "other",
+    "title": "SpaceX 星舰 S43 飞船返塔捕获结果（轨道火箭首次双回收）",
+    "src": "g-1007971685"
+  },
+  {
+    "id": "c-g-1007969093",
+    "date": "",
+    "dateNote": "法案已于 12 月 21 日提交特朗普，签署日期未公布",
+    "entity": "chain",
+    "kind": "other",
+    "title": "特朗普是否签署美国国会通过的半导体芯片出口管制法案",
+    "src": "g-1007969093"
+  },
+  {
+    "id": "c-g-1007968691",
+    "date": "2028-01-01",
+    "entity": "fed",
+    "kind": "fed",
+    "title": "美联储新版 G-SIB 附加资本要求计算规则正式生效",
+    "src": "g-1007968691"
+  },
+  {
+    "id": "c-g-1007967453",
+    "date": "",
+    "dateNote": "待 2027 年初机构发布 2026 年全年统计数据，日期未公布",
+    "entity": "pcredit",
+    "kind": "data",
+    "title": "2026 年全年全球投资级私募配售债券发行总额统计",
+    "src": "g-1007967453"
+  },
+  {
+    "id": "c-g-1007959283",
+    "date": "",
+    "dateNote": "按季度披露，下一期约 2027 年一季度末，日期未公布",
+    "entity": "pcredit",
+    "kind": "data",
+    "title": "Oaktree Strategic Credit Fund 下一季度赎回申请比例是否触及 5% 上限",
+    "src": "g-1007959283"
+  },
+  {
+    "id": "c-g-1007996546",
+    "date": "",
+    "dateNote": "报道提及内部预期最早明年年中，未公布正式政策或公告时间表",
+    "entity": "anthropic",
+    "kind": "other",
+    "title": "Anthropic 是否将 14 天模型等待机制转为正式政策或披露递归自我改进进展",
+    "src": "g-1007996546"
+  },
+  { "id": "c-g-1007998234", "date": "", "dateNote": "未公布，待 SemiAnalysis 完整报告或 OpenAI、Nvidia 官方回应", "entity": "nvda", "kind": "other", "title": "SemiAnalysis 报告原文披露及 OpenAI、Nvidia 对自编软件栈的回应", "src": "g-1007998234" },
+  { "id": "c-g-1008000700", "date": "", "dateNote": "未公布，待 Intel 官方回应、路透完整报道或后续财报披露", "entity": "intc", "kind": "deal", "title": "Intel 是否官方确认 Crescent Island AI 芯片中国客户承诺及合同细节", "src": "g-1008000700" },
+  { "id": "c-g-1008000464", "date": "", "dateNote": "报道称计划于 2027 年第二季度", "entity": "intc", "kind": "other", "title": "Intel Crescent Island AI 芯片启动量产进展", "src": "g-1008000464" },
+  { "id": "c-g-1008001645", "date": "", "dateNote": "报道未公布时间表，美联储拒绝置评、财政部未回应", "entity": "fed", "kind": "fed", "title": "美联储或美国财政部就银行流动性监管改革发布正式表态或后续动向", "src": "g-1008001645" },
+  { "id": "c-g-1008008418", "date": "", "dateNote": "待 2027 年各存储厂商财报及研究机构季度数据披露", "entity": "samsung", "kind": "data", "title": "Samsung、SK hynix、Micron 2027 年 HBM 份额与 HBM4 营收占比验证", "src": "g-1008008418" },
+  { "id": "c-g-1008018348", "date": "", "dateNote": "预计从 2030 年起陆续扩大产能，具体动工及投产日期未公布", "entity": "nvda", "kind": "other", "title": "Ibiden 4 座新基板工厂投资落地及 2030 年扩产进展", "src": "g-1008018348" },
+  { "id": "c-g-1008046906", "date": "", "dateNote": "未公布恢复时间，待 Microsoft 官方状态页更新或后续说明", "entity": "msft", "kind": "other", "title": "Microsoft Xbox Live 大规模故障恢复及原因说明", "src": "g-1008046906" },
+  { "id": "c-g-1008041997", "date": "", "dateNote": "报道称扩建规模与时间将结合盈利情况确定，未公布时间表", "entity": "samsung", "kind": "deal", "title": "Samsung 与 Broadcom PLP 面板级封装验证进展及第二条产线扩产决定", "src": "g-1008041997" },
+  { "id": "c-g-1008025982", "date": "", "dateNote": "报道未公布三座新厂动工及投产时间表，待后续官方公告或财报披露", "entity": "samsung", "kind": "other", "title": "Samsung 得州 1330 亿美元投资及三座新厂建设计划落地进展", "src": "g-1008025982" },
+  { "id": "c-g-1008043037", "date": "", "dateNote": "报道称算力预计 2027 年 11 月起可用", "entity": "nbis", "kind": "deal", "title": "Nebius 以色列政府 6 年期 AI 算力协议开始提供算力", "src": "g-1008043037" },
+  { "id": "c-g-1008054008", "date": "", "dateNote": "报道未公布时间表，待 Bloomberg 原文或 Nvidia 官方进一步披露", "entity": "nvda", "kind": "other", "title": "Nvidia 继任计划具体内容或 Bloomberg 原文披露", "src": "g-1008054008" },
+  { "id": "c-g-1008058255", "date": "", "dateNote": "未公布时间表，待标普后续评级审查或 Nvidia 治理整改与调查进展", "entity": "nvda", "kind": "other", "title": "标普对 Nvidia AA- 负面展望的后续评级行动", "src": "g-1008058255" },
+  { "id": "c-g-1008059319", "date": "", "dateNote": "报道正文截断，待完整报道或 Amazon 官方公告披露", "entity": "amzn", "kind": "deal", "title": "Amazon 20 年期近 1,900 兆瓦核电协议交易对手方及条款披露", "src": "g-1008059319" },
+  { "id": "c-g-1008234435", "date": "", "dateNote": "报道未公布合作期限与交付时间表", "entity": "mu", "kind": "deal", "title": "Micron 与 Wolfspeed 6 亿美元合作及先进封装碳化硅研发进展", "src": "g-1008234435" },
+  { "id": "c-g-1008233611", "date": "", "dateNote": "报道未公布后续试飞时间表", "entity": "spacex", "kind": "other", "title": "SpaceX 星舰下一次试飞及后续复用进展", "src": "g-1008233611" },
+  { "id": "c-g-1008233611-2", "date": "", "dateNote": "报道未公布签约或交付时间表", "entity": "spacex", "kind": "deal", "title": "SpaceX 或 Nvidia 是否官方确认 2027 年 2500 亿美元芯片采购计划", "src": "g-1008233611-2" },
+  { "id": "c-g-1008233329", "date": "", "dateNote": "报道未公布日本商业运营时间表", "entity": "softbank", "kind": "deal", "title": "Starlink Mobile V2 在日本投入商业运营及 SoftBank 服务上线", "src": "g-1008233329" },
+  { "id": "c-g-1008229456", "date": "", "dateNote": "报道未公布正式关税政策文件出台时间表", "entity": "tsm", "kind": "other", "title": "美国政府是否发布芯片建厂期限及高额关税正式文件，TSMC 是否回应", "src": "g-1008229456" },
+  { "id": "c-g-1008216086", "date": "", "dateNote": "报道称量产目标为 2028 年，额外可靠性评估时间未公布", "entity": "samsung", "kind": "other", "title": "Samsung 电机玻璃基板额外可靠性评估及 2028 年量产进展", "src": "g-1008216086" },
+  { "id": "c-g-1008171788", "date": "", "dateNote": "报道未披露信件内容及回复期限", "entity": "googl", "kind": "other", "title": "Meta、Google、OpenAI 与 SpaceX 是否回应参议员 Blumenthal 来信", "src": "g-1008171788" },
+  { "id": "c-g-1008139944", "date": "", "dateNote": "报道未公布欧洲军事 AI 采购后续时间表", "entity": "pltr", "kind": "deal", "title": "Palantir 在欧洲及北约军事 AI 合同的后续进展", "src": "g-1008139944" },
+  { "id": "c-g-1008069016", "date": "", "dateNote": "待查阅 SEC 文件原文", "entity": "mrvl", "kind": "other", "title": "Marvell 12 月 22 日 424B3 所涉事项", "src": "g-1008069016" }
 ]
