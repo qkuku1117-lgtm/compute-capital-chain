@@ -1,0 +1,113 @@
+/* ---------- 日历页（cal-） ---------- */
+
+/* 版画：往远处退的门廊 */
+.cal-plate { --glow-x: 75%; --glow-y: 80%; }
+.cal-plate .plate-in { min-height: 500px; align-content: space-between; }
+.cal-next { display: grid; gap: 28px; max-width: 520px; }
+.cal-next > .fig .fig-v { font-size: 56px; }
+.cal-next > .fig .fig-s { font: 400 var(--t-md)/1.7 var(--serif); color: var(--ink); }
+.cal-art { position: absolute; inset: 0; -webkit-mask: linear-gradient(90deg, transparent 48%, #000 58%); mask: linear-gradient(90deg, transparent 48%, #000 58%); }
+.cal-art.is-small { -webkit-mask: linear-gradient(180deg, transparent calc(100% - 290px), #000 calc(100% - 230px)); mask: linear-gradient(180deg, transparent calc(100% - 290px), #000 calc(100% - 230px)); }
+.cal-l1 { stroke: rgb(233 214 160 / .2); }
+.cal-l2 { stroke: rgb(233 214 160 / .7); }
+.cal-l3 { stroke: var(--p-gold); stroke-width: 2.5; }
+.cal-l3.is-about { stroke-width: 1.25; opacity: .8; }
+
+/* 与观点相关的催化事件 */
+.cal-cols { display: grid; grid-template-columns: 136px minmax(0, 1fr) 500px; gap: 0 40px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: var(--t-xs); color: var(--ink-3); }
+.cal-test { display: grid; grid-template-columns: 136px minmax(0, 1fr) 500px; gap: 0 40px; padding: 24px 0; }
+.cal-test + .cal-test, .cal-fold > .cal-tests { border-top: 1px solid var(--line); }
+.cal-when { display: grid; align-content: start; gap: 4px; }
+.cal-when b { font: 400 var(--t-lg)/1.5 var(--sans); }
+.cal-when span { font-size: var(--t-xs); color: var(--ink-3); }
+.cal-what h3 { font: 400 var(--t-lg)/1.5 var(--serif); text-wrap: pretty; }
+.cal-by { margin-top: 6px; font: 400 var(--t-sm)/1.6 var(--serif); color: var(--gold-ink); }
+.cal-by a { text-decoration-color: transparent; }
+.cal-by a:hover { text-decoration-color: currentColor; }
+.cal-what summary { width: fit-content; margin-top: 8px; font-size: var(--t-xs); color: var(--ink-3); }
+.cal-what summary:hover { background: none; color: var(--ink); }
+.cal-what details > div { display: grid; gap: 6px; max-width: 40em; padding: 12px 0 4px; color: var(--ink-2); }
+.cal-what .cal-also { color: var(--ink); }
+.cal-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 20px 28px; padding-top: 3px; }
+.cal-read > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; font-size: var(--t-xs); color: var(--ink-2); }
+.cal-read b { font: 400 var(--t-md)/1.4 var(--sans); color: var(--ink); }
+/* 左三成为失效区间，右三成为支持区间 */
+.cal-rail { position: relative; display: block; height: 13px; margin: 4px 0; background: linear-gradient(var(--line-2), var(--line-2)) 0 6px / 100% 1px no-repeat, linear-gradient(var(--accent), var(--accent)) 30% 0 / 1.5px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) 70% 0 / 1.5px 100% no-repeat; }
+.cal-rail b { position: absolute; top: 1px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--gold); }
+.cal-ends { display: flex; justify-content: space-between; gap: 8px; font-size: var(--t-2xs); line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
+.cal-ends span:first-child { color: var(--accent-ink); }
+
+/* 其他已排期事件：每月一栏 */
+.cal-months { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 36px 48px; align-items: start; padding-top: 6px; }
+.cal-months h3 { padding-bottom: 8px; border-bottom: 1px solid var(--line-2); font: 600 var(--t-sm)/1.4 var(--sans); }
+.cal-months .cal-item > summary, .cal-months .cal-item.has-who > summary { grid-template-columns: 76px minmax(0, 1fr); gap: 0 12px; }
+.cal-months .cal-item .cal-who { font-size: var(--t-xs); }
+.cal-months .cal-item .cal-main { grid-column: 2; }
+.cal-months .cal-item .cal-title { color: var(--ink); }
+.cal-months .cal-end { display: none; }
+.cal-months .cal-body, .cal-months .has-who > .cal-body { padding-left: 88px; }
+
+/* 折叠 */
+.cal-fold > summary { padding: 12px 0; color: var(--ink-2); }
+.cal-fold > summary:hover { background: none; color: var(--ink); }
+.cal-tests + .cal-fold, .cal-months .cal-fold { border-top: 1px solid var(--line); }
+.cal-fold.is-plain { border-top: 1px solid var(--line-2); }
+.cal-fold.is-later { margin-top: 28px; }
+.cal-fold > summary .count { margin-left: auto; font-weight: 400; }
+.cal-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; margin-bottom: 36px; }
+.cal-fold.is-thesis { border-top: 1px solid var(--line); }
+.cal-fold.is-thesis > summary { font: 400 var(--t-md)/1.6 var(--serif); color: var(--ink); }
+.cal-fold.is-thesis .cal-item.has-who > summary, .cal-fold.is-plain .cal-item.has-who > summary { grid-template-columns: 100px minmax(0, 1fr); }
+.cal-fold:is(.is-thesis, .is-plain) .cal-day:empty, .cal-fold:is(.is-thesis, .is-plain) .cal-end { display: none; }
+.cal-fold.is-plain .cal-item.has-who > summary:has(.cal-day:not(:empty)) { grid-template-columns: 72px 116px minmax(0, 1fr); }
+.cal-fold:is(.is-thesis, .is-plain) .has-who > .cal-body { padding-left: 116px; }
+
+/* 一个验证点（档案和假设页也用） */
+.cal-item + .cal-item { border-top: 1px solid var(--line); }
+.cal-item > summary { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: baseline; gap: 0 16px; padding: 10px 0; }
+.cal-item.has-who > summary { grid-template-columns: 72px 116px minmax(0, 1fr) auto; }
+.cal-item > summary::before { content: none; }
+.cal-item > summary:focus-visible { outline-offset: -1px; }
+.cal-day { color: var(--ink-3); white-space: nowrap; }
+.cal-who { color: var(--ink-3); }
+.cal-main { display: grid; gap: 6px; min-width: 0; }
+.cal-title { color: var(--ink-2); text-wrap: pretty; }
+.cal-more { margin-left: 8px; font: 400 var(--t-xs) var(--sans); color: var(--ink-3); }
+.cal-end { font-size: var(--t-xs); color: var(--ink-3); white-space: nowrap; }
+.cal-thesis { width: fit-content; font-size: var(--t-xs); line-height: 1.5; color: var(--gold-ink); text-decoration-color: transparent; }
+.cal-thesis:hover { text-decoration-color: currentColor; }
+.cal-body { display: grid; gap: 12px; padding: 6px 0 22px 88px; color: var(--ink-2); }
+.has-who > .cal-body { padding-left: 220px; }
+.cal-body > div { display: grid; gap: 6px; max-width: 68ch; }
+.cal-body .cal-also { color: var(--ink); }
+.cal-body li { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 3px 0; }
+
+@media (min-width: 761px) and (max-width: 1100px) { .cal-art { -webkit-mask-image: linear-gradient(90deg, transparent 53%, #000 64%); mask-image: linear-gradient(90deg, transparent 53%, #000 64%); } }
+@media (max-width: 1100px) {
+  .cal-test { grid-template-columns: 136px minmax(0, 1fr); gap: 16px 28px; }
+  .cal-reads { grid-column: 2; }
+  .cal-cols { display: none; }
+}
+@media (max-width: 760px) {
+  .cal-plate .plate-in { min-height: 0; padding-bottom: 296px; }
+  .cal-next { gap: 22px; }
+  .cal-next > .fig .fig-v { font-size: 44px; }
+  .cal-test { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+  .cal-when { display: flex; align-items: baseline; justify-content: space-between; }
+  .cal-when b { font-size: var(--t-md); }
+  .cal-what h3 { font-size: var(--t-md); }
+  .cal-by { margin-top: 2px; }
+  .cal-what summary { margin-top: 4px; }
+  .cal-reads { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cal-item.has-who > summary { grid-template-columns: 64px minmax(0, 1fr) auto; row-gap: 4px; }
+  .cal-item.has-who .cal-main { grid-area: 2 / 2 / auto / -1; }
+  .cal-item > summary { gap: 0 8px; }
+  .cal-body { padding-left: 80px; }
+  .has-who > .cal-body { padding-left: 72px; }
+  .cal-months { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cal-months > section { padding-bottom: 12px; }
+  .cal-fold.is-month > summary { font-weight: 600; color: var(--ink); }
+  .cal-fold.is-later { margin-top: 0; }
+  .cal-open { grid-template-columns: minmax(0, 1fr); margin-bottom: 24px; }
+  .cal-fold:is(.is-thesis, .is-plain) .cal-item.has-who .cal-main { grid-area: auto; }
+}

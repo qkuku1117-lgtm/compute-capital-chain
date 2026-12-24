@@ -1,0 +1,26 @@
+/* 观测指标的刻度。零件见 src/gaugeviz.tsx */
+.gv { min-width: 0; }
+.gv svg { display: block; overflow: visible; touch-action: pan-y; }
+.gv svg:focus-visible { outline-offset: 6px; }
+.gv-hatch { stroke: var(--accent); stroke-width: 1; opacity: .42; }
+.gv-good { fill: var(--tint); }
+.gv-breaks { stroke: var(--accent); stroke-width: 1.5; }
+.gv-confirms { stroke: var(--ink); stroke-width: 1.5; }
+.gv-base { stroke: var(--line-2); }
+.gv-path { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+.gv-old { stop-color: var(--ink-3); stop-opacity: .45; }
+.gv-new { stop-color: var(--ink-2); }
+.gv-hold { stroke: var(--ink-3); stroke-dasharray: 2 4; }
+.gv-pt { fill: var(--ink-2); }
+.gv-move { stroke: var(--gold); stroke-width: 3; }
+.gv-prev { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.5; }
+.gv-now { fill: var(--gold); stroke: var(--bg); stroke-width: 2; }
+.gv-t { font: 400 var(--t-2xs)/1 var(--sans); font-variant-numeric: tabular-nums; fill: var(--ink); }
+.gv-t-breaks { fill: var(--accent-ink); }
+.gv-t-now { fill: var(--gold-ink); font-weight: 600; }
+.gv-t-q { fill: var(--ink-3); }
+.gv-pick circle { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.gv-pick text { font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.gv-unit { margin-left: .06em; font: 500 .5em/1 var(--sans); letter-spacing: 0; }
+.gv.is-stale .gv-now { fill: var(--bg); stroke: var(--ink-3); stroke-dasharray: 3 2; }
+.gv.is-stale .gv-t-now { fill: var(--ink-2); }

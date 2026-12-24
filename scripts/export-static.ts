@@ -1,5 +1,5 @@
-// 云端只读版的数据：本机服务会现算的两种响应，在打包时提前算好，写成静态文件放进 dist-cloud/api/。
-// 只用收盘数据，不带实时报价和待整理的标题；moomoo 的授权信息不会离开本机。
+// 云端只读版的数据：在打包时提前算好纯 EOD 收盘快照（含月 K、多周期回响、气候摘要与核心假设），写成静态文件放进 dist-cloud/api/。
+// 只用正式收盘数据，不带盘中实时报价与 5 分钟线；moomoo 的授权信息不会离开本机。
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSnapshot, seriesFor } from '../server/compute.ts';
@@ -14,10 +14,13 @@ fs.mkdirSync(path.join(out, 'series'), { recursive: true });
 
 const snap = buildSnapshot();
 fs.writeFileSync(path.join(out, 'snapshot.json'), JSON.stringify(snap));
+fs.writeFileSync(path.join(out, 'theses.json'), JSON.stringify(snap.theses));
 
 let n = 0;
 for (const symbol of loadSeries().keys()) {
   fs.writeFileSync(path.join(out, 'series', `${symbol}.json`), JSON.stringify(seriesFor(symbol, 250)));
   n++;
 }
-console.log(`静态数据：截至 ${snap.meta.asOf} 收盘 · 变动 ${snap.changes.length} · 关系 ${snap.relations.length} · 行情序列 ${n} → dist-cloud/api/`);
+console.log(
+  `静态数据：截至 ${snap.meta.asOf} 收盘 · 变动 ${snap.changes.length} · 关系 ${snap.relations.length} · 假设 ${snap.theses.length} · 回响样本 ${snap.regime.echoStats.total} · 行情序列 ${n} → dist-cloud/api/`,
+);

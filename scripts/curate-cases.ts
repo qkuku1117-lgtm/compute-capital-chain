@@ -1,10 +1,10 @@
-// 回归样例：把 data/curation-cases.json 里的报道摘要交给模型，看应留的有没有漏。
-// 不连 moomoo，不改账本和草稿。两个通道都能跑：npm run cases（两个都跑）、npm run cases claude、npm run cases gemini。
+// 回归样例：把 data/curation-cases.json 里的报道摘要交给 Antigravity Neon，看应留的有没有漏。
+// 不连 moomoo，不改账本和草稿：npm run cases
 // 跑之前先把这些事对应的条目从账本副本里拿掉（只在内存里），否则模型会说“已经记过”。
 import fs from 'node:fs';
 import path from 'node:path';
 import type { DraftEngine, Session } from '../shared/types.ts';
-import { askClaude, askGemini, buildDrafts, buildPrompt, type Candidate } from '../server/curate-core.ts';
+import { askAntigravity, buildDrafts, buildPrompt, type Candidate } from '../server/curate-core.ts';
 import { DATA, loadLedger } from '../server/store.ts';
 
 interface Case {
@@ -18,8 +18,7 @@ interface Case {
 }
 const spec = JSON.parse(fs.readFileSync(path.join(DATA, 'curation-cases.json'), 'utf8')) as { today: string; hide: string[]; cases: Case[] };
 
-const asked = process.argv.slice(2).filter((a): a is DraftEngine => a === 'claude' || a === 'gemini');
-const engines: DraftEngine[] = asked.length ? asked : ['claude', 'gemini'];
+const engines: DraftEngine[] = ['antigravity'];
 
 const L = loadLedger();
 const hidden = new Set(spec.hide);
@@ -55,7 +54,7 @@ for (const engine of engines) {
   let built: ReturnType<typeof buildDrafts>;
   let model: string;
   try {
-    const res = engine === 'claude' ? await askClaude(system, input) : await askGemini(system, input);
+    const res = await askAntigravity(system, input);
     model = res.model;
     built = buildDrafts(res.output, cands, L, engine, model);
   } catch (err) {

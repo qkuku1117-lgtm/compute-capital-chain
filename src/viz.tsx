@@ -1,8 +1,21 @@
 // 把数字的变化画出来。全部用中性墨色：最新（或当前这条）的一根最深，方向靠位置和符号表示，不用红绿。
 // 柱子一律从零线起画；折线只用在连续的行情上。
+import { monthPrior } from '../shared/gauges.ts';
 import { useState, type CSSProperties } from 'react';
-import type { Ipo, Metric, MetricPoint, Reaction } from '../shared/types.ts';
-import { arrow, asOfLabel, daysBetween, ipoAt, LEVEL_LABEL, mainText, pct, shortDate, signed, stepOf, withUnit } from './lib.ts';
+import type { EchoPattern, Ipo, Metric, MetricPoint, Reaction } from '../shared/types.ts';
+import {
+  stepText, asOfLabel,
+  daysBetween,
+  ECHO_DESC,
+  ECHO_LABEL,
+  ipoAt,
+  mainText,
+  pct,
+  shortDate,
+  signed,
+  stepOf,
+  withUnit,
+} from './lib.ts';
 
 type NumPoint = MetricPoint & { value: number };
 export const numericPoints = (m: Metric) => m.history.filter((p): p is NumPoint => typeof p.value === 'number');
@@ -13,21 +26,17 @@ export const chartable = (m: Metric) => m.history.length >= 2 && numericPoints(m
 export function Delta({ value, digits = 2, unit = '%' }: { value: number; digits?: number; unit?: string }) {
   return (
     <span className="delta num">
-      <span className="delta-arrow" aria-hidden="true">{arrow(value)}</span>
-      {value < 0 && <span className="sr-only">下跌</span>}
-      {unit === '%' ? pct(Math.abs(value), digits).replace('+', '') : `${signed(Math.abs(value), digits).replace('+', '')}${unit}`}
+      {unit === '%' ? pct(value, digits) : `${signed(value, digits)}${unit}`}
     </span>
   );
 }
 
-/** 这一次比上一次差了多少。 */
+/** 和上个月相比差了多少。 */
 export function StepChip({ prev, cur, unit }: { prev: number; cur: number; unit?: string }) {
   const s = stepOf(prev, cur, unit);
   return (
     <span className="chg num">
-      {s.dir !== 0 && <span className="delta-arrow" aria-hidden="true">{arrow(s.dir)}</span>}
-      {s.dir !== 0 && <span className="sr-only">{s.dir > 0 ? '上升' : '下降'}</span>}
-      {s.text}
+      {stepText(s)}
     </span>
   );
 }
@@ -43,10 +52,10 @@ export function MiniBars({ values, flat = false }: { values: number[]; flat?: bo
   const W = v.length * BW + (v.length - 1) * GAP;
   const zero = (hi / span) * H;
   return (
-    <svg className="minibars" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${flat ? '多个口径' : `近 ${v.length} 次数据`}：${v.join('、')}`}>
+    <svg className="minibars" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${flat ? 'Estimates' : `Last ${v.length} readings`}: ${v.join(', ')}`}>
       {v.map((x, i) => {
         const h = Math.max(1.5, (Math.abs(x) / span) * H);
-        return <rect key={i} className={!flat && i === v.length - 1 ? 'on' : undefined} x={i * (BW + GAP)} y={x >= 0 ? zero - h : zero} width={BW} height={h} rx="1" />;
+        return <rect key={i} className={!flat && i === v.length - 1 ? 'on' : undefined} x={i * (BW + GAP)} y={x >= 0 ? zero - h : zero} width={BW} height={h} />;
       })}
     </svg>
   );
@@ -61,13 +70,13 @@ export function HistoryBars({ m, mark, foot }: { m: Metric; mark?: number; foot?
   const on = (mark ?? all.length - 1) - (all.length - pts.length);
   const hi = Math.max(0, ...pts.map((p) => p.value));
   const span = hi - Math.min(0, ...pts.map((p) => p.value)) || 1;
-  const zero = (hi / span) * 100; // 零线离顶部多远
+  const zero = (hi / span) * 100;
   const sel = Math.max(0, Math.min(pts.length - 1, hover ?? on));
   const p = pts[sel];
-  const prev = pts[sel - 1];
+  const prev = all[monthPrior(all, sel + all.length - pts.length)];
   return (
     <div className="hbars" style={{ '--zero': `${zero}%` } as React.CSSProperties}>
-      <ol aria-label={`${m.name}的${estimates ? '多个口径' : '历次数据'}`}>
+      <ol aria-label={`${m.name} ${estimates ? 'estimates' : 'history'}`}>
         {pts.map((pt, i) => {
           const h = (Math.abs(pt.value) / span) * 100;
           const short = mainText(pt.text);
@@ -96,74 +105,89 @@ export function HistoryBars({ m, mark, foot }: { m: Metric; mark?: number; foot?
   );
 }
 
-/** 市场反应在尺子上的位置：中线是 0，灰带是 ±1 倍日常波动，两端是 ±3 倍。圆点在右是向上，在左是向下。 */
-export function SigmaTrack({ r }: { r: Pick<Reaction, 'z' | 'level'> }) {
-  const z = r.level === 'pending' || r.z === null ? null : Math.max(-3, Math.min(3, r.z));
-  const label = z === null || r.z === null ? LEVEL_LABEL.pending : `${r.z > 0 ? '上涨' : r.z < 0 ? '下跌' : '持平'}，相当于日常波动的 ${Math.abs(r.z).toFixed(1)} 倍`;
+// ---- 事件之后市场怎么走：一句大白话 ----
+export interface EchoBadgeProps {
+  pattern: EchoPattern;
+  compact?: boolean;
+  className?: string;
+}
+
+export function EchoBadge({ pattern, compact = false, className }: EchoBadgeProps) {
   return (
-    <span className="sigma" role="img" aria-label={label}>
-      <span className="sigma-band" />
-      <span className="sigma-zero" />
-      {z !== null && <span className="sigma-dot" style={{ left: `${50 + z * 15.33}%` }} />}
+    <span
+      className={`echo-badge echo-badge-${pattern}${compact ? ' echo-badge-compact' : ''}${className ? ` ${className}` : ''}`}
+      title={ECHO_DESC[pattern]}
+    >
+      {ECHO_LABEL[pattern]}
     </span>
   );
 }
 
-/** 几个区间的涨跌，共用一把尺子，从同一条零线向两边画。 */
-export function PeriodBars({ rows }: { rows: { label: string; value: number; digits?: number }[] }) {
-  const lo = Math.min(0, ...rows.map((r) => r.value));
-  const span = Math.max(0, ...rows.map((r) => r.value)) - lo || 1;
-  const zero = (-lo / span) * 100;
-  return (
-    <dl className="pbars" style={{ '--zero': `${zero}%` } as React.CSSProperties}>
-      {rows.map((r) => (
-        <div key={r.label}>
-          <dt>{r.label}</dt>
-          <dd className="pbar-track" aria-hidden="true">
-            <i className={r.value < 0 ? 'neg' : undefined}
-              style={r.value >= 0 ? { left: `${zero}%`, width: `${(r.value / span) * 100}%` } : { right: `${100 - zero}%`, width: `${(-r.value / span) * 100}%` }} />
-          </dd>
-          <dd className="pbar-val"><Delta value={r.value} digits={r.digits ?? 1} /></dd>
-        </div>
-      ))}
-    </dl>
-  );
+// ---- 回响轨道：事件当日、一个月后、三个月后，各偏离日常波动多少 ----
+export interface EchoTrackProps {
+  reaction: Pick<Reaction, 'z' | 'z20' | 'z60' | 'pattern' | 'asset' | 'assetName' | 'kind' | 'daysSince'>
+    & Partial<Pick<Reaction, 'move' | 'excess' | 'post20Move' | 'move60' | 'overlap20' | 'benchmark'>>;
+  compact?: boolean;
 }
 
-/** 走势小线：只看形状，末端一个点。 */
-export function Spark({ values, width = 88, height = 28, label }: { values: number[]; width?: number; height?: number; label: string }) {
-  if (values.length < 2) return null;
-  const lo = Math.min(...values);
-  const span = Math.max(...values) - lo || 1;
-  const x = (i: number) => 2 + (i / (values.length - 1)) * (width - 6);
-  const y = (v: number) => 3 + (1 - (v - lo) / span) * (height - 6);
-  return (
-    <svg className="spark" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
-      <polyline points={values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} />
-      <circle cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="2.5" />
+const clampZ = (z: number) => Math.max(-3.2, Math.min(3.2, z));
+const STRONG = 1.5;
+
+/** 三个时点一条线，灰带是 ±1.5σ 的日常范围：走出灰带才算数。完整版每个时点标出实际涨跌和 σ。 */
+export function EchoTrack({ reaction: r, compact = false }: EchoTrackProps) {
+  const unit = r.kind === 'rate' ? 'bp' : '%';
+  const text = (v: number | null | undefined) => (v === null || v === undefined ? null : `${signed(v, 1)}${unit}`);
+  const bench = r.benchmark ?? (r.kind === 'rate' ? 'UST' : 'QQQ');
+  const rate = r.kind === 'rate';
+  const hint = (what: string, z: number | null) => (z === null ? what : `${what} · ${signed(z, 1)}σ${rate ? '' : ` vs ${bench}`}`);
+  const pts = [
+    { key: 'Day 1', z: r.z, move: text(rate ? r.move : r.excess ?? r.move), wait: 0, hint: hint(rate ? 'Day move' : `Excess vs ${bench}`, r.z) },
+    { key: '1 month', z: r.z20, move: text(r.post20Move), wait: 20, hint: hint(`Next 20 trading days${r.overlap20 ? ` · ${r.overlap20} other events in window` : ''}`, r.z20) },
+    { key: '3 months', z: r.z60, move: text(r.move60), wait: 60, hint: hint('Next 60 trading days', r.z60) },
+  ];
+  const W = compact ? 64 : 300;
+  const H = compact ? 20 : 56;
+  const xs = compact ? [10, 32, 54] : [50, 150, 250];
+  const mid = H / 2;
+  const scale = (mid - (compact ? 2.5 : 5)) / 3.2;
+  const yOf = (z: number) => mid - clampZ(z) * scale;
+  const label = `${r.assetName} post-event (${ECHO_LABEL[r.pattern]}): ${pts.map((p) => `${p.key} ${p.z === null ? 'pending' : `${signed(p.z, 1)}σ`}`).join(', ')}`;
+  const path = pts.flatMap((p, i) => (p.z === null ? [] : [`${xs[i]},${yOf(p.z).toFixed(1)}`])).join(' ');
+  const plot = (
+    <svg viewBox={`0 0 ${W} ${H}`} width={compact ? W : undefined} height={compact ? H : undefined} aria-hidden="true">
+      <rect className="echo-band" x="0" y={mid - STRONG * scale} width={W} height={STRONG * 2 * scale} />
+      <line className="echo-zero" x1="0" x2={W} y1={mid} y2={mid} />
+      {path && <polyline className="echo-path" points={path} />}
+      {pts.map((p, i) => (p.z === null
+        ? <circle key={p.key} className="echo-dot-pending" cx={xs[i]} cy={mid} r={compact ? 1.8 : 3} />
+        : <circle key={p.key} className={`echo-dot${Math.abs(p.z) >= STRONG ? ' echo-dot-strong' : ''}`} cx={xs[i]} cy={yOf(p.z)} r={compact ? 2.4 : 4} />))}
     </svg>
   );
-}
-
-/** 一个总数由哪几块组成：一根横条按比例切开，名字和数值直接写在每一段下面。 */
-export function SplitBar({ parts, format }: { parts: { key: string; name: string; value: number }[]; format: (v: number) => string }) {
+  if (compact) return <span className="echo-track echo-track-compact" role="img" aria-label={label} title={label}>{plot}</span>;
   return (
-    <ul className="split">
-      {parts.map((p) => (
-        <li key={p.key} style={{ flexGrow: p.value }}>
-          <i aria-hidden="true" />
-          <span>{p.name}</span>
-          <span className="num">{format(p.value)}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="echo-track" role="group" aria-label={label}>
+      {plot}
+      <dl>
+        {pts.map((p) => (
+          <div key={p.key} title={p.hint}>
+            <dt>{p.key}</dt>
+            <dd className="num">
+              {p.z === null ? <span className="echo-wait">{p.wait ? `in ${Math.max(1, p.wait - r.daysSince)}D` : '—'}</span>
+                : <b>{p.move ?? `${signed(p.z, 1)}σ`}</b>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
 /**
- * IPO 走到哪一步：走过的是实心点，当前这一步加粗；当前这一段线按日子画到“今天”，
+ * IPO 走到哪一步：走过的是实心块，当前这一步是金色；当前这一段线按日子画到“今天”，
  * 下一步底下倒数还有几天。预计的日子过了还没确认，就写“待确认”，不替它往前走。
  */
+const IPO_STEP_EN: Record<string, string> = { 招股书: 'Filing', 路演: 'Roadshow', 定价: 'Pricing', 交易: 'Trading' };
+
 export function IpoSteps({ ipo, today }: { ipo: Ipo; today: string }) {
   const now = ipoAt(ipo, today);
   const cur = ipo.steps[now];
@@ -171,18 +195,18 @@ export function IpoSteps({ ipo, today }: { ipo: Ipo; today: string }) {
   const fill = cur && next ? Math.min(1, Math.max(0, daysBetween(cur.date, today) / Math.max(1, daysBetween(cur.date, next.date)))) : undefined;
   const left = next ? daysBetween(today, next.date) : 0;
   return (
-    <ol className="steps" aria-label={`${ipo.ticker} 的 IPO 进度`}>
+    <ol className="steps" aria-label={`${ipo.ticker} IPO progress`}>
       {ipo.steps.map((s, i) => (
         <li key={s.label} className={i < now ? 'done' : i === now ? 'now' : undefined} aria-current={i === now ? 'step' : undefined}>
           <i aria-hidden="true" />
           {i === now && fill !== undefined && (
-            <b className="steps-today" style={{ '--fill': fill } as CSSProperties} role="img" aria-label={`今天 ${shortDate(today)}`} />
+            <b className="steps-today" style={{ '--fill': fill } as CSSProperties} role="img" aria-label={`Today ${shortDate(today)}`} />
           )}
-          <span className="steps-label">{s.label}</span>
+          <span className="steps-label">{IPO_STEP_EN[s.label] ?? s.label}</span>
           <span className="steps-date num">
-            {s.expected && i > now ? '预计 ' : ''}{shortDate(s.date)}{i === now && next && s.date < today ? ' 起' : ''}
+            {s.expected && i > now ? 'Est. ' : ''}{shortDate(s.date)}{i === now && next && s.date < today ? ' →' : ''}
           </span>
-          {i === now + 1 && <span className="steps-left">{left > 1 ? `${left} 天后` : left === 1 ? '明天' : left === 0 ? '今天' : '待确认'}</span>}
+          {i === now + 1 && <span className="steps-left">{left > 1 ? `in ${left}d` : left === 1 ? 'Tomorrow' : left === 0 ? 'Today' : 'TBC'}</span>}
         </li>
       ))}
     </ol>

@@ -1,7 +1,7 @@
 // 起草条目的核心：候选报道 → 提示词 → 模型 → 本地校验 → 草稿 → 收下时写进账本。
 // 模型只负责"挑哪几条、怎么写"。日期、时段、信源链接由这里按实际抓到的报道填；市场反应照旧由 compute.ts 计算。
 // 这个文件不碰实时通道，所以可以单独拿来测试。
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -10,10 +10,8 @@ import type { CalendarItem, Change, DraftEngine, Ipo, Metric, Novelty, Official,
 import { DATA, LEDGER_DIR, loadLedger, ROOT, type Ledger } from './store.ts';
 import { eastern, isoOf } from './time.ts';
 
-/** Gemini 只允许这一个型号。写死在这里，不读环境变量，也没有别的入口能改。 */
-export const GEMINI_MODEL = 'gemini-4-hydrogen';
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
-export const KEY_FILE = path.join(ROOT, '.local', 'gemini-key');
+/** 固定使用本机 Antigravity 的 Gemini 4 Neon (Medium)。 */
+export const ANTIGRAVITY_MODEL = 'gemini-4-neon-medium';
 const RULES_FILE = path.join(DATA, 'curation-rules.md');
 
 const TEXT_CAP = 900; // 每篇报道送给模型的正文上限（字符）
@@ -112,7 +110,7 @@ export interface PromptExtra {
 export function buildPrompt(L: Ledger, cands: Candidate[], today: string, extra: PromptExtra = {}) {
   const system = fs.readFileSync(RULES_FILE, 'utf8');
   const entities = L.entities.map((e) => `${e.id}｜${e.zh}｜${e.name}｜${e.layer}｜${e.ticker ?? e.ipo?.ticker ?? '未上市'}`);
-  const metrics = L.metrics.map((m) => `${m.id}｜${m.entity}｜${m.name}${m.unit ? `（${m.unit}）` : ''}｜${m.history.at(-1)?.text ?? ''}`);
+  const metrics = L.metrics.filter((m) => !m.computed).map((m) => `${m.id}｜${m.entity}｜${m.name}${m.unit ? `（${m.unit}）` : ''}｜${m.history.at(-1)?.text ?? ''}`);
   const calendar = L.calendar.filter((c) => c.date === '' || c.date >= today).map((c) => `${c.id}｜${c.date || c.dateNote || '未定'}｜${c.entity}｜${c.title}`);
   // 文件里的先后不等于日期先后（补录的旧事也插在最前面），所以按日期取最近的。
   const recent = [
@@ -248,8 +246,19 @@ const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 /** 条目里出现的数（两位以上或带小数），日期和年份不算。 */
 const numbersIn = (s: string) => [...new Set((s.replace(/,/g, '').replace(/\d{4}\s*年|\d{1,2}\s*月|\d{1,2}\s*日|20\d{2}/g, ' ').match(/\d+(?:\.\d+)?/g) ?? []).filter((x) => x.length >= 2))];
 
-/** 中文和数字、英文之间留一个空格，和账本里已有条目的写法一致。只动间距，不动内容。 */
-export const spaced = (s: string) => s
+/** 清单内公司的中文名一律写成看板使用的英文名。 */
+const COMPANY_NAMES: [RegExp, string][] = [
+  [/三星电子/g, 'Samsung Electronics'], [/三星/g, 'Samsung'], [/SK\s?海力士/g, 'SK hynix'], [/美光科技|美光/g, 'Micron'],
+  [/亚马逊云科技/g, 'AWS'], [/亚马逊/g, 'Amazon'], [/谷歌/g, 'Google'], [/微软/g, 'Microsoft'], [/甲骨文/g, 'Oracle'],
+  [/英伟达/g, 'Nvidia'], [/台积电/g, 'TSMC'], [/博通/g, 'Broadcom'], [/英特尔/g, 'Intel'], [/软银/g, 'SoftBank'], [/苹果/g, 'Apple'],
+];
+export const companyNames = (s: string) => COMPANY_NAMES.reduce((t, [re, en]) => t.replace(re, (m, at: number, all: string) => {
+  const cjk = (c?: string) => !!c && /[\u3400-\u9fffA-Za-z0-9]/.test(c);
+  return `${cjk(all[at - 1]) ? ' ' : ''}${en}${cjk(all[at + m.length]) ? ' ' : ''}`;
+}), s);
+
+/** 中文和数字、英文之间留一个空格，和账本里已有条目的写法一致。只动间距和公司名写法，不动内容。 */
+export const spaced = (s: string) => companyNames(s)
   .replace(/([\u3400-\u9fff])([+\-−](?=[\d$])|[A-Za-z0-9$])/g, '$1 $2')
   .replace(/([A-Za-z0-9%])([\u3400-\u9fff])/g, '$1 $2')
   .replace(/([A-Za-z])([+−](?=\d))/g, '$1 $2'); // PPI+0.3% → PPI +0.3%；连字符不动（GPT-4）
@@ -291,7 +300,7 @@ export function buildDrafts(output: unknown, cands: Candidate[], L: Ledger, engi
   const list = (output as { drafts?: unknown })?.drafts;
   if (!Array.isArray(list)) throw new Error('模型返回的内容格式不正确');
   const entityIds = new Set(L.entities.map((e) => e.id));
-  const metricIds = new Set(L.metrics.map((m) => m.id));
+  const metricIds = new Set(L.metrics.filter((m) => !m.computed).map((m) => m.id));
   const calIds = new Set(L.calendar.map((c) => c.id));
   const flowEnds = new Set(L.entities.filter((e) => e.layer !== 'chain' && e.id !== 'fed' && e.id !== 'ust').map((e) => e.id));
   const money = L.relations.filter((r) => r.kind !== 'rate');
@@ -521,8 +530,8 @@ export function applyDraft(L: Ledger, d: StoredDraft): Applied {
     } else if (s.zh && s.role) {
       let oid = surname.replace(/[^a-z]/g, '') || `o-${d.id}`;
       for (let k = 2; L.officials.some((o) => o.id === oid); k++) oid = `${surname}-${k}`;
-      // 是不是当年票委，模型说不准：新加的人先不标，要标由人来改
-      L.officials.push({ id: oid, name: s.name, zh: s.zh, role: s.role, voter2026: false, statements: [statement] });
+      // 当年票委按职务推：理事会成员和纽约联储固定有票，其余按 2026 年轮值（美联储官网公布）
+      L.officials.push({ id: oid, name: s.name, zh: s.zh, role: s.role, voter2026: /^主席|副主席|理事|纽约|克利夫兰|费城|达拉斯|明尼阿波利斯/.test(s.role), statements: [statement] });
       official = { id: oid, created: true };
     }
   }
@@ -756,113 +765,123 @@ export function removeEntry(e: Entered, dir = LEDGER_DIR) {
   }
 }
 
-// ---------- 通道一：本机的 Claude 订阅 ----------
+// ---------- 模型通道：本机 Antigravity CLI（Neon） ----------
 
-// 筛报道、照规则填表，用不着最高档的思考。不指定时沿用命令行的默认档位，实测同样一批报道从 85 秒到 501 秒不等。
-const CLAUDE_EFFORT = 'medium';
+/** 读取 macOS 系统代理设置，确保后台 launchd / 非登录 shell 下 agy 也能通过代理访问模型。 */
+function macSystemProxy(): string | undefined {
+  if (process.platform !== 'darwin') return undefined;
+  try {
+    const out = execFileSync('scutil', ['--proxy'], { encoding: 'utf8', timeout: 2000 });
+    const get = (k: string) => out.match(new RegExp(`\\b${k}\\s*:\\s*(\\S+)`))?.[1];
+    if (get('HTTPSEnable') === '1' && get('HTTPSProxy') && get('HTTPSPort')) {
+      return `http://${get('HTTPSProxy')}:${get('HTTPSPort')}`;
+    }
+    if (get('HTTPEnable') === '1' && get('HTTPProxy') && get('HTTPPort')) {
+      return `http://${get('HTTPProxy')}:${get('HTTPPort')}`;
+    }
+  } catch { /* 忽略：无代理或非 macOS */ }
+  return undefined;
+}
 
-// 起一个不带工具的 claude 命令行进程：只做文字进、结构化文字出，读不了文件，也上不了网。
-// 环境里凡是 CLAUDE / ANTHROPIC 开头的变量都去掉，让它用命令行自己的登录状态，而不是别的会话的。
-function claudeEnv() {
+// 去掉可能来自外层会话的 ANTIGRAVITY_* 变量，让 agy 以独立无头进程运行；补齐 PATH 与系统代理。
+function agyEnv() {
   const env: NodeJS.ProcessEnv = {};
-  for (const [k, v] of Object.entries(process.env)) if (!/^(CLAUDE|ANTHROPIC)/i.test(k)) env[k] = v;
+  for (const [k, v] of Object.entries(process.env)) if (!/^ANTIGRAVITY_/i.test(k)) env[k] = v;
   env.PATH = [...new Set(['/opt/homebrew/bin', '/usr/local/bin', path.join(os.homedir(), '.local', 'bin'), ...(process.env.PATH ?? '').split(':')])].filter(Boolean).join(':');
+  if (!env.HTTPS_PROXY && !env.https_proxy) {
+    const proxy = macSystemProxy();
+    if (proxy) {
+      env.HTTPS_PROXY = proxy;
+      env.HTTP_PROXY = proxy;
+    }
+  }
   return env;
 }
 
-function runClaude(args: string[], stdin: string, timeoutMs: number) {
+function agyWorkDir() {
+  const cwd = path.join(os.tmpdir(), 'compute-ledger-agy');
+  fs.mkdirSync(cwd, { recursive: true });
+  return cwd;
+}
+
+function runAgy(args: string[], timeoutMs: number) {
   return new Promise<{ code: number | null; out: string; err: string }>((resolve, reject) => {
-    const cwd = path.join(os.tmpdir(), 'compute-ledger-claude');
-    fs.mkdirSync(cwd, { recursive: true });
-    const p = spawn('claude', args, { cwd, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const cwd = agyWorkDir();
+    const p = spawn('agy', args, { cwd, env: agyEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     let err = '';
-    const timer = setTimeout(() => { p.kill('SIGTERM'); reject(new Error('Claude 超过时限没有答完')); }, timeoutMs);
+    const timer = setTimeout(() => { p.kill('SIGTERM'); reject(new Error('Antigravity Neon 超过时限没有答完')); }, timeoutMs);
     p.stdout.on('data', (d) => { out += d; });
     p.stderr.on('data', (d) => { err += d; });
     p.on('error', (e) => { clearTimeout(timer); reject(e); });
     p.on('close', (code) => { clearTimeout(timer); resolve({ code, out, err }); });
-    p.stdin.end(stdin);
   });
 }
 
-export interface ClaudeProbe { available: boolean; reason?: string }
+export interface AntigravityProbe { available: boolean; reason?: string }
 
-/** 这台机器上的 Claude 订阅现在能不能用。只取"是否登录、是否有订阅"，账号信息读完就丢，不记录也不外传。 */
-export async function probeClaude(): Promise<ClaudeProbe> {
+/** 检查本机 Antigravity CLI（agy）是否已安装可执行。 */
+export async function probeAntigravity(): Promise<AntigravityProbe> {
   try {
-    const { out } = await runClaude(['auth', 'status', '--json'], '', 20_000);
-    const j = JSON.parse(out) as { loggedIn?: boolean; authMethod?: string; subscriptionType?: string | null };
-    if (!j.loggedIn) return { available: false, reason: '没有登录' };
-    if (j.authMethod !== 'claude.ai' || !j.subscriptionType || j.subscriptionType === 'free') return { available: false, reason: '没有有效订阅' };
+    const { code } = await runAgy(['--help'], 10_000);
+    if (code !== 0) return { available: false, reason: `agy 异常退出（${code}）` };
     return { available: true };
   } catch (err) {
     const missing = (err as NodeJS.ErrnoException)?.code === 'ENOENT';
-    return { available: false, reason: missing ? '这台机器上没有 claude 命令' : '查不到订阅状态' };
+    return { available: false, reason: missing ? '这台机器上没有 agy 命令' : '无法启动 Antigravity CLI' };
   }
 }
 
 export class EngineError extends Error {
-  /** 订阅或授权层面的失败：之后这个通道应当显示为不可用 */
+  /** 登录或额度层面的失败：之后通道会标记为不可用并给出原因 */
   constructor(message: string, readonly auth = false) { super(message); }
 }
 
-export async function askClaude(system: string, input: string, effort = CLAUDE_EFFORT): Promise<{ output: unknown; model: string }> {
-  const args = ['-p', '--effort', effort, '--output-format', 'json', '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--system-prompt', system, '--json-schema', JSON.stringify(OUTPUT_SCHEMA)];
+export async function askAntigravity(system: string, input: string, model = ANTIGRAVITY_MODEL): Promise<{ output: unknown; model: string }> {
+  const cwd = agyWorkDir();
+  const schemaFile = path.join(cwd, 'output-schema.json');
+  fs.writeFileSync(schemaFile, JSON.stringify(OUTPUT_SCHEMA));
+  const prompt = [
+    system,
+    '重要约束：不要调用任何工具，不要读写任何文件，不要联网，仅依据下方提供的报道原文直接输出符合 JSON Schema 的结构化结果。',
+    input,
+  ].join('\n\n---\n\n');
+  const args = [
+    '--model', model,
+    '--output-format', 'json',
+    '--disable-slash-commands',
+    '--json-schema', schemaFile,
+    '--print', prompt,
+  ];
   let res: { code: number | null; out: string; err: string };
   try {
-    res = await runClaude(args, input, 15 * 60_000);
+    res = await runAgy(args, 15 * 60_000);
   } catch (err) {
-    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') throw new EngineError('本机未安装 Claude Code', true);
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') throw new EngineError('本机未安装 Antigravity CLI（agy）', true);
     throw err;
   }
-  let j: { is_error?: boolean; subtype?: string; result?: string; structured_output?: unknown; api_error_status?: number | null; modelUsage?: Record<string, unknown> };
-  try { j = JSON.parse(res.out); } catch { throw new EngineError(`Claude 返回异常：${(res.err || res.out).trim().slice(0, 200) || `退出码 ${res.code}`}`); }
-  if (j.is_error || j.subtype !== 'success') {
-    const msg = String(j.result ?? j.subtype ?? '').slice(0, 200);
-    const auth = [401, 402, 403].includes(Number(j.api_error_status)) || /log ?in|logged|unauthori|subscription|credit|billing/i.test(msg);
-    throw new EngineError(`Claude 未完成作答：${msg}`, auth);
+  type AgyBody = { status?: string; response?: string; structured_output?: unknown; error?: string };
+  let j: AgyBody;
+  const trimmed = res.out.trim();
+  try {
+    j = JSON.parse(trimmed) as AgyBody;
+  } catch {
+    const lastLine = trimmed.split('\n').reverse().find((l) => l.trim().startsWith('{'));
+    if (lastLine) {
+      try { j = JSON.parse(lastLine) as AgyBody; }
+      catch { throw new EngineError(`Antigravity 返回异常：${(res.err || res.out).trim().slice(0, 200) || `退出码 ${res.code}`}`); }
+    } else {
+      const msg = (res.err || res.out).trim().slice(0, 200) || `退出码 ${res.code}`;
+      const auth = /log ?in|logged|unauthori|auth|eligib|quota|billing/i.test(msg);
+      throw new EngineError(`Antigravity 返回异常：${msg}`, auth);
+    }
   }
-  const output = j.structured_output ?? JSON.parse(String(j.result ?? ''));
-  return { output, model: Object.keys(j.modelUsage ?? {}).join(' + ') || 'claude' };
-}
-
-// ---------- 通道二：Gemini API，只用 gemini-4-hydrogen ----------
-
-export const readGeminiKey = () => { try { return fs.readFileSync(KEY_FILE, 'utf8').trim(); } catch { return ''; } };
-
-export async function askGemini(system: string, input: string, key = readGeminiKey()): Promise<{ output: unknown; model: string }> {
-  if (!key) throw new EngineError('尚未保存 Gemini API 密钥', true);
-  const res = await fetch(GEMINI_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key, 'Api-Revision': '2026-05-20' },
-    body: JSON.stringify({
-      model: GEMINI_MODEL,
-      system_instruction: system,
-      input,
-      store: false, // 不让 Google 那边留存这次往来
-      response_format: { type: 'text', mime_type: 'application/json', schema: OUTPUT_SCHEMA },
-    }),
-    signal: AbortSignal.timeout(15 * 60_000),
-  });
-  type GeminiBody = {
-    model?: string; status?: string; error?: { message?: string; status?: string };
-    steps?: { type?: string; content?: { type?: string; text?: string }[] }[];
-  };
-  const raw = await res.json().catch(() => null) as GeminiBody | GeminiBody[] | null;
-  // 出错时 Google 有时把内容包在一层数组里（实测：密钥无效时就是这样）
-  const body = Array.isArray(raw) ? raw[0] ?? null : raw;
-  if (!res.ok) {
-    // 型号不存在、额度用完、地区不支持，都照 Google 的原话报出来；不会改用别的型号重试。
-    const msg = String(body?.error?.message ?? '没有说明').slice(0, 200);
-    const badKey = res.status === 401 || res.status === 403 || /api key/i.test(msg);
-    throw new EngineError(`Gemini 返回 ${res.status}：${msg}`, badKey);
+  if (j.status !== 'SUCCESS' || res.code !== 0) {
+    const msg = String(j.error ?? j.response ?? j.status ?? res.err ?? '').trim().slice(0, 200);
+    const auth = /log ?in|logged|unauthori|auth|eligib|quota|billing/i.test(msg);
+    throw new EngineError(`Antigravity Neon 未完成作答：${msg || `退出码 ${res.code}`}`, auth);
   }
-  const model = String(body?.model ?? '').replace(/^models\//, '');
-  if (model !== GEMINI_MODEL && !model.startsWith(`${GEMINI_MODEL}-`)) {
-    throw new EngineError(`实际作答的模型是「${model || '未返回'}」，不是 ${GEMINI_MODEL}，结果已丢弃`);
-  }
-  if (body?.status !== 'completed') throw new EngineError(`Gemini 未完成作答（${body?.status ?? '状态未知'}）`);
-  const text = (body.steps ?? []).filter((s) => s.type === 'model_output').flatMap((s) => s.content ?? []).filter((c) => c.type === 'text').map((c) => c.text ?? '').join('');
-  try { return { output: JSON.parse(text), model }; } catch { throw new EngineError('Gemini 返回的内容格式不正确'); }
+  const output = j.structured_output ?? (j.response ? JSON.parse(j.response) : undefined);
+  if (!output) throw new EngineError('Antigravity Neon 返回内容为空');
+  return { output, model };
 }

@@ -1,6 +1,9 @@
 // 账本自检：每次改完 data/ledger 之后跑 `npm run check`。
 // 检查的是结构和引用，不检查事实对不对。
+import { MEASURES } from '../shared/gauges.ts';
+import type { Gauge } from '../shared/types.ts';
 import { loadLedger, loadSeries } from '../server/store.ts';
+import { LOGOS } from '../src/logos.ts';
 
 const L = loadLedger();
 const S = loadSeries();
@@ -10,6 +13,7 @@ const need = (ok: unknown, msg: string) => { if (!ok) errors.push(msg); };
 
 const entityIds = new Set(L.entities.map((e) => e.id));
 const metricIds = new Set(L.metrics.map((m) => m.id));
+const changeIds = new Set(L.changes.map((c) => c.id));
 const calIds = new Set(L.calendar.map((c) => c.id));
 const srcIds = new Set(Object.keys(L.sources));
 const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -19,10 +23,12 @@ const unique = (ids: string[], what: string) => {
 };
 
 unique(L.entities.map((e) => e.id), '主体');
+for (const e of L.entities) if (e.layer !== 'chain') need(LOGOS[e.id], `主体 ${e.id}：src/logos.ts 里没有标志，地图上会是空圆`);
 unique(L.relations.map((r) => r.id), '关系');
 unique(L.metrics.map((m) => m.id), '指标');
 unique(L.changes.map((c) => c.id), '变动');
 unique(L.calendar.map((c) => c.id), '验证点');
+unique(L.theses.map((t) => t.id), '假设');
 
 for (const e of L.entities) {
   if (e.ticker) need(S.has(e.ticker), `主体 ${e.id}：data/series 里没有 ${e.ticker}`);
@@ -78,6 +84,48 @@ for (const c of L.calendar) {
   need(entityIds.has(c.entity), `验证点 ${c.id}：主体不存在`);
   if (c.src) need(srcIds.has(c.src), `验证点 ${c.id}：信源 ${c.src} 不存在`);
 }
+const checkGauges = (who: string, gauges: Gauge[]) => {
+  unique(gauges.map((g) => g.id), `${who} 的指标`);
+  for (const g of gauges) {
+    const at = `${who}：指标「${g.label}」`;
+    need([g.series, g.metric, g.sum?.length].filter(Boolean).length === 1, `${at}的行情、指标、加总必须三选一`);
+    for (const s of [g.series, g.vs]) if (s) need(S.has(s), `${at}的序列 ${s} 不存在`);
+    for (const m of g.metric ? [g.metric] : g.sum ?? []) need(metricIds.has(m), `${at}的指标 ${m} 不存在`);
+    if (g.measure) need(MEASURES[g.measure]?.from === (g.series ? 'series' : 'metric'), `${at}的算法 ${g.measure} 不适用`);
+    need(Number.isFinite(g.confirms) && Number.isFinite(g.breaks) && g.confirms !== g.breaks, `${at}的两条线不完整`);
+    if (!g.basis?.trim()) warn.push(`${at}没有写阈值依据`);
+    need(g.maxAge === undefined || g.maxAge > 0, `${at}的时限不对`);
+  }
+};
+unique(L.cycle.map((d) => d.id), '周期盘');
+for (const d of L.cycle) checkGauges(`周期盘 ${d.id}`, d.gauges);
+for (const [id, p] of Object.entries(L.profiles)) {
+  need(entityIds.has(id), `公司介绍 ${id}：主体不存在`);
+  need(p.what?.trim() && p.money?.trim() && p.chain?.trim() && p.watch?.length > 0, `公司介绍 ${id}：内容不全`);
+}
+for (const t of L.theses) {
+  need(t.id && t.title?.trim() && t.horizon?.trim(), `假设 ${t.id || '(空)'}：缺 id、标题或观察周期`);
+  need(t.statement?.trim() && t.wrong?.trim(), `观点 ${t.id}：缺论述，或没写什么说明它错了`);
+  need(isDate(t.updatedAt), `假设 ${t.id}：updatedAt 格式应为 YYYY-MM-DD`);
+  need(Array.isArray(t.entities) && t.entities.length > 0, `假设 ${t.id}：至少应关联一个主体`);
+  for (const id of t.entities ?? []) need(entityIds.has(id), `假设 ${t.id}：关联主体 ${id} 不存在`);
+  for (const id of t.metrics ?? []) need(metricIds.has(id), `假设 ${t.id}：关联指标 ${id} 不存在`);
+  for (const id of t.changes ?? []) need(changeIds.has(id), `假设 ${t.id}：关联变动 ${id} 不存在`);
+  for (const id of t.calendar ?? []) need(calIds.has(id), `假设 ${t.id}：关联验证点 ${id} 不存在`);
+  need(t.breakAt >= 1 && t.breakAt <= Math.max(1, t.gauges.length), `观点 ${t.id}：breakAt 超出指标条数`);
+  checkGauges(`观点 ${t.id}`, t.gauges);
+  if (!t.evidence?.length) warn.push(`观点 ${t.id}：没有列出证据`);
+  for (const [i, e] of (t.evidence ?? []).entries()) {
+    need(e.claim?.trim() && e.figure?.trim() && e.asOf?.trim() && e.publisher?.trim() && /^https?:\/\//.test(e.url ?? ''), `观点 ${t.id}：第 ${i + 1} 条证据不完整`);
+    need(['filing', 'official', 'market', 'research', 'media'].includes(e.tier), `观点 ${t.id}：第 ${i + 1} 条证据的来源类别不对`);
+  }
+  for (const [i, x] of (t.tests ?? []).entries()) need(x.question?.trim() && x.method?.trim() && x.sample?.trim() && x.result?.trim() && x.limits?.trim() && ['supports', 'mixed', 'rejects'].includes(x.verdict), `观点 ${t.id}：第 ${i + 1} 项历史检验不完整`);
+  need(Array.isArray(t.notes), `假设 ${t.id}：notes 必须为数组`);
+  for (const [idx, n] of (t.notes ?? []).entries()) {
+    need(isDate(n.date), `假设 ${t.id}：notes[${idx}] 日期格式应为 YYYY-MM-DD`);
+    need(Boolean(n.text?.trim()), `假设 ${t.id}：notes[${idx}] 复盘内容不能为空`);
+  }
+}
 const used = new Set<string>([
   ...L.relations.flatMap((r) => [r.src, ...(r.refs ?? [])]), ...L.changes.map((c) => c.src), ...L.calendar.map((c) => c.src ?? ''),
   ...L.metrics.flatMap((m) => m.history.map((h) => h.src)), ...L.officials.flatMap((o) => o.statements.map((s) => s.src)),
@@ -85,7 +133,7 @@ const used = new Set<string>([
 ]);
 for (const id of srcIds) if (!used.has(id)) warn.push(`信源 ${id}：没有被引用`);
 
-console.log(`主体 ${L.entities.length} · 关系 ${L.relations.length} · 指标 ${L.metrics.length} · 变动 ${L.changes.length} · 验证点 ${L.calendar.length} · 信源 ${srcIds.size} · 行情序列 ${S.size}`);
+console.log(`主体 ${L.entities.length} · 关系 ${L.relations.length} · 指标 ${L.metrics.length} · 变动 ${L.changes.length} · 验证点 ${L.calendar.length} · 假设 ${L.theses.length} · 信源 ${srcIds.size} · 行情序列 ${S.size}`);
 for (const w of warn) console.log(`  提示  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`  错误  ${e}`);

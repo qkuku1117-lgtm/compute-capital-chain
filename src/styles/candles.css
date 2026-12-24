@@ -1,0 +1,97 @@
+/* ================= Standings：各组放在同一把尺子上 ================= */
+.st-row { display: grid; grid-template-columns: 116px minmax(0, 1fr); padding: 8px 0; }
+.st-row + .st-row { border-top: 1px solid var(--line); }
+.st-row h3 { font: 600 var(--t-sm)/26px var(--sans); }
+.st-track { position: relative; font: 500 14px/26px var(--sans); font-variant-numeric: tabular-nums lining-nums; }
+.st-top { padding: 4px 0 0; }
+.st-top .st-track { height: 50px; }
+.st-tick { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--t-2xs); font-weight: 400; line-height: 22px; color: var(--ink-3); }
+.st-track > i { position: absolute; inset-block: -8px; width: 0; border-left: 1px solid var(--line); }
+.st-track > .is-zero { border-color: var(--line-2); }
+.st-track > .st-index { border-left: 1px solid var(--bronze); }
+.st-track > .st-etf { inset-block: 0 auto; width: 5px; margin-left: -2px; border: 0; background: var(--ink); }
+.st-name { position: absolute; height: 26px; padding: 0 3px; border: 0; background: none; font: inherit; color: var(--ink-2); text-align: left; white-space: nowrap; }
+.st-text { display: inline-block; line-height: 20px; background: var(--bg); }
+.st-dot { position: absolute; top: 10px; width: 6px; height: 6px; background: var(--ink-3); }
+.st-name.is-etf { font-weight: 700; color: var(--ink); }
+.st-name.is-index { top: 0; color: var(--bronze-ink); }
+.st-name:hover { color: var(--ink); }
+.st-name[aria-pressed="true"] { color: var(--gold-ink); }
+.st-name[aria-pressed="true"] .st-text { box-shadow: 0 2px 0 var(--gold); }
+.st-name[aria-pressed="true"] .st-dot { background: var(--gold); }
+.st-name.is-young { font-size: var(--t-xs); font-weight: 400; color: var(--ink-3); }
+
+.st-panel { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 48px; margin-top: 8px; padding: 22px 0 8px; border-top: 1px solid var(--line-2); scroll-margin: 84px 0 16px; }
+.st-chart { display: grid; gap: 8px; min-width: 0; }
+.st-chart h3 { display: flex; align-items: baseline; gap: 10px; font: 600 var(--t-lg)/1.3 var(--sans); }
+.st-chart h3 span { font-size: var(--t-xs); font-weight: 400; color: var(--ink-3); }
+.st-chart h3 a { margin-left: 10px; font-size: var(--t-xs); font-weight: 400; color: var(--ink-2); }
+.st-reads { align-self: center; }
+.st-reads > div { padding: 9px 0; border-top: 1px solid var(--line); }
+.st-reads > div:first-child { border-top: 0; }
+.st-reads dt { font-size: var(--t-xs); color: var(--ink-2); }
+.st-reads dd { font: 500 20px/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+.st-reads > div:first-child dd { color: var(--gold-ink); }
+
+@media (max-width: 760px) {
+  .st-row { grid-template-columns: minmax(0, 1fr); }
+  .st-top > span { display: none; }
+  .st-track { font-size: 13px; }
+  .st-track > i { inset-block: 0 -8px; }
+  .st-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .st-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-self: start; }
+  .st-reads > div:first-child { border-top: 1px solid var(--line); }
+}
+
+/* ================= 图表共用（月 K 大图与折线图） ================= */
+.chart { position: relative; }
+.chart > svg, .kchart-stage > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kchart-stage { position: relative; }
+
+.grid { stroke: var(--line); stroke-width: 1; }
+.axis { font: 400 12px var(--sans); font-variant-numeric: tabular-nums; fill: var(--ink-3); }
+.axis.is-year { font-weight: 600; fill: var(--ink-2); }
+.chart-wait { display: grid; place-items: center; height: 220px; color: var(--ink-3); }
+
+/* ---------- 蜡烛 ---------- */
+.kchart { --k-avg: var(--bronze); }
+.plate .kchart { --k-avg: color-mix(in srgb, var(--p-gold) 76%, var(--plate)); }
+/* 亮 = 收高，暗 = 收低，都是实心；金 = 本月。版画里永远是深底，单独给一套 */
+.k { --k-up: light-dark(color-mix(in srgb, var(--gold) 26%, var(--raise)), var(--ink)); --k-up-edge: light-dark(var(--ink-2), var(--ink)); --k-down: light-dark(var(--ink), color-mix(in srgb, var(--ink) 26%, var(--bg))); --k-down-edge: light-dark(var(--ink), color-mix(in srgb, var(--ink) 48%, var(--bg))); --k-wick: var(--ink-2); }
+.plate .k { --k-up: var(--p-ink); --k-up-edge: var(--p-ink); --k-down: color-mix(in srgb, var(--p-ink) 24%, var(--plate)); --k-down-edge: color-mix(in srgb, var(--p-ink) 50%, var(--plate)); --k-wick: var(--p-ink-2); }
+.k path { fill: none; }
+.k .k-wick { stroke: var(--k-wick); }
+.k .k-wick.is-down { stroke: var(--k-down-edge); }
+.k .k-up { fill: var(--k-up); stroke: var(--k-up-edge); }
+.k .k-down { fill: var(--k-down); stroke: var(--k-down-edge); }
+.k .k-wick.is-now { stroke: var(--gold); }
+.k .k-now { fill: var(--gold); stroke: var(--gold); }
+.k .k-now.is-down { fill: color-mix(in srgb, var(--gold) 40%, var(--bg)); }
+.k .k-avg { stroke: var(--k-avg); stroke-width: 2; stroke-linejoin: round; }
+
+/* ---------- 月 K 大图 ---------- */
+.kchart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.kchart-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; min-height: 24px; font-size: var(--t-xs); color: var(--ink-2); }
+.kchart-read > b { min-width: 58px; font: 500 var(--t-md)/1.5 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); }
+.kchart-read > .kchart-month { min-width: 80px; font-weight: 400; }
+.kchart-month span { margin-right: 12px; color: var(--gold-ink); }
+.kchart-ohlc { display: inline-flex; flex-wrap: wrap; gap: 4px 16px; }
+.kchart-ohlc i { margin-right: 5px; font-style: normal; color: var(--ink-3); }
+.kchart-avg { display: inline-flex; align-items: baseline; gap: 7px; }
+.kchart-avg i { align-self: center; width: 18px; height: 2px; background: var(--k-avg); }
+.kchart-avg b { font-weight: 500; color: var(--ink); }
+.kchart-span { margin-left: auto; }
+.kchart-span { align-self: center; }
+.kchart-span button { padding: 3px 11px; }
+.kchart-proxy + .kchart-proxy { margin-top: 28px; }
+.kchart-proxy h4 { margin: 0 0 6px; font: 600 var(--t-md)/1.4 var(--sans); }
+.kchart-stage:focus-visible { outline-offset: 6px; }
+.kchart-last-line { stroke: var(--gold); }
+.kchart-last { font: 600 14px var(--sans); font-variant-numeric: tabular-nums; fill: var(--gold-ink); }
+.kchart-event { fill: var(--ink-3); opacity: .6; }
+.kchart-event.is-on { fill: var(--gold); opacity: 1; }
+.kchart-col-hover { fill: var(--tint); }
+.kchart-col-selected { fill: color-mix(in srgb, var(--gold) 22%, transparent); }
+.kchart-news { display: flex; gap: 12px; min-height: 20px; font-size: var(--t-xs); line-height: 20px; color: var(--ink-2); }
+.kchart-news > .num { flex: none; color: var(--ink-3); }
+.kchart-news-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

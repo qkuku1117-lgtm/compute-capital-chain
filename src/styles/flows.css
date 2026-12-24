@@ -1,0 +1,136 @@
+/* ---------- 地图页 ---------- */
+/* 三类资金的颜色全站一致：订单蓝灰、股权酒红、信贷古铜 */
+.k-order { --k: var(--slate); }
+.k-equity { --k: var(--wine); }
+.k-credit { --k: var(--bronze); }
+.k-rate { --k: var(--gold); }
+/* 线束都是实线，这一页的图例也用实线 */
+:is(.fl-plate, .fl-rank, .fl-loops) .sw { border-top-style: solid; border-top-width: 3px; }
+
+/* 地图直接印在纸上，不垫深色版画：标题与筛选一行，下面一列一层 */
+.fl-plate { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 26px 32px; padding-top: 34px; }
+.fl-plate .plate-title { background: none; color: var(--ink); }
+.fl-controls { justify-self: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 20px; }
+.fl-scale { display: flex; align-items: center; gap: 8px; font-size: var(--t-xs); color: var(--ink-2); }
+.fl-scale i { width: 26px; background: var(--line-2); }
+.fl-map { grid-column: 1 / -1; position: relative; min-width: 0; }
+/* 悬停要跟手：亮暗直接切换，不做淡变 */
+.fl-map > svg { display: block; overflow: visible; position: relative; will-change: transform; }
+.fl-heads text { font: 500 12px var(--sans); fill: var(--ink-2); }
+
+/* 平时只留大额的几条，其余极淡，指到公司才显出来 */
+.fl-strand { opacity: .09; }
+.fl-strand.is-on { opacity: 1; }
+.is-picked .fl-strand:not(.is-on) { opacity: .04; }
+.fl-g0 { stop-color: var(--k); stop-opacity: .22; }
+.fl-g1 { stop-color: var(--k); stop-opacity: .78; }
+.fl-dots { fill: none; stroke: var(--k); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: .1 4.5; }
+.fl-tip-end { fill: var(--k); }
+.fl-grab { fill: none; stroke: transparent; pointer-events: stroke; }
+
+.fl-node { cursor: pointer; text-decoration: none; outline: none; }
+/* 变暗时底色仍然不透明，线才不会从标志后面透出来 */
+.fl-node.is-dim > :is(text, .fl-logo) { opacity: .32; }
+.fl-node.is-dim > :is(.fl-disc, .fl-disc-in) { stroke-opacity: .3; }
+.fl-disc { fill: var(--raise); stroke: var(--line); stroke-width: 1; }
+.is-lab .fl-disc { stroke: var(--gold); }
+.fl-new { fill: var(--news); stroke: var(--bg); stroke-width: 2; }
+.fl-disc-in { fill: none; stroke: var(--line); }
+.is-lab .fl-disc-in { stroke: var(--gold); stroke-opacity: .5; }
+.fl-node:is(:hover, :focus-visible) .fl-disc { stroke: var(--gold); stroke-width: 2; }
+.fl-node:focus-visible .fl-disc { fill: var(--fill); }
+.fl-logo { fill: var(--ink); overflow: visible; pointer-events: none; }
+.fl-sum, .fl-tag { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.fl-name { font: 500 14px var(--sans); fill: var(--ink); }
+.is-lab .fl-name { font-size: 15px; font-weight: 600; }
+.is-compact .fl-name { font-size: 12px; }
+.is-compact .is-lab .fl-name { font-size: 13px; }
+.fl-sum { font: 500 13px var(--sans); font-variant-numeric: tabular-nums; fill: var(--gold-ink); }
+.fl-note { font: 400 12px var(--sans); font-variant-numeric: tabular-nums; white-space: pre; fill: var(--ink-2); }
+.fl-note.is-sum { font-weight: 500; fill: var(--gold-ink); }
+.fl-sum.is-none { font-weight: 400; fill: var(--ink-2); }
+.fl-tag { font: 600 16px var(--sans); font-variant-numeric: tabular-nums; fill: var(--k); pointer-events: none; }
+.fl-tip-amt { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 6px; font: 500 var(--t-lg)/1.2 var(--sans); }
+.fl-tip-amt span { font: 400 var(--t-xs) var(--sans); color: var(--ink-2); }
+
+/* 选中公司的入口：月 K 缩样 */
+.fl-card { position: absolute; bottom: 0; right: 0; display: grid; gap: 8px; width: 208px; text-decoration: none; }
+.fl-card > b { font: 600 var(--t-lg)/1.3 var(--sans); }
+.fl-card-go { width: fit-content; font-size: var(--t-xs); color: var(--gold-ink); border-bottom: 1px solid currentColor; }
+.fl-candles { display: block; stroke: var(--ink-3); fill: color-mix(in srgb, var(--ink) 28%, var(--bg)); }
+.fl-candles .is-up { stroke: var(--ink); fill: var(--ink); }
+.fl-candles path { fill: none; }
+
+/* ---------- 按金额排的清单 ---------- */
+.fl-table { width: 100%; border-collapse: collapse; }
+.fl-table th { padding: 0 24px 10px 0; font: 500 var(--t-xs)/1.5 var(--sans); text-align: left; color: var(--ink-3); }
+.fl-table td { padding: 16px 24px 16px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.fl-c-amt { width: 190px; font: 500 22px/1.25 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fl-none { font: 400 var(--t-sm)/1.6 var(--sans); color: var(--ink-3); }
+.fl-tally { display: block; margin-top: 9px; }
+.fl-tally rect { fill: var(--k); opacity: .6; }
+.fl-c-from, .fl-c-to { width: 150px; font-weight: 600; line-height: 28px; }
+.fl-to { display: none; }
+.fl-c-kind { width: 110px; line-height: 28px; }
+.fl-table .fl-c-what { padding-right: 0; line-height: 1.75; }
+.fl-c-src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px; font-size: var(--t-xs); color: var(--ink-2); }
+.fl-more { margin-top: 8px; }
+
+/* ---------- 循环融资 ---------- */
+.fl-loops-sum { display: flex; align-items: baseline; gap: 12px; }
+.fl-loops-sum span { font-size: var(--t-xs); color: var(--ink-2); }
+.fl-loops-sum b { font: 500 var(--t-lg)/1 var(--sans); font-variant-numeric: tabular-nums; }
+.fl-defs { position: absolute; }
+.fl-loops .fl-disc { stroke: var(--line-2); }
+.fl-loops .fl-name { font-size: 14px; }
+.fl-guide { fill: none; stroke: var(--line); stroke-dasharray: 1 5; }
+.fl-roses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); padding-bottom: 12px; }
+.fl-rosette { display: block; width: 100%; max-width: 460px; height: auto; margin-inline: auto; overflow: visible; }
+.fl-edge { fill: none; stroke: var(--k); stroke-width: 1.3; opacity: .8; }
+.fl-petal { cursor: pointer; outline: none; }
+.fl-petal-fill { fill: color-mix(in srgb, var(--gold) 7%, transparent); }
+.fl-petal:is(:hover, .is-on) .fl-petal-fill { fill: color-mix(in srgb, var(--gold) 26%, transparent); }
+:is(.fl-petal, .fl-ring):is(:hover, .is-on) .fl-edge { opacity: 1; stroke-width: 1.8; }
+:is(.fl-petal, .fl-ring):is(:hover, :focus-visible, .is-on) .fl-disc { stroke: var(--gold); stroke-width: 1.6; }
+.fl-petal-amt { font: 400 13px var(--sans); font-variant-numeric: tabular-nums; fill: var(--ink-2); }
+.fl-rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid var(--line); }
+.fl-ring { display: grid; justify-items: center; align-content: start; gap: 3px; padding: 14px 8px 18px; border: 0; background: none; font: 500 var(--t-xs)/1.5 var(--sans); color: var(--ink); text-align: center; }
+.fl-ring svg { width: 168px; }
+.fl-legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; min-height: 190px; padding-top: 20px; border-top: 1px solid var(--line-2); }
+.fl-legs h3 { font-weight: 600; }
+.fl-leg-k { display: flex; align-items: baseline; gap: 12px; margin: 2px 0 4px; }
+.fl-leg-k b { font: 500 var(--t-lg)/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+.fl-leg-k .kind { align-self: center; }
+.fl-leg-t { line-height: 1.75; }
+
+/* ---------- 窄屏：清单改成一条一段 ---------- */
+@media (max-width: 1000px) {
+  .fl-table, .fl-table :is(tbody, td) { display: block; }
+  .fl-table thead { position: absolute; clip-path: inset(50%); }
+  .fl-table tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .fl-table td { width: auto; padding: 0; border: 0; }
+  .fl-c-from { order: 1; }
+  .fl-c-to { order: 2; }
+  .fl-c-kind { order: 3; margin-left: auto; }
+  .fl-c-amt { order: 4; flex: 1 0 100%; display: flex !important; align-items: center; gap: 12px; }
+  .fl-tally { margin: 0; }
+  .fl-c-what { order: 5; flex: 1 0 100%; }
+  .fl-to { display: inline; font-weight: 400; color: var(--ink-2); }
+}
+
+/* ---------- 手机 ---------- */
+@media (max-width: 760px) {
+  .fl-plate { padding-top: 22px; gap: 14px 16px; }
+  .fl-controls { display: contents; }
+  .fl-controls .seg { grid-area: 1 / 2; place-self: center end; }
+  .fl-controls .chips { grid-area: 2 / 1 / 3 / 3; margin-left: -8px; gap: 0; }
+  .fl-controls .chip { padding-inline: 8px 6px; gap: 6px; }
+  .fl-scale { grid-area: 2 / 1 / 3 / 3; place-self: center end; }
+  /* 手机上每 $10B 是 0.75px，见 layout.ts 的 bandOf */
+  .fl-scale i { width: 14px; height: 7.5px !important; }
+  .fl-scale { gap: 5px; }
+  .fl-card { position: sticky; top: auto; bottom: 0; z-index: 2; width: auto; grid-template-columns: 1fr auto; align-items: center; margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter); background: var(--bg); border-top: 1px solid var(--gold); }
+  .fl-candles { grid-area: 1 / 2 / 3 / 3; }
+  .fl-rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl-ring svg { width: 148px; }
+}
